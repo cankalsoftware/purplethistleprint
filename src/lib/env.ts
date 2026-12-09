@@ -6,7 +6,11 @@ function readBoolean(value: string | undefined, fallback: boolean): boolean {
 }
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim() ?? "";
-const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim() ?? "";
+const supabaseAnonKey =
+  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim() ||
+  process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY?.trim() ||
+  process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY?.trim() ||
+  "";
 
 export const publicEnv = {
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL?.trim() || "http://localhost:3000",
@@ -29,7 +33,10 @@ export const publicEnv = {
 
 export function getServerEnv() {
   return {
-    supabaseServiceRoleKey: process.env.SUPABASE_SERVICE_ROLE_KEY?.trim() ?? "",
+    supabaseServiceRoleKey:
+      process.env.SUPABASE_SERVICE_ROLE_KEY?.trim() ||
+      process.env.SUPABASE_SECRET_KEY?.trim() ||
+      "",
     stripeSecretKey: process.env.STRIPE_SECRET_KEY?.trim() ?? "",
     stripeWebhookSecret: process.env.STRIPE_WEBHOOK_SECRET?.trim() ?? "",
     smtpHost: process.env.SMTP_HOST?.trim() ?? "",

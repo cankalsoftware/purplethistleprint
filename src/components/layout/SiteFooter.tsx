@@ -25,7 +25,7 @@ export function SiteFooter({ footerSection }: SiteFooterProps) {
   return (
     <footer className="border-t border-thistle-900/10 bg-thistle-950 text-thistle-100">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-4 lg:px-8">
-        <div className="md:col-span-2 space-y-4">
+        <div className="space-y-4">
           <ThistleLogo inverted />
           <p className="max-w-md text-sm leading-relaxed text-thistle-100/80">
             {footerSection?.subheading ||
@@ -36,14 +36,45 @@ export function SiteFooter({ footerSection }: SiteFooterProps) {
 
         <div className="space-y-3">
           <h3 className="text-sm font-semibold uppercase tracking-wider text-white">
-            Portals & Links
+            Stationery & Guides
           </h3>
           <ul className="space-y-2 text-sm text-thistle-100/80">
             <li>
-              <Link href="/#products" className="hover:text-white">
+              <Link href="/products" className="hover:text-white">
                 Funeral Stationery Catalogue
               </Link>
             </li>
+            <li>
+              <Link href="/guides" className="hover:text-white">
+                Bereavement Stationery Guides
+              </Link>
+            </li>
+            <li>
+              <Link href="/info/about-us" className="hover:text-white">
+                About Purple Thistle Print
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/info/turnaround-and-delivery"
+                className="hover:text-white"
+              >
+                Glasgow Turnaround & Delivery
+              </Link>
+            </li>
+            <li>
+              <Link href="/info/paper-stock-guide" className="hover:text-white">
+                Paper Stock & Finishing Guide
+              </Link>
+            </li>
+          </ul>
+        </div>
+
+        <div className="space-y-3">
+          <h3 className="text-sm font-semibold uppercase tracking-wider text-white">
+            Portals & Access
+          </h3>
+          <ul className="space-y-2 text-sm text-thistle-100/80">
             <li>
               <Link href="/account" className="hover:text-white">
                 Member Order & Proof Portal
@@ -57,6 +88,11 @@ export function SiteFooter({ footerSection }: SiteFooterProps) {
             <li>
               <Link href="/super-admin" className="hover:text-white">
                 Super Admin ({publicEnv.superAdminName})
+              </Link>
+            </li>
+            <li>
+              <Link href="/login" className="hover:text-white">
+                Client & Staff Sign In
               </Link>
             </li>
           </ul>

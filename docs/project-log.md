@@ -26,14 +26,28 @@ Structured, version-controlled record of key product ideas, feature requests, ar
 
 ### 2026-12-09 — Member, Admin CMS & Super Admin Portal CRUD Workflows
 - **Type**: Idea
-- **Status**: Planned
+- **Status**: In Progress
 - **Summary**: Build interactive portal workflows for `/account` (order configuration, photo/wording upload to `order-uploads`, PDF proof approval/revision, messaging), `/admin` (front-page `site_sections` editor, product management, proof upload to `order-proofs`, ticket desk), and `/super-admin` (RBAC role promotion UI, ticket triage, audit log viewer), plus Stripe Checkout GBP & SMTP transactional email integration.
-- **Outcome / Next Step**: Phase 1 schema, RLS policies, storage buckets, auth actions, and portal shells are in place; interactive CRUD forms and Stripe/SMTP handlers remain to be implemented.
-- **Related**: `src/app/account/page.tsx`, `src/app/admin/page.tsx`, `src/app/super-admin/page.tsx`, `supabase/migrations/001_initial_schema.sql`
+- **Outcome / Next Step**: Phase 3 Member Portal order workflows, private uploads, proof review, messaging, and Stripe GBP checkout/webhook are implemented; Admin CMS (Phase 4), Super Admin Console (Phase 5), and SMTP email notifications remain.
+- **Related**: `src/app/account/page.tsx`, `src/app/account/new/page.tsx`, `src/app/account/orders/[id]/page.tsx`, `src/app/admin/page.tsx`, `src/app/super-admin/page.tsx`, `supabase/migrations/002_proof_review_sync.sql`
 
 ---
 
 ## Implemented Requests & Decisions
+
+### 2026-12-09 — Phase 3 Member Portal, Order Workflow, Proof Approval & Hybrid Stripe GBP
+- **Type**: Decision
+- **Status**: Implemented
+- **Summary**: Completed Phase 3 with server-authoritative GBP print pricing (`src/lib/orders/constants.ts`), full Member Portal pages (`/account`, `/account/new`, `/account/orders/[id]`), private photo/PDF upload to `order-uploads`, visual order timeline, versioned PDF proof approve/revision workflow (`002_proof_review_sync.sql`), threaded Member ↔ Admin messaging (`order_messages`), and zero-dependency Stripe GBP Checkout + HMAC-SHA256 webhook verification (`POST /api/stripe/checkout`, `POST /api/stripe/webhook`).
+- **Outcome / Next Step**: Proceed to Phase 4 (Admin Dashboard CMS editor, order/proof management, and Admin ↔ Super Admin ticket desk).
+- **Related**: `docs/phases.md`, `src/app/account/actions.ts`, `src/lib/orders/queries.ts`, `src/lib/payments/stripe.ts`, `src/app/api/stripe/checkout/route.ts`, `src/app/api/stripe/webhook/route.ts`, `supabase/migrations/002_proof_review_sync.sql`
+
+### 2026-12-09 — Phase 2 Storefront Catalogue, Print Configurator & CMS Pages/Guides
+- **Type**: Decision
+- **Status**: Implemented
+- **Summary**: Completed Phase 2 by adding the filterable stationery catalogue (`/products`), interactive GBP print configurator (`/products/[slug]`) with all 6 products' option groups and hybrid payment/delivery choices, dynamic CMS info pages (`/info/[slug]`) and bereavement guides (`/guides`, `/guides/[slug]`) backed by `pages`/`posts` + seed defaults, mobile navigation + FAQ accordion UX, `/account` configurator handoff banner, full SEO JSON-LD/sitemap/`llms*.txt` sync, and phase history tracking in `docs/phases.md`.
+- **Outcome / Next Step**: Proceed to Phase 3 (Member Portal order submission, `order-uploads` photo upload, PDF proof review, Stripe GBP checkout, and Member ↔ Admin messaging).
+- **Related**: `docs/phases.md`, `src/lib/cms/defaults.ts`, `src/lib/cms/queries.ts`, `src/components/storefront/ProductConfigurator.tsx`, `src/app/products/[slug]/page.tsx`, `src/app/info/[slug]/page.tsx`, `src/app/guides/[slug]/page.tsx`, `src/lib/seo.ts`, `public/llms.txt`, `public/llms-full.txt`
 
 ### 2026-12-09 — AI-Ready Project Setup & SEO / AEO / GEO / IndexNow Foundation
 - **Type**: Decision

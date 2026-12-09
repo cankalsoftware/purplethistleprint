@@ -1,7 +1,18 @@
-import { DEFAULT_PRODUCTS, DEFAULT_SITE_SECTIONS } from "@/lib/cms/defaults";
+import {
+  DEFAULT_CMS_PAGES,
+  DEFAULT_CMS_POSTS,
+  DEFAULT_PRODUCTS,
+  DEFAULT_SITE_SECTIONS,
+} from "@/lib/cms/defaults";
 import { publicEnv } from "@/lib/env";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-import type { Product, SiteSection } from "@/types/domain";
+import type {
+  CmsPage,
+  CmsPost,
+  Product,
+  ProductOption,
+  SiteSection,
+} from "@/types/domain";
 
 export interface HomePageContent {
   sections: Record<string, SiteSection>;
@@ -117,4 +128,145 @@ export async function getHomePageContent(): Promise<HomePageContent> {
       dataSource: "seed-defaults",
     };
   }
+}
+
+function attachDefaultOptionsIfEmpty(product: Product): Product {
+  if (product.options && product.options.length > 0) {
+    return product;
+  }
+  const fallback = DEFAULT_PRODUCTS.find((item) => item.slug === product.slug);
+  return {
+    ...product,
+    options: fallback?.options ?? [],
+  };
+}
+
+export async function getAllProductsWithOptions(): Promise<{
+  products: Product[];
+  dataSource: "supabase" | "seed-defaults";
+}> {
+  if (!publicEnv.isSupabaseConfigured) {
+    return { products: DEFAULT_PRODUCTS, dataSource: "seed-defaults" };
+  }
+
+  try {
+    const supabase = await createSupabaseServerClient();
+    if (!supabase) {
+      return { products: DEFAULT_PRODUCTS, dataSource: "seed-defaults" };
+    }
+
+    const [{ data: productRows, error: productError }, { data: optionRows }] =
+      await Promise.all([
+        supabase
+          .from("products")
+          .select(
+            "id, slug, name, category, short_description, description, base_price_pence, turnaround_hours, badge, image_url, is_featured, is_active, sort_order"
+          )
+          .eq("is_active", true)
+          .order("sort_order", { ascending: true }),
+        supabase
+          .from("product_options")
+          .select(
+            "id, product_id, option_group, label, value, price_delta_pence, is_default, sort_order"
+          )
+          .order("sort_order", { ascending: true }),
+      ]);
+
+    if (productError || !Array.isArray(productRows) || productRows.length === 0) {
+      return { products: DEFAULT_PRODUCTS, dataSource: "seed-defaults" };
+    }
+
+    const optionsByProduct = new Map<string, ProductOption[]>();
+    if (Array.isArray(optionRows)) {
+      for (const opt of optionRows as ProductOption[]) {
+        const list = optionsByProduct.get(opt.product_id) ?? [];
+        list.push(opt);
+        optionsByProduct.set(opt.product_id, list);
+      }
+    }
+
+    const merged = (productRows as Product[]).map((product) =>
+      attachDefaultOptionsIfEmpty({
+        ...product,
+        options: optionsByProduct.get(product.id) ?? [],
+      })
+    );
+
+    return { products: merged, dataSource: "supabase" };
+  } catch {
+    return { products: DEFAULT_PRODUCTS, dataSource: "seed-defaults" };
+  }
+}
+
+export async function getProductBySlug(slug: string): Promise<Product | null> {
+  const { products } = await getAllProductsWithOptions();
+  return products.find((product) => product.slug === slug) ?? null;
+}
+
+export async function getPublishedPages(): Promise<CmsPage[]> {
+  if (!publicEnv.isSupabaseConfigured) {
+    return DEFAULT_CMS_PAGES;
+  }
+
+  try {
+    const supabase = await createSupabaseServerClient();
+    if (!supabase) return DEFAULT_CMS_PAGES;
+
+    const { data, error } = await supabase
+      .from("pages")
+      .select(
+        "id, slug, title, excerpt, content_md, meta_title, meta_description, is_published, updated_at"
+      )
+      .eq("is_published", true)
+      .order("title", { ascending: true });
+
+    if (error || !Array.isArray(data) || data.length === 0) {
+      return DEFAULT_CMS_PAGES;
+    }
+
+    return data as CmsPage[];
+  } catch {
+    return DEFAULT_CMS_PAGES;
+  }
+}
+
+export async function getPublishedPageBySlug(
+  slug: string
+): Promise<CmsPage | null> {
+  const pages = await getPublishedPages();
+  return pages.find((page) => page.slug === slug) ?? null;
+}
+
+export async function getPublishedPosts(): Promise<CmsPost[]> {
+  if (!publicEnv.isSupabaseConfigured) {
+    return DEFAULT_CMS_POSTS;
+  }
+
+  try {
+    const supabase = await createSupabaseServerClient();
+    if (!supabase) return DEFAULT_CMS_POSTS;
+
+    const { data, error } = await supabase
+      .from("posts")
+      .select(
+        "id, slug, title, excerpt, content_md, cover_image_url, is_published, published_at, updated_at"
+      )
+      .eq("is_published", true)
+      .order("published_at", { ascending: false });
+
+    if (error || !Array.isArray(data) || data.length === 0) {
+      return DEFAULT_CMS_POSTS;
+    }
+
+    return data as CmsPost[];
+  } catch {
+    return DEFAULT_CMS_POSTS;
+  }
+}
+
+export async function getPublishedPostBySlug(
+  slug: string
+): Promise<CmsPost | null> {
+  const posts = await getPublishedPosts();
+  return posts.find((post) => post.slug === slug) ?? null;
 }

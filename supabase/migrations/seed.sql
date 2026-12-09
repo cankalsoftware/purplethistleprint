@@ -309,7 +309,7 @@ on conflict (slug) do update
       is_active = excluded.is_active,
       sort_order = excluded.sort_order;
 
--- 3. Default Product Options (for Orders of Service & Invitation Cards)
+-- 3. Default Product Options (all 6 core products)
 insert into public.product_options (product_id, option_group, label, value, price_delta_pence, is_default, sort_order)
 select p.id, v.option_group, v.label, v.value, v.price_delta_pence, v.is_default, v.sort_order
 from public.products p
@@ -324,9 +324,114 @@ cross join (
     ('Paper Stock', '300gsm Ivory Hammered', '300gsm_hammered', 1200, false, 30),
     ('Pages / Format', '4 Pages (Single Fold)', '4pp', 0, false, 10),
     ('Pages / Format', '8 Pages (Saddle-Stitched)', '8pp', 1200, true, 20),
-    ('Pages / Format', '12 Pages (Saddle-Stitched)', '12pp', 2400, false, 30)
+    ('Pages / Format', '12 Pages (Saddle-Stitched)', '12pp', 2400, false, 30),
+    ('Pages / Format', '16 Pages (Saddle-Stitched)', '16pp', 3600, false, 40)
 ) as v(option_group, label, value, price_delta_pence, is_default, sort_order)
 where p.slug = 'funeral-order-of-service-8pp'
+  and not exists (
+    select 1 from public.product_options po
+    where po.product_id = p.id
+      and po.option_group = v.option_group
+      and po.value = v.value
+  );
+
+insert into public.product_options (product_id, option_group, label, value, price_delta_pence, is_default, sort_order)
+select p.id, v.option_group, v.label, v.value, v.price_delta_pence, v.is_default, v.sort_order
+from public.products p
+cross join (
+  values
+    ('Quantity', '25 Cards & Envelopes', '25', 0, true, 10),
+    ('Quantity', '50 Cards & Envelopes', '50', 1800, false, 20),
+    ('Quantity', '100 Cards & Envelopes', '100', 4200, false, 30),
+    ('Paper Stock', '350gsm Smooth Silk', '350gsm_silk', 0, true, 10),
+    ('Paper Stock', '350gsm Warm Uncoated', '350gsm_uncoated', 600, false, 20),
+    ('Paper Stock', '300gsm Ivory Hammered', '300gsm_hammered', 900, false, 30),
+    ('Format', 'A5 Flat Card', 'a5_flat', 0, true, 10),
+    ('Format', 'A5 Folded Card', 'a5_folded', 900, false, 20),
+    ('Format', 'A6 Flat Card', 'a6_flat', 0, false, 30)
+) as v(option_group, label, value, price_delta_pence, is_default, sort_order)
+where p.slug = 'funeral-invitation-cards'
+  and not exists (
+    select 1 from public.product_options po
+    where po.product_id = p.id
+      and po.option_group = v.option_group
+      and po.value = v.value
+  );
+
+insert into public.product_options (product_id, option_group, label, value, price_delta_pence, is_default, sort_order)
+select p.id, v.option_group, v.label, v.value, v.price_delta_pence, v.is_default, v.sort_order
+from public.products p
+cross join (
+  values
+    ('Quantity', '25 Bookmarks', '25', 0, true, 10),
+    ('Quantity', '50 Bookmarks', '50', 1600, false, 20),
+    ('Quantity', '100 Bookmarks', '100', 3400, false, 30),
+    ('Finish', '400gsm Matt Laminated', '400gsm_matt', 0, true, 10),
+    ('Finish', '400gsm Velvet Soft-Touch', '400gsm_velvet', 900, false, 20),
+    ('Ribbon / Tassel', 'No Ribbon', 'none', 0, true, 10),
+    ('Ribbon / Tassel', 'Purple Thistle Satin Ribbon', 'satin_ribbon', 1200, false, 20)
+) as v(option_group, label, value, price_delta_pence, is_default, sort_order)
+where p.slug = 'memorial-keepsake-bookmarks'
+  and not exists (
+    select 1 from public.product_options po
+    where po.product_id = p.id
+      and po.option_group = v.option_group
+      and po.value = v.value
+  );
+
+insert into public.product_options (product_id, option_group, label, value, price_delta_pence, is_default, sort_order)
+select p.id, v.option_group, v.label, v.value, v.price_delta_pence, v.is_default, v.sort_order
+from public.products p
+cross join (
+  values
+    ('Quantity', '25 Cards & Envelopes', '25', 0, true, 10),
+    ('Quantity', '50 Cards & Envelopes', '50', 1600, false, 20),
+    ('Quantity', '100 Cards & Envelopes', '100', 3600, false, 30),
+    ('Paper Stock', '350gsm Warm Uncoated (Easy Write)', '350gsm_uncoated', 0, true, 10),
+    ('Paper Stock', '300gsm Ivory Hammered', '300gsm_hammered', 800, false, 20),
+    ('Format', 'A6 Folded (Blank Inside)', 'a6_folded_blank', 0, true, 10),
+    ('Format', 'A6 Personalised Printed Message', 'a6_printed_inside', 600, false, 20)
+) as v(option_group, label, value, price_delta_pence, is_default, sort_order)
+where p.slug = 'funeral-thank-you-cards'
+  and not exists (
+    select 1 from public.product_options po
+    where po.product_id = p.id
+      and po.option_group = v.option_group
+      and po.value = v.value
+  );
+
+insert into public.product_options (product_id, option_group, label, value, price_delta_pence, is_default, sort_order)
+select p.id, v.option_group, v.label, v.value, v.price_delta_pence, v.is_default, v.sort_order
+from public.products p
+cross join (
+  values
+    ('Size', 'A2 (420 × 594mm) 5mm Foamex', 'a2_foamex', 0, true, 10),
+    ('Size', 'A1 (594 × 841mm) 5mm Foamex', 'a1_foamex', 1800, false, 20),
+    ('Layout', 'Single Portrait & Dates', 'single_portrait', 0, true, 10),
+    ('Layout', 'Multi-Photo Memory Collage', 'photo_collage', 1000, false, 20),
+    ('Finish', 'Anti-Glare Satin Mount', 'anti_glare_satin', 0, true, 10)
+) as v(option_group, label, value, price_delta_pence, is_default, sort_order)
+where p.slug = 'tribute-photo-easel-board'
+  and not exists (
+    select 1 from public.product_options po
+    where po.product_id = p.id
+      and po.option_group = v.option_group
+      and po.value = v.value
+  );
+
+insert into public.product_options (product_id, option_group, label, value, price_delta_pence, is_default, sort_order)
+select p.id, v.option_group, v.label, v.value, v.price_delta_pence, v.is_default, v.sort_order
+from public.products p
+cross join (
+  values
+    ('Binding', 'Hardback Linen Purple Thistle', 'linen_thistle', 0, true, 10),
+    ('Binding', 'Hardback Charcoal Slate', 'linen_charcoal', 0, false, 20),
+    ('Pages', '60 Archival Cream Pages', '60_pages', 0, true, 10),
+    ('Pages', '100 Archival Cream Pages', '100_pages', 1200, false, 20),
+    ('Personalisation', 'Printed Title Page & Ribbon', 'title_page', 0, true, 10),
+    ('Personalisation', 'Matching Presentation Slipcase', 'slipcase', 1600, false, 20)
+) as v(option_group, label, value, price_delta_pence, is_default, sort_order)
+where p.slug = 'memory-condolence-book'
   and not exists (
     select 1 from public.product_options po
     where po.product_id = p.id
@@ -341,7 +446,7 @@ values
     'about-us',
     'About Purple Thistle Print',
     'Local Glasgow bereavement & memorial stationery specialists continuing the craft of Purple Edge Graphics.',
-    'Purple Thistle Print provides calm, reliable, and compassionate funeral stationery printing in Glasgow and across the West of Scotland.',
+    E'## Local Heritage, Quiet Care\n\nPurple Thistle Print continues a trusted Glasgow print tradition formerly known locally as **Purple Edge Graphics**. When a family or funeral director reaches out to us, time is often short and details matter deeply.\n\n### How We Work With Families & Funeral Directors\n\n- **Dedicated proof inspection:** Every photograph, hymn verse, and date is checked carefully before a digital PDF proof is shared in your Member Portal.\n- **Calm, unhurried revisions:** Need family members in different cities to review wording? Share your PDF proof and request changes as many times as needed prior to approval.\n- **Glasgow & West of Scotland reliability:** Whether collecting in person or arranging local delivery to a crematorium or funeral parlour, we print to dependable deadlines.\n\n### Platform Support\n\nOur online client ordering portal and CMS platform are supported locally alongside **cankalsoftware.com** so families and staff always have fast, dependable tools.',
     'About Us | Purple Thistle Print Glasgow',
     'Learn about Purple Thistle Print in Glasgow, continuing local memorial stationery and order of service printing.',
     true
@@ -350,7 +455,7 @@ values
     'turnaround-and-delivery',
     'Glasgow Turnaround & Delivery',
     '24-hour print turnaround, urgent same-day options, local collection, and courier dispatch.',
-    'Once your PDF proof is approved inside your Member Portal, we print on priority schedules for Glasgow collection or tracked UK courier delivery.',
+    E'## Priority Funeral Print Schedules\n\nBecause funeral services run to fixed dates, every memorial order receives priority scheduling in our Glasgow print studio.\n\n### Standard & Same-Day Turnaround\n\n- **Orders of Service, Invitations & Bookmarks:** Standard 24-hour printing once your digital PDF proof is approved.\n- **Urgent Same-Day Glasgow Print:** Available by arrangement for morning proof approvals when a service is taking place the following morning.\n- **Condolence Books & Thank-You Cards:** Typically ready within 48 hours of final sign-off.\n\n### Collection & Delivery Options (GBP)\n\n1. **Glasgow Studio Collection (£0.00):** Collect directly at an agreed pickup window.\n2. **Glasgow Local Delivery (£8.00):** Hand-delivery across Bearsden, Milngavie, West End, Southside, and local crematoria or funeral directors.\n3. **Tracked UK Courier (£12.00):** Secure boxed next-working-day courier delivery across Scotland and the rest of the UK.',
     'Turnaround & Delivery | Purple Thistle Print Glasgow',
     'Fast 24-hour funeral order of service printing with Glasgow collection and West of Scotland delivery.',
     true
@@ -359,12 +464,44 @@ values
     'paper-stock-guide',
     'Paper Stock & Finishing Guide',
     'Compare 300gsm Silk, 350gsm Warm Uncoated, and Ivory Hammered card stocks.',
-    'Every funeral booklet and keepsake card is produced on archival-feel heavyweight stocks chosen for portrait clarity and respectful tactility.',
+    E'## Choosing the Right Card & Paper Finish\n\nEvery booklet and memorial keepsake is printed on archival-feel heavyweight stocks selected for portrait clarity and dignified handling.\n\n### 1. 300gsm Smooth Silk (Most Popular)\n\n- Subtle satin sheen that brings out crisp detail in colour and black-and-white family photographs.\n- Ideal for 4pp to 16pp Orders of Service and invitation cards.\n\n### 2. 350gsm Warm Uncoated\n\n- Soft, glare-free matte surface with warm natural whiteness.\n- Easy to write personal notes inside, making it ideal for Thank-You cards and classic typographic covers.\n\n### 3. 300gsm Ivory Hammered\n\n- Traditional lightly textured hammered surface in soft warm ivory.\n- Suited to formal church services, traditional poetry, and heritage borders.\n\n### Protective Finishing\n\n- **Saddle-Stitched Booklets:** Creased cleanly and double-stapled flat for 8pp, 12pp, and 16pp Orders of Service.\n- **Laminated Memorial Bookmarks:** Sealed in 400gsm matt or velvet soft-touch lamination to stay treasured for years.',
     'Paper Stock Guide | Purple Thistle Print Glasgow',
     'Explore 300gsm and 350gsm silk, uncoated, and hammered card stocks for funeral stationery.',
     true
   )
-on conflict (slug) do nothing;
+on conflict (slug) do update
+  set title = excluded.title,
+      excerpt = excluded.excerpt,
+      content_md = excluded.content_md,
+      meta_title = excluded.meta_title,
+      meta_description = excluded.meta_description,
+      is_published = excluded.is_published;
+
+-- 5. Initial Bereavement Guides (CMS Posts)
+insert into public.posts (slug, title, excerpt, content_md, is_published, published_at)
+values
+  (
+    'what-to-include-in-a-funeral-order-of-service',
+    'What to Include in a Funeral Order of Service Booklet',
+    'A gentle page-by-page checklist covering cover portraits, music, readings, tributes, and back-cover acknowledgements.',
+    E'## A Calm Page-by-Page Guide\n\nPutting together an Order of Service can feel overwhelming. Most Glasgow services fit comfortably into an **8-page** or **12-page** booklet, though **4-page** single-fold cards work well for shorter services.\n\n### Front Cover\n\n- Full name (and any cherished nickname)\n- Dates of birth and passing (or age)\n- Date, time, and venue of the service (crematorium, church, or chapel)\n- A clear, well-lit portrait photograph\n\n### Inside Pages\n\n- **Opening music** and welcome words from the celebrant, minister, or humanist\n- **Hymns or songs** (include full lyrics so guests can join in comfortably)\n- **Readings, poems, or scripture**\n- **Eulogy / Tribute heading** and time for quiet reflection\n- **Committal and closing music**\n\n### Back Cover\n\n- Family thank-you note for attendance, support, and flowers\n- Optional charity donation details or QR/link note\n- Invitation to refreshments or wake reception afterwards',
+    true,
+    '2026-12-01T10:00:00Z'
+  ),
+  (
+    'preparing-family-photos-for-memorial-printing',
+    'Preparing Family Photographs for Memorial Printing',
+    'Practical tips on scanning older printed photos, smartphone pictures, and letting our studio check resolution before print.',
+    E'## Getting the Best Print Result From Cherished Photos\n\nOlder family photographs or candid phone snapshots often hold the warmest memories. You do not need studio software before ordering—our Glasgow studio inspects every image prior to proofing.\n\n### Simple Ways to Share Clear Images\n\n1. **Send original files:** Upload the original JPEG or PNG rather than a screenshot of a social media thumbnail.\n2. **Photographing a framed print:** If you only have a paper print and no scanner, remove it from glass if safe to avoid glare, place it near soft natural window light, and shoot straight-on.\n3. **Leave crop margin:** Avoid cropping tightly around the head and shoulders—extra background gives us room for balanced cover framing and bleed.\n\n### Free Pre-Print Inspection\n\nEvery order includes a manual image check and a full digital PDF proof inside your Member Portal so you can see exactly how the portrait prints before giving final approval.',
+    true,
+    '2026-12-03T10:00:00Z'
+  )
+on conflict (slug) do update
+  set title = excluded.title,
+      excerpt = excluded.excerpt,
+      content_md = excluded.content_md,
+      is_published = excluded.is_published,
+      published_at = excluded.published_at;
 
 -- ============================================================================
 -- 5. Role Promotion Snippet (Run AFTER signing up your Admin & Super Admin)

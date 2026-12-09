@@ -1,4 +1,10 @@
-import type { Product, SiteSection } from "@/types/domain";
+import type {
+  CmsPage,
+  CmsPost,
+  DeliveryOptionInfo,
+  Product,
+  SiteSection,
+} from "@/types/domain";
 
 export const DEFAULT_SITE_SECTIONS: Record<string, SiteSection> = {
   announcement: {
@@ -305,6 +311,19 @@ export const DEFAULT_PRODUCTS: Product[] = [
     is_featured: true,
     is_active: true,
     sort_order: 10,
+    options: [
+      { id: "oos-q-25", product_id: "seed-order-of-service", option_group: "Quantity", label: "25 Copies", value: "25", price_delta_pence: 0, is_default: false, sort_order: 10 },
+      { id: "oos-q-50", product_id: "seed-order-of-service", option_group: "Quantity", label: "50 Copies", value: "50", price_delta_pence: 2000, is_default: true, sort_order: 20 },
+      { id: "oos-q-100", product_id: "seed-order-of-service", option_group: "Quantity", label: "100 Copies", value: "100", price_delta_pence: 4800, is_default: false, sort_order: 30 },
+      { id: "oos-q-150", product_id: "seed-order-of-service", option_group: "Quantity", label: "150 Copies", value: "150", price_delta_pence: 7400, is_default: false, sort_order: 40 },
+      { id: "oos-s-silk", product_id: "seed-order-of-service", option_group: "Paper Stock", label: "300gsm Smooth Silk", value: "300gsm_silk", price_delta_pence: 0, is_default: true, sort_order: 10 },
+      { id: "oos-s-uncoated", product_id: "seed-order-of-service", option_group: "Paper Stock", label: "350gsm Warm Uncoated", value: "350gsm_uncoated", price_delta_pence: 800, is_default: false, sort_order: 20 },
+      { id: "oos-s-hammered", product_id: "seed-order-of-service", option_group: "Paper Stock", label: "300gsm Ivory Hammered", value: "300gsm_hammered", price_delta_pence: 1200, is_default: false, sort_order: 30 },
+      { id: "oos-f-4pp", product_id: "seed-order-of-service", option_group: "Pages / Format", label: "4 Pages (Single Fold)", value: "4pp", price_delta_pence: 0, is_default: false, sort_order: 10 },
+      { id: "oos-f-8pp", product_id: "seed-order-of-service", option_group: "Pages / Format", label: "8 Pages (Saddle-Stitched)", value: "8pp", price_delta_pence: 1200, is_default: true, sort_order: 20 },
+      { id: "oos-f-12pp", product_id: "seed-order-of-service", option_group: "Pages / Format", label: "12 Pages (Saddle-Stitched)", value: "12pp", price_delta_pence: 2400, is_default: false, sort_order: 30 },
+      { id: "oos-f-16pp", product_id: "seed-order-of-service", option_group: "Pages / Format", label: "16 Pages (Saddle-Stitched)", value: "16pp", price_delta_pence: 3600, is_default: false, sort_order: 40 },
+    ],
   },
   {
     id: "seed-invitation-cards",
@@ -322,6 +341,17 @@ export const DEFAULT_PRODUCTS: Product[] = [
     is_featured: true,
     is_active: true,
     sort_order: 20,
+    options: [
+      { id: "inv-q-25", product_id: "seed-invitation-cards", option_group: "Quantity", label: "25 Cards & Envelopes", value: "25", price_delta_pence: 0, is_default: true, sort_order: 10 },
+      { id: "inv-q-50", product_id: "seed-invitation-cards", option_group: "Quantity", label: "50 Cards & Envelopes", value: "50", price_delta_pence: 1800, is_default: false, sort_order: 20 },
+      { id: "inv-q-100", product_id: "seed-invitation-cards", option_group: "Quantity", label: "100 Cards & Envelopes", value: "100", price_delta_pence: 4200, is_default: false, sort_order: 30 },
+      { id: "inv-s-silk", product_id: "seed-invitation-cards", option_group: "Paper Stock", label: "350gsm Smooth Silk", value: "350gsm_silk", price_delta_pence: 0, is_default: true, sort_order: 10 },
+      { id: "inv-s-uncoated", product_id: "seed-invitation-cards", option_group: "Paper Stock", label: "350gsm Warm Uncoated", value: "350gsm_uncoated", price_delta_pence: 600, is_default: false, sort_order: 20 },
+      { id: "inv-s-hammered", product_id: "seed-invitation-cards", option_group: "Paper Stock", label: "300gsm Ivory Hammered", value: "300gsm_hammered", price_delta_pence: 900, is_default: false, sort_order: 30 },
+      { id: "inv-f-a5flat", product_id: "seed-invitation-cards", option_group: "Format", label: "A5 Flat Card", value: "a5_flat", price_delta_pence: 0, is_default: true, sort_order: 10 },
+      { id: "inv-f-a5fold", product_id: "seed-invitation-cards", option_group: "Format", label: "A5 Folded Card", value: "a5_folded", price_delta_pence: 900, is_default: false, sort_order: 20 },
+      { id: "inv-f-a6flat", product_id: "seed-invitation-cards", option_group: "Format", label: "A6 Flat Card", value: "a6_flat", price_delta_pence: 0, is_default: false, sort_order: 30 },
+    ],
   },
   {
     id: "seed-memorial-bookmarks",
@@ -339,6 +369,15 @@ export const DEFAULT_PRODUCTS: Product[] = [
     is_featured: true,
     is_active: true,
     sort_order: 30,
+    options: [
+      { id: "bm-q-25", product_id: "seed-memorial-bookmarks", option_group: "Quantity", label: "25 Bookmarks", value: "25", price_delta_pence: 0, is_default: true, sort_order: 10 },
+      { id: "bm-q-50", product_id: "seed-memorial-bookmarks", option_group: "Quantity", label: "50 Bookmarks", value: "50", price_delta_pence: 1600, is_default: false, sort_order: 20 },
+      { id: "bm-q-100", product_id: "seed-memorial-bookmarks", option_group: "Quantity", label: "100 Bookmarks", value: "100", price_delta_pence: 3400, is_default: false, sort_order: 30 },
+      { id: "bm-f-matt", product_id: "seed-memorial-bookmarks", option_group: "Finish", label: "400gsm Matt Laminated", value: "400gsm_matt", price_delta_pence: 0, is_default: true, sort_order: 10 },
+      { id: "bm-f-velvet", product_id: "seed-memorial-bookmarks", option_group: "Finish", label: "400gsm Velvet Soft-Touch", value: "400gsm_velvet", price_delta_pence: 900, is_default: false, sort_order: 20 },
+      { id: "bm-r-none", product_id: "seed-memorial-bookmarks", option_group: "Ribbon / Tassel", label: "No Ribbon", value: "none", price_delta_pence: 0, is_default: true, sort_order: 10 },
+      { id: "bm-r-purple", product_id: "seed-memorial-bookmarks", option_group: "Ribbon / Tassel", label: "Purple Thistle Satin Ribbon", value: "satin_ribbon", price_delta_pence: 1200, is_default: false, sort_order: 20 },
+    ],
   },
   {
     id: "seed-thank-you-cards",
@@ -356,6 +395,15 @@ export const DEFAULT_PRODUCTS: Product[] = [
     is_featured: true,
     is_active: true,
     sort_order: 40,
+    options: [
+      { id: "ty-q-25", product_id: "seed-thank-you-cards", option_group: "Quantity", label: "25 Cards & Envelopes", value: "25", price_delta_pence: 0, is_default: true, sort_order: 10 },
+      { id: "ty-q-50", product_id: "seed-thank-you-cards", option_group: "Quantity", label: "50 Cards & Envelopes", value: "50", price_delta_pence: 1600, is_default: false, sort_order: 20 },
+      { id: "ty-q-100", product_id: "seed-thank-you-cards", option_group: "Quantity", label: "100 Cards & Envelopes", value: "100", price_delta_pence: 3600, is_default: false, sort_order: 30 },
+      { id: "ty-s-uncoated", product_id: "seed-thank-you-cards", option_group: "Paper Stock", label: "350gsm Warm Uncoated (Easy Write)", value: "350gsm_uncoated", price_delta_pence: 0, is_default: true, sort_order: 10 },
+      { id: "ty-s-hammered", product_id: "seed-thank-you-cards", option_group: "Paper Stock", label: "300gsm Ivory Hammered", value: "300gsm_hammered", price_delta_pence: 800, is_default: false, sort_order: 20 },
+      { id: "ty-f-blank", product_id: "seed-thank-you-cards", option_group: "Format", label: "A6 Folded (Blank Inside)", value: "a6_folded_blank", price_delta_pence: 0, is_default: true, sort_order: 10 },
+      { id: "ty-f-printed", product_id: "seed-thank-you-cards", option_group: "Format", label: "A6 Personalised Printed Message", value: "a6_printed_inside", price_delta_pence: 600, is_default: false, sort_order: 20 },
+    ],
   },
   {
     id: "seed-tribute-board",
@@ -373,6 +421,13 @@ export const DEFAULT_PRODUCTS: Product[] = [
     is_featured: true,
     is_active: true,
     sort_order: 50,
+    options: [
+      { id: "tb-sz-a2", product_id: "seed-tribute-board", option_group: "Size", label: "A2 (420 × 594mm) 5mm Foamex", value: "a2_foamex", price_delta_pence: 0, is_default: true, sort_order: 10 },
+      { id: "tb-sz-a1", product_id: "seed-tribute-board", option_group: "Size", label: "A1 (594 × 841mm) 5mm Foamex", value: "a1_foamex", price_delta_pence: 1800, is_default: false, sort_order: 20 },
+      { id: "tb-l-single", product_id: "seed-tribute-board", option_group: "Layout", label: "Single Portrait & Dates", value: "single_portrait", price_delta_pence: 0, is_default: true, sort_order: 10 },
+      { id: "tb-l-collage", product_id: "seed-tribute-board", option_group: "Layout", label: "Multi-Photo Memory Collage", value: "photo_collage", price_delta_pence: 1000, is_default: false, sort_order: 20 },
+      { id: "tb-f-satin", product_id: "seed-tribute-board", option_group: "Finish", label: "Anti-Glare Satin Mount", value: "anti_glare_satin", price_delta_pence: 0, is_default: true, sort_order: 10 },
+    ],
   },
   {
     id: "seed-condolence-book",
@@ -390,6 +445,182 @@ export const DEFAULT_PRODUCTS: Product[] = [
     is_featured: true,
     is_active: true,
     sort_order: 60,
+    options: [
+      { id: "cb-b-thistle", product_id: "seed-condolence-book", option_group: "Binding", label: "Hardback Linen Purple Thistle", value: "linen_thistle", price_delta_pence: 0, is_default: true, sort_order: 10 },
+      { id: "cb-b-charcoal", product_id: "seed-condolence-book", option_group: "Binding", label: "Hardback Charcoal Slate", value: "linen_charcoal", price_delta_pence: 0, is_default: false, sort_order: 20 },
+      { id: "cb-p-60", product_id: "seed-condolence-book", option_group: "Pages", label: "60 Archival Cream Pages", value: "60_pages", price_delta_pence: 0, is_default: true, sort_order: 10 },
+      { id: "cb-p-100", product_id: "seed-condolence-book", option_group: "Pages", label: "100 Archival Cream Pages", value: "100_pages", price_delta_pence: 1200, is_default: false, sort_order: 20 },
+      { id: "cb-pers-title", product_id: "seed-condolence-book", option_group: "Personalisation", label: "Printed Title Page & Ribbon", value: "title_page", price_delta_pence: 0, is_default: true, sort_order: 10 },
+      { id: "cb-pers-slip", product_id: "seed-condolence-book", option_group: "Personalisation", label: "Matching Presentation Slipcase", value: "slipcase", price_delta_pence: 1600, is_default: false, sort_order: 20 },
+    ],
+  },
+];
+
+export const DELIVERY_METHODS: DeliveryOptionInfo[] = [
+  {
+    method: "GLASGOW_COLLECTION",
+    label: "Glasgow Studio Collection",
+    description: "Collect directly from our Glasgow print desk at an arranged time.",
+    price_pence: 0,
+  },
+  {
+    method: "GLASGOW_LOCAL_DELIVERY",
+    label: "Glasgow Local Delivery",
+    description: "Hand delivery across Bearsden, Milngavie, West End, Southside, or local funeral parlours.",
+    price_pence: 800,
+  },
+  {
+    method: "UK_COURIER",
+    label: "Tracked UK Courier",
+    description: "Next-working-day tracked courier dispatch across Scotland and the UK.",
+    price_pence: 1200,
+  },
+];
+
+export const DEFAULT_CMS_PAGES: CmsPage[] = [
+  {
+    id: "seed-page-about",
+    slug: "about-us",
+    title: "About Purple Thistle Print",
+    excerpt:
+      "Local Glasgow bereavement & memorial stationery specialists continuing the craft of Purple Edge Graphics.",
+    content_md: `## Local Heritage, Quiet Care
+
+Purple Thistle Print continues a trusted Glasgow print tradition formerly known locally as **Purple Edge Graphics**. When a family or funeral director reaches out to us, time is often short and details matter deeply.
+
+### How We Work With Families & Funeral Directors
+
+- **Dedicated proof inspection:** Every photograph, hymn verse, and date is checked carefully before a digital PDF proof is shared in your Member Portal.
+- **Calm, unhurried revisions:** Need family members in different cities to review wording? Share your PDF proof and request changes as many times as needed prior to approval.
+- **Glasgow & West of Scotland reliability:** Whether collecting in person or arranging local delivery to a crematorium or funeral parlour, we print to dependable deadlines.
+
+### Platform Support
+
+Our online client ordering portal and CMS platform are supported locally alongside **cankalsoftware.com** so families and staff always have fast, dependable tools.`,
+    meta_title: "About Us | Purple Thistle Print Glasgow",
+    meta_description:
+      "Learn about Purple Thistle Print in Glasgow, continuing local memorial stationery and order of service printing.",
+    is_published: true,
+  },
+  {
+    id: "seed-page-turnaround",
+    slug: "turnaround-and-delivery",
+    title: "Glasgow Turnaround & Delivery",
+    excerpt:
+      "24-hour print turnaround, urgent same-day options, local collection, and courier dispatch.",
+    content_md: `## Priority Funeral Print Schedules
+
+Because funeral services run to fixed dates, every memorial order receives priority scheduling in our Glasgow print studio.
+
+### Standard & Same-Day Turnaround
+
+- **Orders of Service, Invitations & Bookmarks:** Standard 24-hour printing once your digital PDF proof is approved.
+- **Urgent Same-Day Glasgow Print:** Available by arrangement for morning proof approvals when a service is taking place the following morning.
+- **Condolence Books & Thank-You Cards:** Typically ready within 48 hours of final sign-off.
+
+### Collection & Delivery Options (GBP)
+
+1. **Glasgow Studio Collection (£0.00):** Collect directly at an agreed pickup window.
+2. **Glasgow Local Delivery (£8.00):** Hand-delivery across Bearsden, Milngavie, West End, Southside, and local crematoria or funeral directors.
+3. **Tracked UK Courier (£12.00):** Secure boxed next-working-day courier delivery across Scotland and the rest of the UK.`,
+    meta_title: "Turnaround & Delivery | Purple Thistle Print Glasgow",
+    meta_description:
+      "Fast 24-hour funeral order of service printing with Glasgow collection and West of Scotland delivery.",
+    is_published: true,
+  },
+  {
+    id: "seed-page-paper-stock",
+    slug: "paper-stock-guide",
+    title: "Paper Stock & Finishing Guide",
+    excerpt:
+      "Compare 300gsm Silk, 350gsm Warm Uncoated, and Ivory Hammered card stocks.",
+    content_md: `## Choosing the Right Card & Paper Finish
+
+Every booklet and memorial keepsake is printed on archival-feel heavyweight stocks selected for portrait clarity and dignified handling.
+
+### 1. 300gsm Smooth Silk (Most Popular)
+
+- Subtle satin sheen that brings out crisp detail in colour and black-and-white family photographs.
+- Ideal for 4pp to 16pp Orders of Service and invitation cards.
+
+### 2. 350gsm Warm Uncoated
+
+- Soft, glare-free matte surface with warm natural whiteness.
+- Easy to write personal notes inside, making it ideal for Thank-You cards and classic typographic covers.
+
+### 3. 300gsm Ivory Hammered
+
+- Traditional lightly textured hammered surface in soft warm ivory.
+- Suited to formal church services, traditional poetry, and heritage borders.
+
+### Protective Finishing
+
+- **Saddle-Stitched Booklets:** Creased cleanly and double-stapled flat for 8pp, 12pp, and 16pp Orders of Service.
+- **Laminated Memorial Bookmarks:** Sealed in 400gsm matt or velvet soft-touch lamination to stay treasured for years.`,
+    meta_title: "Paper Stock Guide | Purple Thistle Print Glasgow",
+    meta_description:
+      "Explore 300gsm and 350gsm silk, uncoated, and hammered card stocks for funeral stationery.",
+    is_published: true,
+  },
+];
+
+export const DEFAULT_CMS_POSTS: CmsPost[] = [
+  {
+    id: "seed-post-order-of-service",
+    slug: "what-to-include-in-a-funeral-order-of-service",
+    title: "What to Include in a Funeral Order of Service Booklet",
+    excerpt:
+      "A gentle page-by-page checklist covering cover portraits, music, readings, tributes, and back-cover acknowledgements.",
+    content_md: `## A Calm Page-by-Page Guide
+
+Putting together an Order of Service can feel overwhelming. Most Glasgow services fit comfortably into an **8-page** or **12-page** booklet, though **4-page** single-fold cards work well for shorter services.
+
+### Front Cover
+
+- Full name (and any cherished nickname)
+- Dates of birth and passing (or age)
+- Date, time, and venue of the service (crematorium, church, or chapel)
+- A clear, well-lit portrait photograph
+
+### Inside Pages
+
+- **Opening music** and welcome words from the celebrant, minister, or humanist
+- **Hymns or songs** (include full lyrics so guests can join in comfortably)
+- **Readings, poems, or scripture**
+- **Eulogy / Tribute heading** and time for quiet reflection
+- **Committal and closing music**
+
+### Back Cover
+
+- Family thank-you note for attendance, support, and flowers
+- Optional charity donation details or QR/link note
+- Invitation to refreshments or wake reception afterwards`,
+    cover_image_url: null,
+    is_published: true,
+    published_at: "2026-12-01T10:00:00Z",
+  },
+  {
+    id: "seed-post-photo-prep",
+    slug: "preparing-family-photos-for-memorial-printing",
+    title: "Preparing Family Photographs for Memorial Printing",
+    excerpt:
+      "Practical tips on scanning older printed photos, smartphone pictures, and letting our studio check resolution before print.",
+    content_md: `## Getting the Best Print Result From Cherished Photos
+
+Older family photographs or candid phone snapshots often hold the warmest memories. You do not need studio software before ordering—our Glasgow studio inspects every image prior to proofing.
+
+### Simple Ways to Share Clear Images
+
+1. **Send original files:** Upload the original JPEG or PNG rather than a screenshot of a social media thumbnail.
+2. **Photographing a framed print:** If you only have a paper print and no scanner, remove it from glass if safe to avoid glare, place it near soft natural window light, and shoot straight-on.
+3. **Leave crop margin:** Avoid cropping tightly around the head and shoulders—extra background gives us room for balanced cover framing and bleed.
+
+### Free Pre-Print Inspection
+
+Every order includes a manual image check and a full digital PDF proof inside your Member Portal so you can see exactly how the portrait prints before giving final approval.`,
+    cover_image_url: null,
+    is_published: true,
+    published_at: "2026-12-03T10:00:00Z",
   },
 ];
 

@@ -94,3 +94,110 @@ export interface Product {
   sort_order: number;
   options?: ProductOption[];
 }
+
+export interface CmsPage {
+  id: string;
+  slug: string;
+  title: string;
+  excerpt: string;
+  content_md: string;
+  meta_title: string | null;
+  meta_description: string | null;
+  is_published: boolean;
+  updated_at?: string;
+}
+
+export interface CmsPost {
+  id: string;
+  slug: string;
+  title: string;
+  excerpt: string;
+  content_md: string;
+  cover_image_url: string | null;
+  is_published: boolean;
+  published_at: string | null;
+  updated_at?: string;
+}
+
+export interface DeliveryOptionInfo {
+  method: DeliveryMethod;
+  label: string;
+  description: string;
+  price_pence: number;
+}
+
+export interface Order {
+  id: string;
+  order_number: string;
+  member_id: string;
+  status: OrderStatus;
+  payment_method: PaymentMethod;
+  payment_status: PaymentStatus;
+  delivery_method: DeliveryMethod;
+  subtotal_pence: number;
+  delivery_pence: number;
+  total_pence: number;
+  stripe_session_id: string | null;
+  deceased_name: string | null;
+  service_date: string | null;
+  service_venue: string | null;
+  delivery_address: Record<string, string> | null;
+  customer_notes: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface OrderItem {
+  id: string;
+  order_id: string;
+  product_id: string | null;
+  product_name: string;
+  quantity: number;
+  selected_options: Record<string, string>;
+  unit_price_pence: number;
+  line_total_pence: number;
+  uploaded_asset_paths: string[];
+  custom_wording: string | null;
+  created_at: string;
+}
+
+export interface OrderProof {
+  id: string;
+  order_id: string;
+  version_number: number;
+  file_path: string;
+  notes: string | null;
+  status: ProofStatus;
+  member_feedback: string | null;
+  uploaded_by: string | null;
+  reviewed_by: string | null;
+  reviewed_at: string | null;
+  created_at: string;
+  updated_at: string;
+  signed_url?: string | null;
+}
+
+export interface OrderMessage {
+  id: string;
+  order_id: string;
+  sender_id: string;
+  body: string;
+  attachment_paths: string[];
+  is_read: boolean;
+  created_at: string;
+  sender_name?: string | null;
+  sender_role?: UserRole;
+}
+
+export interface SignedUploadFile {
+  path: string;
+  name: string;
+  signedUrl: string | null;
+}
+
+export interface OrderWithDetails extends Order {
+  items: OrderItem[];
+  proofs: OrderProof[];
+  messages: OrderMessage[];
+  signed_uploads: SignedUploadFile[];
+}

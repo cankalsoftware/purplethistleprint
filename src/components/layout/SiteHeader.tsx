@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { LayoutDashboard, LogIn, ShieldCheck, UserCheck } from "lucide-react";
 import { ThistleLogo } from "@/components/brand/ThistleLogo";
+import { MobileNavMenu } from "@/components/layout/MobileNavMenu";
 import { getDefaultPortalPath } from "@/lib/auth/rbac";
 import { publicEnv } from "@/lib/env";
 import type { SiteSection, UserProfile } from "@/types/domain";
@@ -56,16 +57,25 @@ export function SiteHeader({ announcement, profile }: SiteHeaderProps) {
 
         <nav
           aria-label="Primary Navigation"
-          className="hidden items-center gap-7 text-sm font-medium text-stone md:flex"
+          className="hidden items-center gap-6 text-sm font-medium text-stone md:flex"
         >
-          <Link href="/#products" className="transition-colors hover:text-thistle-900">
+          <Link href="/products" className="transition-colors hover:text-thistle-900">
             Stationery
           </Link>
-          <Link href="/#how-it-works" className="transition-colors hover:text-thistle-900">
-            How It Works
+          <Link href="/guides" className="transition-colors hover:text-thistle-900">
+            Guides
           </Link>
-          <Link href="/#glasgow-service" className="transition-colors hover:text-thistle-900">
-            Glasgow Service
+          <Link
+            href="/info/turnaround-and-delivery"
+            className="transition-colors hover:text-thistle-900"
+          >
+            Turnaround & Delivery
+          </Link>
+          <Link
+            href="/info/about-us"
+            className="transition-colors hover:text-thistle-900"
+          >
+            About Us
           </Link>
           <Link href="/#faq" className="transition-colors hover:text-thistle-900">
             FAQ
@@ -93,7 +103,7 @@ export function SiteHeader({ announcement, profile }: SiteHeaderProps) {
 
           <Link
             href={portalHref}
-            className="inline-flex items-center gap-2 rounded-lg bg-thistle-900 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-thistle-950"
+            className="hidden items-center gap-2 rounded-lg bg-thistle-900 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-thistle-950 sm:inline-flex"
           >
             {profile ? (
               profile.role === "SUPER_ADMIN" ? (
@@ -108,6 +118,14 @@ export function SiteHeader({ announcement, profile }: SiteHeaderProps) {
             )}
             <span>{portalLabel}</span>
           </Link>
+
+          <MobileNavMenu
+            showAdminLink={publicEnv.showAdminCard}
+            adminUrl={publicEnv.adminUrl}
+            isAuthenticated={Boolean(profile)}
+            portalHref={portalHref}
+            portalLabel={portalLabel}
+          />
         </div>
       </div>
     </header>

@@ -23,10 +23,9 @@ export default async function AccountLayout({
       portalTitle="Member Order & Proof Portal"
       portalSubtitle="Configure print orders, upload family photos, approve PDF proofs, and message our Glasgow studio."
       navItems={[
-        { label: "Overview", href: "/account" },
-        { label: "New Order", href: "/#products" },
-        { label: "Proofs", href: "/account#proofs" },
-        { label: "Messages", href: "/account#messages" },
+        { label: "My Orders", href: "/account" },
+        { label: "New Order", href: "/account/new" },
+        { label: "Catalogue", href: "/products" },
       ]}
     >
       {children}

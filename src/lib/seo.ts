@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { publicEnv } from "@/lib/env";
-import type { Product, SiteSection } from "@/types/domain";
+import type { CmsPage, CmsPost, Product, SiteSection } from "@/types/domain";
 
 export const PRODUCTION_SITE_URL = "https://purplethistleprint.com";
 
@@ -39,10 +39,59 @@ export interface PublicRouteEntry {
 }
 
 export const PUBLIC_CANONICAL_ROUTES: readonly PublicRouteEntry[] = [
+  { path: "/", changeFrequency: "weekly", priority: 1.0 },
+  { path: "/products", changeFrequency: "weekly", priority: 0.9 },
   {
-    path: "/",
+    path: "/products/funeral-order-of-service-8pp",
     changeFrequency: "weekly",
-    priority: 1.0,
+    priority: 0.85,
+  },
+  {
+    path: "/products/funeral-invitation-cards",
+    changeFrequency: "weekly",
+    priority: 0.85,
+  },
+  {
+    path: "/products/memorial-keepsake-bookmarks",
+    changeFrequency: "weekly",
+    priority: 0.85,
+  },
+  {
+    path: "/products/funeral-thank-you-cards",
+    changeFrequency: "weekly",
+    priority: 0.85,
+  },
+  {
+    path: "/products/tribute-photo-easel-board",
+    changeFrequency: "weekly",
+    priority: 0.85,
+  },
+  {
+    path: "/products/memory-condolence-book",
+    changeFrequency: "weekly",
+    priority: 0.85,
+  },
+  { path: "/info/about-us", changeFrequency: "monthly", priority: 0.8 },
+  {
+    path: "/info/turnaround-and-delivery",
+    changeFrequency: "monthly",
+    priority: 0.8,
+  },
+  {
+    path: "/info/paper-stock-guide",
+    changeFrequency: "monthly",
+    priority: 0.8,
+  },
+  { path: "/guides", changeFrequency: "weekly", priority: 0.8 },
+  {
+    path: "/guides/what-to-include-in-a-funeral-order-of-service",
+    changeFrequency: "monthly",
+    priority: 0.75,
+  },
+  {
+    path: "/guides/preparing-family-photos-for-memorial-printing",
+    changeFrequency: "monthly",
+    priority: 0.75,
   },
 ];
 
@@ -170,7 +219,7 @@ export function buildHomeJsonLd({ sections, products }: BuildHomeJsonLdInput) {
       priceCurrency: "GBP",
       category: product.category,
       availability: "https://schema.org/InStock",
-      url: `${SEO_SITE_URL}/#products`,
+      url: `${SEO_SITE_URL}/products/${product.slug}`,
     }));
 
   const graph: Array<Record<string, unknown>> = [
@@ -289,5 +338,135 @@ export function buildHomeJsonLd({ sections, products }: BuildHomeJsonLdInput) {
   return {
     "@context": "https://schema.org",
     "@graph": graph,
+  };
+}
+
+export function buildProductJsonLd(product: Product) {
+  const productUrl = buildCanonicalUrl(`/products/${product.slug}`);
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Product",
+        name: product.name,
+        category: product.category,
+        description: product.description || product.short_description,
+        url: productUrl,
+        brand: {
+          "@type": "Brand",
+          name: SEO_SITE_NAME,
+        },
+        offers: {
+          "@type": "Offer",
+          price: (product.base_price_pence / 100).toFixed(2),
+          priceCurrency: "GBP",
+          availability: "https://schema.org/InStock",
+          url: productUrl,
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: buildCanonicalUrl("/"),
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Stationery",
+            item: buildCanonicalUrl("/products"),
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: product.name,
+            item: productUrl,
+          },
+        ],
+      },
+    ],
+  };
+}
+
+export function buildInfoPageJsonLd(page: CmsPage) {
+  const pageUrl = buildCanonicalUrl(`/info/${page.slug}`);
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        name: page.title,
+        description: page.meta_description || page.excerpt || SEO_DEFAULT_DESCRIPTION,
+        url: pageUrl,
+        inLanguage: "en-GB",
+        isPartOf: { "@id": `${SEO_SITE_URL}/#website` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: buildCanonicalUrl("/"),
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: page.title,
+            item: pageUrl,
+          },
+        ],
+      },
+    ],
+  };
+}
+
+export function buildArticleJsonLd(post: CmsPost) {
+  const postUrl = buildCanonicalUrl(`/guides/${post.slug}`);
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        headline: post.title,
+        description: post.excerpt || SEO_DEFAULT_DESCRIPTION,
+        url: postUrl,
+        inLanguage: "en-GB",
+        ...(post.published_at ? { datePublished: post.published_at } : {}),
+        ...(post.updated_at ? { dateModified: post.updated_at } : {}),
+        publisher: {
+          "@type": "Organization",
+          name: SEO_SITE_NAME,
+          url: SEO_SITE_URL,
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: buildCanonicalUrl("/"),
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Guides",
+            item: buildCanonicalUrl("/guides"),
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: post.title,
+            item: postUrl,
+          },
+        ],
+      },
+    ],
   };
 }

@@ -35,5 +35,7 @@ pnpm build
   - [`purplethistleprint-release-checklist`](.agents/skills/purplethistleprint-release-checklist/SKILL.md)
   - [`purplethistleprint-cms-catalog-update`](.agents/skills/purplethistleprint-cms-catalog-update/SKILL.md)
 - **Docs:**
+  - [`docs/phases.md`](docs/phases.md) — **Phase-by-phase build log, deliverables, and verification outcomes.**
+  - [`docs/supabase_setup.md`](docs/supabase_setup.md) — **Supabase setup, SQL execution order, `.env.local` config, and troubleshooting.**
   - [`docs/project-log.md`](docs/project-log.md) — **Record new key ideas, major feature requests, architectural decisions, and referrals here.**
   - [`docs/ai-customizations-guide.md`](docs/ai-customizations-guide.md) — How `AGENTS.md`, `.agents/`, and global customizations work together.
