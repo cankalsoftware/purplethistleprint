@@ -7,6 +7,8 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { toggleAdminPortalCardAction } from "@/app/super-admin/actions";
+import { IndexNowSubmitCard } from "@/components/portal/IndexNowSubmitCard";
+import { INDEXNOW_URLS } from "@/lib/seo";
 import { getEnvironmentHealthReport } from "@/lib/super-admin/queries";
 
 interface SuperAdminEnvPageProps {
@@ -173,6 +175,12 @@ export default async function SuperAdminEnvPage({
           </form>
         </section>
       </div>
+
+      {/* One-Click IndexNow Submission */}
+      <IndexNowSubmitCard
+        seoSiteUrl={publicConfig.seoSiteUrl}
+        urls={INDEXNOW_URLS}
+      />
     </div>
   );
 }

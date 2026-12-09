@@ -5,6 +5,7 @@ import { getCurrentAuthContext, hasRequiredRole } from "@/lib/auth/rbac";
 import { getServerEnv } from "@/lib/env";
 import { logSecurityEvent } from "@/lib/security";
 import { INDEXNOW_URLS, SEO_SITE_URL } from "@/lib/seo";
+import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 const indexNowBodySchema = z.object({
   urls: z.array(z.string().url()).min(1).max(10000).optional(),
@@ -30,22 +31,72 @@ function hasValidBearerToken(request: NextRequest, expectedToken: string): boole
   return timingSafeEqual(provided, expected);
 }
 
-export async function POST(request: NextRequest) {
+async function authorizeIndexNowRequest(
+  request: NextRequest,
+  expectedToken: string
+): Promise<{ authorized: boolean; actorId: string | null }> {
+  if (hasValidBearerToken(request, expectedToken)) {
+    return { authorized: true, actorId: null };
+  }
+
+  const authContext = await getCurrentAuthContext();
+  if (
+    authContext.user &&
+    authContext.profile &&
+    hasRequiredRole(authContext.profile.role, "ADMIN")
+  ) {
+    return { authorized: true, actorId: authContext.user.id };
+  }
+
+  return { authorized: false, actorId: null };
+}
+
+export async function GET(request: NextRequest) {
   const serverEnv = getServerEnv();
-  const tokenAuthorized = hasValidBearerToken(
+  const { authorized } = await authorizeIndexNowRequest(
     request,
     serverEnv.indexNowAdminToken
   );
 
-  if (!tokenAuthorized) {
-    const authContext = await getCurrentAuthContext();
-    if (
-      !authContext.profile ||
-      !hasRequiredRole(authContext.profile.role, "ADMIN")
-    ) {
-      logSecurityEvent("INDEXNOW_UNAUTHORIZED", { path: "/api/indexnow" });
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    }
+  if (!authorized) {
+    return NextResponse.json(
+      {
+        error:
+          "Method Not Allowed. Send an authenticated POST request to submit URLs to IndexNow.",
+      },
+      {
+        status: 405,
+        headers: { Allow: "POST" },
+      }
+    );
+  }
+
+  const key = serverEnv.indexNowKey;
+  const host = new URL(SEO_SITE_URL).host;
+
+  return NextResponse.json(
+    {
+      ok: true,
+      message: "Use POST /api/indexnow to submit URLs to IndexNow.",
+      host,
+      keyLocation: `${SEO_SITE_URL}/${key}.txt`,
+      urlCount: INDEXNOW_URLS.length,
+      urlList: INDEXNOW_URLS,
+    },
+    { status: 200 }
+  );
+}
+
+export async function POST(request: NextRequest) {
+  const serverEnv = getServerEnv();
+  const { authorized, actorId } = await authorizeIndexNowRequest(
+    request,
+    serverEnv.indexNowAdminToken
+  );
+
+  if (!authorized) {
+    logSecurityEvent("INDEXNOW_UNAUTHORIZED", { path: "/api/indexnow" });
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
   let urlList = INDEXNOW_URLS;
@@ -101,6 +152,30 @@ export async function POST(request: NextRequest) {
     });
 
     const ok = upstream.ok;
+
+    if (ok && actorId) {
+      const supabase = await createSupabaseServerClient();
+      if (supabase) {
+        const { error: auditError } = await supabase.from("audit_logs").insert({
+          actor_id: actorId,
+          action: "SUBMIT_INDEXNOW",
+          entity_type: "seo",
+          entity_id: host,
+          metadata: {
+            submitted_count: urlList.length,
+            status: upstream.status,
+          },
+        });
+        if (auditError) {
+          logSecurityEvent("AUDIT_LOG_INSERT_FAILED", {
+            action: "SUBMIT_INDEXNOW",
+            entityId: host,
+            code: auditError.code,
+          });
+        }
+      }
+    }
+
     return NextResponse.json(
       {
         ok,
