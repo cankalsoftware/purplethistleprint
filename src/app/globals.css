@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-thistle-950: #271637;
+  --color-thistle-900: #3b2352;
+  --color-thistle-700: #5b3a7a;
+  --color-thistle-500: #7b559e;
+  --color-thistle-100: #efeaf5;
+  --color-thistle-50: #f8f5fb;
+
+  --color-parchment: #faf8f5;
+  --color-parchment-deep: #f2ede5;
+  --color-ink: #1f242d;
+  --color-stone: #5e6472;
+  --color-memorial-gold: #b58d4c;
+
+  --font-sans: "Segoe UI", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, Cambria, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-parchment);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}

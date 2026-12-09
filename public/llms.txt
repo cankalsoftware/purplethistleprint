@@ -1,0 +1,22 @@
+# Purple Thistle Print
+
+> Compassionate funeral and memorial stationery printing in Glasgow and the West of Scotland, continuing the local print tradition previously known as Purple Edge Graphics.
+
+Purple Thistle Print provides dignified Orders of Service, funeral invitation cards, laminated memorial keepsake bookmarks, acknowledgement cards, tribute photo easel boards, and personalised condolence books with free digital PDF proofing and 24-hour turnaround.
+
+## Key Details
+
+- **Website:** https://purplethistleprint.com/
+- **Service Area:** Glasgow, Bearsden & Milngavie, Glasgow City & West End, Southside & East Renfrewshire, Paisley, Clydebank & Lanarkshire
+- **Contact Email:** orders@purplethistleprint.com
+- **Turnaround:** Standard 24-hour printing after proof approval, with same-day urgent Glasgow options
+- **Payment Options (GBP):** Pay securely upfront via Stripe or choose Request Proof / Pay on Approval
+
+## Public Links
+
+- [Home & Storefront](https://purplethistleprint.com/)
+- [Funeral & Memorial Print Catalogue](https://purplethistleprint.com/#products)
+- [How Ordering & Proofing Works](https://purplethistleprint.com/#how-it-works)
+- [Glasgow & West of Scotland Service Areas](https://purplethistleprint.com/#glasgow-service)
+- [Frequently Asked Questions](https://purplethistleprint.com/#faq)
+- [Full Reference (llms-full.txt)](https://purplethistleprint.com/llms-full.txt)
