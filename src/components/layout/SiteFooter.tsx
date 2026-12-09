@@ -124,7 +124,7 @@ export function SiteFooter({ footerSection }: SiteFooterProps) {
 
   return (
     <footer className="border-t border-thistle-900/10 bg-thistle-950 text-thistle-100">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-4 lg:px-8">
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-5 lg:px-8">
         <div className="space-y-4">
           <ThistleLogo inverted />
           <p className="max-w-md text-sm leading-relaxed text-thistle-100/80">
@@ -222,6 +222,58 @@ export function SiteFooter({ footerSection }: SiteFooterProps) {
 
         <div className="space-y-3">
           <h3 className="text-sm font-semibold uppercase tracking-wider text-white">
+            Legal &amp; Privacy
+          </h3>
+          <ul className="space-y-2 text-sm text-thistle-100/80">
+            <li>
+              <Link href="/legal/terms" className="hover:text-white">
+                Terms &amp; Conditions
+              </Link>
+            </li>
+            <li>
+              <Link href="/legal/privacy" className="hover:text-white">
+                Privacy Policy
+              </Link>
+            </li>
+            <li>
+              <Link href="/legal/cookies" className="hover:text-white">
+                Cookie Policy
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/legal/artwork-and-copyright"
+                className="hover:text-white"
+              >
+                Artwork &amp; Copyright
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/legal/returns-and-refunds"
+                className="hover:text-white"
+              >
+                Returns &amp; Refunds
+              </Link>
+            </li>
+            <li>
+              <Link href="/legal/data-retention" className="hover:text-white">
+                Data Retention (6m / 12m)
+              </Link>
+            </li>
+            <li>
+              <Link href="/legal/acceptable-use" className="hover:text-white">
+                Acceptable Use
+              </Link>
+            </li>
+            <li>
+              <CookieSettingsButton />
+            </li>
+          </ul>
+        </div>
+
+        <div className="space-y-3">
+          <h3 className="text-sm font-semibold uppercase tracking-wider text-white">
             Bearsden & Glasgow Studio
           </h3>
           <ul className="space-y-2.5 text-sm text-thistle-100/80">
@@ -249,49 +301,19 @@ export function SiteFooter({ footerSection }: SiteFooterProps) {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="mx-auto max-w-7xl space-y-3 px-4 py-5 text-xs text-thistle-100/70 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-white/10 pb-3">
-            <span className="font-semibold uppercase tracking-wider text-white/80">
-              Legal &amp; Privacy
-            </span>
-            <Link href="/legal/terms" className="hover:text-white">
-              Terms &amp; Conditions
-            </Link>
-            <Link href="/legal/privacy" className="hover:text-white">
-              Privacy Policy
-            </Link>
-            <Link href="/legal/cookies" className="hover:text-white">
-              Cookie Policy
-            </Link>
-            <Link href="/legal/artwork-and-copyright" className="hover:text-white">
-              Artwork &amp; Copyright
-            </Link>
-            <Link href="/legal/returns-and-refunds" className="hover:text-white">
-              Returns &amp; Refunds
-            </Link>
-            <Link href="/legal/data-retention" className="hover:text-white">
-              Data Retention (6m / 12m)
-            </Link>
-            <Link href="/legal/acceptable-use" className="hover:text-white">
-              Acceptable Use
-            </Link>
-            <CookieSettingsButton />
-          </div>
-
-          <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
-            <p>
-              © {new Date().getFullYear()} {publicEnv.siteName} · purplethistleprint.com
-            </p>
-            <a
-              href={publicEnv.superAdminUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 text-thistle-100/85 hover:text-white"
-            >
-              <span>Platform &amp; Super Admin by {publicEnv.superAdminName}</span>
-              <ExternalLink className="h-3.5 w-3.5" />
-            </a>
-          </div>
+        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-3 px-4 py-5 text-xs text-thistle-100/70 sm:flex-row sm:items-center sm:px-6 lg:px-8">
+          <p>
+            © {new Date().getFullYear()} {publicEnv.siteName} · purplethistleprint.com
+          </p>
+          <a
+            href={publicEnv.superAdminUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1.5 text-thistle-100/85 hover:text-white"
+          >
+            <span>Platform &amp; Super Admin by {publicEnv.superAdminName}</span>
+            <ExternalLink className="h-3.5 w-3.5" />
+          </a>
         </div>
       </div>
     </footer>
