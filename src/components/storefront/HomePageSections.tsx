@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { AdminPortalCard } from "@/components/storefront/AdminPortalCard";
 import { FaqAccordion } from "@/components/storefront/FaqAccordion";
-import { formatGbpFromPence } from "@/lib/cms/defaults";
+import { CALL_FOR_UPDATE_LABEL } from "@/lib/cms/defaults";
 import { publicEnv } from "@/lib/env";
 import type { Product, SiteSection, UserProfile } from "@/types/domain";
 
@@ -330,9 +330,9 @@ export function HomePageSections({
 
                   <div className="mt-6 flex items-center justify-between border-t border-thistle-900/10 pt-4">
                     <div>
-                      <p className="text-xs text-stone">From</p>
-                      <p className="text-lg font-bold text-thistle-950">
-                        {formatGbpFromPence(product.base_price_pence)}
+                      <p className="text-xs text-stone">Pricing</p>
+                      <p className="text-base font-bold text-thistle-950">
+                        {CALL_FOR_UPDATE_LABEL}
                       </p>
                     </div>
                     <div className="text-right">
@@ -343,7 +343,7 @@ export function HomePageSections({
                         href={`/products/${product.slug}`}
                         className="mt-1 inline-flex items-center gap-1 text-sm font-semibold text-thistle-900 hover:text-thistle-700"
                       >
-                        Configure & Price
+                        View Options
                         <ArrowRight className="h-3.5 w-3.5" />
                       </Link>
                     </div>

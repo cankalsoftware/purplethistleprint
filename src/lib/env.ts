@@ -45,7 +45,7 @@ export function getServerEnv() {
     smtpPass: process.env.SMTP_PASS?.trim() ?? "",
     emailFrom:
       process.env.EMAIL_FROM?.trim() ||
-      "Purple Thistle Print <orders@purplethistleprint.com>",
+      "Purple Thistle Print <sales@purplethistleprint.com>",
     indexNowKey:
       process.env.INDEXNOW_KEY?.trim() || "b4f9c2e8a1d746039e5b2c8f4a71d6e0",
     indexNowAdminToken: process.env.INDEXNOW_ADMIN_TOKEN?.trim() ?? "",

@@ -2,7 +2,7 @@
 
 ## 1. Brand Voice & British English (`en-GB`)
 
-- **Brand:** Purple Thistle Print (`purplethistleprint.com`), continuing Glasgow's local print heritage formerly known as Purple Edge Graphics.
+- **Brand:** Purple Thistle Print (`purplethistleprint.com`), rooted in Bearsden, Glasgow with over 20 years of local printing and stationery heritage. **Never** mention any legacy shop name (such as "Purple Edge Graphics") on any public page, structured data, AI feed, or seed file.
 - **Tone:** Calm, dignified, compassionate, and dependable. Avoid aggressive urgency, slang, or promotional hype; emphasize personal care, free digital PDF proofing, and dependable 24-hour / same-day Glasgow turnaround.
 - **Locale & Currency:** Always use British English (`en-GB`, e.g., *personalise*, *acknowledgements*, *crematoria*) and format all prices in GBP (`£`) via `formatGbpFromPence` in `src/lib/cms/defaults.ts`.
 

@@ -1,42 +1,44 @@
 # Purple Thistle Print — Complete Reference
 
-> Compassionate funeral and memorial stationery printing studio serving families and funeral directors across Glasgow and the West of Scotland (rebranded from Purple Edge Graphics).
+> Compassionate funeral and memorial stationery printing studio rooted in Bearsden with over 20 years of trusted local printing and stationery craftsmanship serving families and funeral directors across Glasgow and the West of Scotland.
 
 - **Canonical URL:** https://purplethistleprint.com/
-- **Contact Email:** orders@purplethistleprint.com
+- **Contact Email:** sales@purplethistleprint.com
+- **Pricing:** Call for update (contact sales@purplethistleprint.com for current rates)
 - **Studio Hours:** Monday – Saturday · Priority Urgent Funeral Desk
-- **Currency:** GBP (£)
 
-## Service Areas Covered
+## Origin & Service Areas Covered
+
+With roots in Bearsden (Bearsden Cross / Drymen Road area) spanning more than 20 years of local printing and stationery expertise, Purple Thistle Print serves:
 
 - Bearsden & Milngavie
 - Glasgow City & West End
 - Southside & East Renfrewshire
 - Paisley, Clydebank & Lanarkshire
 
-Collection is available directly from the Glasgow studio (£0.00), alongside Glasgow local hand-delivery to crematoria and funeral parlours (£8.00) or tracked UK courier delivery (£12.00).
+Collection is available directly from the local studio, alongside Glasgow local hand-delivery to crematoria and funeral parlours or tracked UK courier delivery (Call for current pricing update).
 
 ## Funeral & Memorial Print Catalogue (/products)
 
-Every order includes layout assistance, photo retouching inspection, and a digital PDF proof before printing begins.
+Every order includes layout assistance, photo retouching inspection, and a digital PDF proof before printing begins. Pricing is provided on enquiry (**Call for update**).
 
 1. **Funeral Order of Service Booklet (4pp – 16pp)** — `/products/funeral-order-of-service-8pp`
-   - Starting from **£45.00** · **24hr turnaround**
+   - **Pricing:** Call for update · **24hr turnaround**
    - Options: 25–150 copies; 300gsm Smooth Silk, 350gsm Warm Uncoated, or 300gsm Ivory Hammered; 4pp–16pp.
 2. **Funeral Invitation & Announcement Cards** — `/products/funeral-invitation-cards`
-   - Starting from **£32.00** · **24hr turnaround**
+   - **Pricing:** Call for update · **24hr turnaround**
    - Options: 25–100 cards & envelopes; 350gsm Silk, 350gsm Uncoated, or 300gsm Hammered; A5 flat/folded or A6 flat.
 3. **Laminated Memorial Bookmarks** — `/products/memorial-keepsake-bookmarks`
-   - Starting from **£28.00** · **24hr turnaround**
+   - **Pricing:** Call for update · **24hr turnaround**
    - Options: 25–100 bookmarks; 400gsm Matt Laminated or Velvet Soft-Touch; optional Purple Thistle satin ribbon.
 4. **Memorial Thank-You & Acknowledgement Cards** — `/products/funeral-thank-you-cards`
-   - Starting from **£29.00** · **48hr turnaround**
+   - **Pricing:** Call for update · **48hr turnaround**
    - Options: 25–100 cards & envelopes; 350gsm Warm Uncoated or 300gsm Ivory Hammered; blank inside or printed message.
 5. **Tribute Photo Board (A2 / A1 Foamex)** — `/products/tribute-photo-easel-board`
-   - Starting from **£38.00** · **24hr turnaround** (Same-Day Glasgow option)
+   - **Pricing:** Call for update · **24hr turnaround** (Same-Day Glasgow option)
    - Options: A2 or A1 5mm Foamex; single portrait or multi-photo memory collage; anti-glare satin mount.
 6. **Personalised Book of Condolence** — `/products/memory-condolence-book`
-   - Starting from **£42.00** · **48hr turnaround**
+   - **Pricing:** Call for update · **48hr turnaround**
    - Options: Linen Purple Thistle or Charcoal Slate hardback; 60 or 100 archival cream pages; optional slipcase.
 
 ## Information Pages & Guides
@@ -48,18 +50,13 @@ Every order includes layout assistance, photo retouching inspection, and a digit
 - **What to Include in a Funeral Order of Service Booklet:** https://purplethistleprint.com/guides/what-to-include-in-a-funeral-order-of-service
 - **Preparing Family Photographs for Memorial Printing:** https://purplethistleprint.com/guides/preparing-family-photos-for-memorial-printing
 
-## Payment Options
-
-- **Pay Upfront (Stripe Checkout):** Instant GBP card checkout when placing the order.
-- **Request Proof / Pay on Approval:** Review and approve the digital PDF proof first, then settle payment before printing.
-
 ## Frequently Asked Questions
 
 ### How quickly can you print Funeral Orders of Service in Glasgow?
 Once your digital proof is approved, standard orders are printed within 24 hours, with same-day urgent turnaround available for Glasgow services.
 
 ### Do I pay before seeing the proof?
-You choose. You can pay securely by card upfront in GBP (£) or choose Request Proof / Pay on Approval and settle once you are happy with the final PDF.
+You choose. You can arrange card payment or choose Request Proof / Quote Update and settle once you are happy with the final PDF.
 
 ### What if our photographs are old or low resolution?
 Upload what you have in your Member Portal. We inspect every photo and advise if any restoration or layout adjustment is needed before printing.

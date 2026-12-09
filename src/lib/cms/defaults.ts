@@ -4,20 +4,36 @@ import type {
   DeliveryOptionInfo,
   Product,
   SiteSection,
+  SocialLink,
 } from "@/types/domain";
+
+export const CALL_FOR_UPDATE_LABEL = "Call for update";
+
+export const DEFAULT_SOCIAL_LINKS: SocialLink[] = [
+  {
+    platform: "Facebook",
+    label: "Facebook",
+    url: "https://www.facebook.com/",
+  },
+  {
+    platform: "Instagram",
+    label: "Instagram",
+    url: "https://www.instagram.com/",
+  },
+];
 
 export const DEFAULT_SITE_SECTIONS: Record<string, SiteSection> = {
   announcement: {
     section_key: "announcement",
     page_slug: "home",
     title: "Announcement Bar",
-    heading: "Compassionate 24-Hour Funeral Stationery Printing in Glasgow",
+    heading: "Compassionate 24-Hour Funeral Stationery Printing in Bearsden & Glasgow",
     subheading:
       "Free digital PDF proof before we print · Local collection in Glasgow or express courier delivery",
     body_json: {
-      badge: "Glasgow Specialist Print",
+      badge: "Over 20 Years in Bearsden & Glasgow",
       phone: "0141 000 0000",
-      email: "orders@purplethistleprint.com",
+      email: "sales@purplethistleprint.com",
     },
     cta_label: "Start an Order",
     cta_href: "#products",
@@ -35,10 +51,10 @@ export const DEFAULT_SITE_SECTIONS: Record<string, SiteSection> = {
     subheading:
       "From bespoke Orders of Service and memorial bookmarks to funeral invitation and thank-you cards — thoughtfully typeset with free digital proofs and rapid local turnaround.",
     body_json: {
-      eyebrow: "Purple Thistle Print · Continuing Glasgow's Local Print Heritage",
+      eyebrow: "Purple Thistle Print · Over 20 Years Rooted in Bearsden, Glasgow",
       highlights: [
         "Same-day & 24-hour Glasgow print turnaround",
-        "Pay online by card or request a proof & pay on approval",
+        "Request a digital proof first or arrange payment on approval",
         "Dedicated support for families & funeral directors",
       ],
     },
@@ -153,9 +169,9 @@ export const DEFAULT_SITE_SECTIONS: Record<string, SiteSection> = {
     page_slug: "home",
     title: "Glasgow Local Service",
     heading:
-      "Serving Families & Funeral Directors Across Glasgow & the West of Scotland",
+      "Over 20 Years Serving Families & Funeral Directors in Bearsden & Greater Glasgow",
     subheading:
-      "Formerly operating locally as Purple Edge Graphics, Purple Thistle Print continues a trusted tradition of personal print care across Bearsden, Milngavie, West End, Southside, and Greater Glasgow.",
+      "Born in Bearsden and trusted by local residents for more than two decades of printing and stationery craftsmanship, Purple Thistle Print serves Bearsden, Milngavie, West End, Southside, and the West of Scotland with personal, unhurried care.",
     body_json: {
       areas: [
         "Bearsden & Milngavie",
@@ -277,12 +293,14 @@ export const DEFAULT_SITE_SECTIONS: Record<string, SiteSection> = {
     title: "Footer Contact & Details",
     heading: "Purple Thistle Print",
     subheading:
-      "Compassionate funeral stationery, orders of service, and memorial keepsakes printed in Glasgow.",
+      "Compassionate funeral stationery, orders of service, and memorial keepsakes rooted in Bearsden and serving Greater Glasgow.",
     body_json: {
-      address: "Glasgow, Scotland (Bearsden & Greater Glasgow Service)",
+      address: "Bearsden & Greater Glasgow, Scotland",
       phone: "0141 000 0000",
-      email: "orders@purplethistleprint.com",
-      legacyNote: "Rebranded from Purple Edge Graphics to Purple Thistle Print",
+      email: "sales@purplethistleprint.com",
+      heritageNote:
+        "Over 20 years of trusted local printing & stationery care in Bearsden and Glasgow",
+      socialLinks: DEFAULT_SOCIAL_LINKS,
     },
     cta_label: null,
     cta_href: null,
@@ -483,23 +501,25 @@ export const DEFAULT_CMS_PAGES: CmsPage[] = [
     slug: "about-us",
     title: "About Purple Thistle Print",
     excerpt:
-      "Local Glasgow bereavement & memorial stationery specialists continuing the craft of Purple Edge Graphics.",
-    content_md: `## Local Heritage, Quiet Care
+      "Over 20 years of trusted local printing and stationery craftsmanship rooted in Bearsden and serving families across Greater Glasgow.",
+    content_md: `## Over 20 Years Rooted in Bearsden
 
-Purple Thistle Print continues a trusted Glasgow print tradition formerly known locally as **Purple Edge Graphics**. When a family or funeral director reaches out to us, time is often short and details matter deeply.
+Purple Thistle Print has its origins in **Bearsden, Glasgow** (Bearsden Cross & Drymen Road area), where our team spent more than **20 years**—and over 25 years of high-street print and stationery heritage—earning the trust of local families, schools, and community organisations.
+
+Following the transition from our traditional Bearsden shopfront to a dedicated modern digital studio, we continue to serve Bearsden, Milngavie, East Dunbartonshire, and Greater Glasgow with the same personal attention, careful typesetting, and dependable turnaround locals have relied on for decades.
 
 ### How We Work With Families & Funeral Directors
 
 - **Dedicated proof inspection:** Every photograph, hymn verse, and date is checked carefully before a digital PDF proof is shared in your Member Portal.
 - **Calm, unhurried revisions:** Need family members in different cities to review wording? Share your PDF proof and request changes as many times as needed prior to approval.
-- **Glasgow & West of Scotland reliability:** Whether collecting in person or arranging local delivery to a crematorium or funeral parlour, we print to dependable deadlines.
+- **Bearsden & West of Scotland reliability:** Whether collecting locally or arranging delivery to a crematorium or funeral parlour, we print to dependable deadlines.
 
-### Platform Support
+### Personal Quote & Platform Support
 
-Our online client ordering portal and CMS platform are supported locally alongside **cankalsoftware.com** so families and staff always have fast, dependable tools.`,
-    meta_title: "About Us | Purple Thistle Print Glasgow",
+For current pricing updates or bespoke stationery requests, please call our studio desk or email **sales@purplethistleprint.com**. Our online client ordering portal and CMS platform are supported alongside **cankalsoftware.com** so families and staff always have fast, dependable tools.`,
+    meta_title: "About Us | Purple Thistle Print Bearsden & Glasgow",
     meta_description:
-      "Learn about Purple Thistle Print in Glasgow, continuing local memorial stationery and order of service printing.",
+      "Over 20 years of local printing and funeral stationery heritage rooted in Bearsden, serving families and funeral directors across Glasgow.",
     is_published: true,
   },
   {
@@ -510,7 +530,7 @@ Our online client ordering portal and CMS platform are supported locally alongsi
       "24-hour print turnaround, urgent same-day options, local collection, and courier dispatch.",
     content_md: `## Priority Funeral Print Schedules
 
-Because funeral services run to fixed dates, every memorial order receives priority scheduling in our Glasgow print studio.
+Because funeral services run to fixed dates, every memorial order receives priority scheduling in our studio.
 
 ### Standard & Same-Day Turnaround
 
@@ -518,14 +538,16 @@ Because funeral services run to fixed dates, every memorial order receives prior
 - **Urgent Same-Day Glasgow Print:** Available by arrangement for morning proof approvals when a service is taking place the following morning.
 - **Condolence Books & Thank-You Cards:** Typically ready within 48 hours of final sign-off.
 
-### Collection & Delivery Options (GBP)
+### Collection & Delivery Options
 
-1. **Glasgow Studio Collection (£0.00):** Collect directly at an agreed pickup window.
-2. **Glasgow Local Delivery (£8.00):** Hand-delivery across Bearsden, Milngavie, West End, Southside, and local crematoria or funeral directors.
-3. **Tracked UK Courier (£12.00):** Secure boxed next-working-day courier delivery across Scotland and the rest of the UK.`,
+1. **Glasgow Studio Collection (Call for update):** Collect directly at an agreed pickup window.
+2. **Bearsden & Glasgow Local Delivery (Call for update):** Hand-delivery across Bearsden, Milngavie, West End, Southside, and local crematoria or funeral directors.
+3. **Tracked UK Courier (Call for update):** Secure boxed next-working-day courier delivery across Scotland and the rest of the UK.
+
+For current pricing updates, call our print desk or email **sales@purplethistleprint.com**.`,
     meta_title: "Turnaround & Delivery | Purple Thistle Print Glasgow",
     meta_description:
-      "Fast 24-hour funeral order of service printing with Glasgow collection and West of Scotland delivery.",
+      "Fast 24-hour funeral order of service printing with Bearsden & Glasgow collection and West of Scotland delivery.",
     is_published: true,
   },
   {

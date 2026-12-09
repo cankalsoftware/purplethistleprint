@@ -9,7 +9,7 @@ import {
   UploadCloud,
 } from "lucide-react";
 import { createOrderAction } from "@/app/account/actions";
-import { DELIVERY_METHODS, formatGbpFromPence } from "@/lib/cms/defaults";
+import { CALL_FOR_UPDATE_LABEL, DELIVERY_METHODS } from "@/lib/cms/defaults";
 import {
   calculateOrderPricing,
   MAX_UPLOAD_FILES,
@@ -142,8 +142,7 @@ export function MemberOrderForm({
             >
               {products.map((product) => (
                 <option key={product.slug} value={product.slug}>
-                  {product.name} — From{" "}
-                  {formatGbpFromPence(product.base_price_pence)}
+                  {product.name} — {CALL_FOR_UPDATE_LABEL}
                 </option>
               ))}
             </select>
@@ -173,9 +172,7 @@ export function MemberOrderForm({
                     >
                       <span>{opt.label}</span>
                       <span className="text-xs text-thistle-700">
-                        {opt.price_delta_pence === 0
-                          ? "Included"
-                          : `+${formatGbpFromPence(opt.price_delta_pence)}`}
+                        {selected ? "Selected" : "Select"}
                       </span>
                     </button>
                   );
@@ -374,10 +371,8 @@ export function MemberOrderForm({
                       <p className="text-xs text-stone">{option.description}</p>
                     </div>
                   </div>
-                  <span className="text-xs font-bold text-thistle-900">
-                    {option.price_pence === 0
-                      ? "Free"
-                      : formatGbpFromPence(option.price_pence)}
+                  <span className="text-xs font-semibold text-thistle-900">
+                    {selected ? "Selected" : CALL_FOR_UPDATE_LABEL}
                   </span>
                 </button>
               );
@@ -438,7 +433,7 @@ export function MemberOrderForm({
 
           <div className="space-y-2.5">
             <p className="text-sm font-medium text-ink">
-              Payment Preference (GBP £)
+              Payment & Quote Preference
             </p>
             <div className="grid gap-3 sm:grid-cols-2">
               <button
@@ -452,11 +447,11 @@ export function MemberOrderForm({
               >
                 <div className="flex items-center gap-2 text-sm font-semibold text-thistle-950">
                   <FileCheck2 className="h-4 w-4 text-thistle-700" />
-                  Request Proof / Pay on Approval
+                  Request Proof / Quote Update
                 </div>
                 <p className="mt-1 text-xs text-stone">
-                  Submit order without paying today; settle by card once your
-                  PDF proof is approved.
+                  Submit order without paying today; confirm pricing & settle
+                  once your PDF proof is approved.
                 </p>
               </button>
 
@@ -471,10 +466,10 @@ export function MemberOrderForm({
               >
                 <div className="flex items-center gap-2 text-sm font-semibold text-thistle-950">
                   <CreditCard className="h-4 w-4 text-thistle-700" />
-                  Pay Online Now (Stripe GBP)
+                  Arrange Card Payment
                 </div>
                 <p className="mt-1 text-xs text-stone">
-                  Complete secure card checkout immediately; free digital
+                  Complete online card checkout when ready; free digital
                   proofing still applies.
                 </p>
               </button>
@@ -508,25 +503,18 @@ export function MemberOrderForm({
               )
             )}
             <div className="flex items-center justify-between text-stone">
-              <dt>Print Subtotal</dt>
-              <dd className="font-medium text-ink">
-                {formatGbpFromPence(pricing.subtotalPence)}
-              </dd>
-            </div>
-            <div className="flex items-center justify-between text-stone">
               <dt>Collection / Delivery</dt>
               <dd className="font-medium text-ink">
-                {pricing.deliveryPence === 0
-                  ? "Free"
-                  : formatGbpFromPence(pricing.deliveryPence)}
+                {DELIVERY_METHODS.find((d) => d.method === deliveryMethod)
+                  ?.label ?? "Glasgow Studio Collection"}
               </dd>
             </div>
           </dl>
 
           <div className="flex items-baseline justify-between">
-            <span className="text-sm font-medium text-stone">Total (GBP)</span>
-            <span className="font-serif text-3xl font-bold text-thistle-950">
-              {formatGbpFromPence(pricing.totalPence)}
+            <span className="text-sm font-medium text-stone">Pricing</span>
+            <span className="font-serif text-2xl font-bold text-thistle-950">
+              {CALL_FOR_UPDATE_LABEL}
             </span>
           </div>
 

@@ -126,6 +126,12 @@ export interface DeliveryOptionInfo {
   price_pence: number;
 }
 
+export interface SocialLink {
+  platform: string;
+  label: string;
+  url: string;
+}
+
 export interface Order {
   id: string;
   order_number: string;

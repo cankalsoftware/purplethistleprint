@@ -14,6 +14,10 @@ export const metadata: Metadata = {
   },
   description: SEO_DEFAULT_DESCRIPTION,
   metadataBase: new URL(SEO_SITE_URL),
+  icons: {
+    icon: "/logo.jpg",
+    apple: "/logo.jpg",
+  },
   alternates: {
     canonical: buildCanonicalUrl("/"),
   },

@@ -7,9 +7,10 @@ import {
   CheckCircle2,
   CreditCard,
   FileCheck2,
+  PhoneCall,
   Truck,
 } from "lucide-react";
-import { DELIVERY_METHODS, formatGbpFromPence } from "@/lib/cms/defaults";
+import { CALL_FOR_UPDATE_LABEL, DELIVERY_METHODS } from "@/lib/cms/defaults";
 import type {
   DeliveryMethod,
   PaymentMethod,
@@ -63,16 +64,9 @@ export function ProductConfigurator({ product }: ProductConfiguratorProps) {
     return list;
   }, [groupedOptions, selections]);
 
-  const optionsDeltaPence = selectedOptionObjects.reduce(
-    (sum, opt) => sum + opt.price_delta_pence,
-    0
-  );
-  const subtotalPence = product.base_price_pence + optionsDeltaPence;
-
   const deliveryInfo =
     DELIVERY_METHODS.find((d) => d.method === deliveryMethod) ??
     DELIVERY_METHODS[0];
-  const totalPence = subtotalPence + deliveryInfo.price_pence;
 
   const encodedSelections = selectedOptionObjects
     .map((opt) => `${opt.option_group}: ${opt.label}`)
@@ -82,7 +76,6 @@ export function ProductConfigurator({ product }: ProductConfiguratorProps) {
     product: product.slug,
     payment: paymentMethod,
     delivery: deliveryMethod,
-    total: String(totalPence),
     ...(encodedSelections ? { opts: encodedSelections } : {}),
   }).toString();
 
@@ -118,9 +111,7 @@ export function ProductConfigurator({ product }: ProductConfiguratorProps) {
                   >
                     <span className="text-sm font-medium">{opt.label}</span>
                     <span className="text-xs font-semibold text-thistle-700">
-                      {opt.price_delta_pence === 0
-                        ? "Included"
-                        : `+${formatGbpFromPence(opt.price_delta_pence)}`}
+                      {selected ? "Selected" : "Select"}
                     </span>
                   </button>
                 );
@@ -132,7 +123,7 @@ export function ProductConfigurator({ product }: ProductConfiguratorProps) {
         {/* Delivery Method */}
         <fieldset className="rounded-2xl border border-thistle-900/10 bg-white p-6">
           <legend className="px-1 font-serif text-xl font-semibold text-thistle-950">
-            Collection or Delivery (Glasgow & UK)
+            Collection or Delivery (Bearsden, Glasgow & UK)
           </legend>
           <div className="mt-3 space-y-3">
             {DELIVERY_METHODS.map((option) => {
@@ -159,10 +150,8 @@ export function ProductConfigurator({ product }: ProductConfiguratorProps) {
                       </p>
                     </div>
                   </div>
-                  <span className="shrink-0 text-xs font-bold text-thistle-900">
-                    {option.price_pence === 0
-                      ? "Free"
-                      : formatGbpFromPence(option.price_pence)}
+                  <span className="shrink-0 text-xs font-semibold text-thistle-900">
+                    {selected ? "Selected" : CALL_FOR_UPDATE_LABEL}
                   </span>
                 </button>
               );
@@ -173,7 +162,7 @@ export function ProductConfigurator({ product }: ProductConfiguratorProps) {
         {/* Payment Preference */}
         <fieldset className="rounded-2xl border border-thistle-900/10 bg-white p-6">
           <legend className="px-1 font-serif text-xl font-semibold text-thistle-950">
-            Payment Preference (GBP £)
+            Payment & Quote Preference
           </legend>
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
             <button
@@ -187,11 +176,11 @@ export function ProductConfigurator({ product }: ProductConfiguratorProps) {
             >
               <div className="flex items-center gap-2 text-sm font-semibold text-thistle-950">
                 <FileCheck2 className="h-4 w-4 text-thistle-700" />
-                Request Proof / Pay on Approval
+                Request Proof / Quote Update
               </div>
               <p className="mt-1.5 text-xs leading-relaxed text-stone">
-                Review and sign off your digital PDF proof first, then settle
-                before we print.
+                Review your digital PDF proof and confirm current pricing before
+                we print.
               </p>
             </button>
 
@@ -206,75 +195,70 @@ export function ProductConfigurator({ product }: ProductConfiguratorProps) {
             >
               <div className="flex items-center gap-2 text-sm font-semibold text-thistle-950">
                 <CreditCard className="h-4 w-4 text-thistle-700" />
-                Pay Online by Card (Stripe)
+                Arrange Card Payment
               </div>
               <p className="mt-1.5 text-xs leading-relaxed text-stone">
-                Complete payment immediately in GBP (£); free PDF proofing is
-                still included.
+                Proceed to online card settlement once confirmed in your client
+                portal.
               </p>
             </button>
           </div>
         </fieldset>
       </div>
 
-      {/* Live Estimate Summary */}
+      {/* Summary Sidebar */}
       <aside className="lg:col-span-5">
         <div className="sticky top-28 rounded-2xl border border-thistle-900/15 bg-white p-7 shadow-sm">
           <p className="text-xs font-semibold uppercase tracking-widest text-thistle-700">
-            Estimated Summary
+            Selected Specification
           </p>
           <h2 className="mt-1 font-serif text-2xl font-semibold text-thistle-950">
             {product.name}
           </h2>
 
           <dl className="mt-5 space-y-3 border-y border-thistle-900/10 py-4 text-sm">
-            <div className="flex items-center justify-between text-stone">
-              <dt>Base format</dt>
-              <dd className="font-medium text-ink">
-                {formatGbpFromPence(product.base_price_pence)}
-              </dd>
-            </div>
             {selectedOptionObjects.map((opt) => (
               <div
                 key={opt.id}
                 className="flex items-center justify-between gap-4 text-stone"
               >
-                <dt>
-                  {opt.option_group}:{" "}
-                  <span className="text-ink">{opt.label}</span>
-                </dt>
-                <dd className="shrink-0 font-medium text-ink">
-                  {opt.price_delta_pence === 0
-                    ? "Included"
-                    : `+${formatGbpFromPence(opt.price_delta_pence)}`}
-                </dd>
+                <dt>{opt.option_group}</dt>
+                <dd className="font-medium text-ink">{opt.label}</dd>
               </div>
             ))}
             <div className="flex items-center justify-between text-stone">
-              <dt>{deliveryInfo.label}</dt>
-              <dd className="font-medium text-ink">
-                {deliveryInfo.price_pence === 0
-                  ? "Free"
-                  : formatGbpFromPence(deliveryInfo.price_pence)}
-              </dd>
+              <dt>Delivery</dt>
+              <dd className="font-medium text-ink">{deliveryInfo.label}</dd>
             </div>
           </dl>
 
           <div className="mt-4 flex items-baseline justify-between">
-            <span className="text-sm font-medium text-stone">
-              Estimated Total (GBP)
-            </span>
-            <span className="font-serif text-3xl font-bold text-thistle-950">
-              {formatGbpFromPence(totalPence)}
+            <span className="text-sm font-medium text-stone">Pricing</span>
+            <span className="font-serif text-2xl font-bold text-thistle-950">
+              {CALL_FOR_UPDATE_LABEL}
             </span>
           </div>
+
+          <p className="mt-2 inline-flex items-center gap-1.5 text-xs text-stone">
+            <PhoneCall className="h-3.5 w-3.5 text-thistle-700" />
+            <span>
+              Call our studio desk or email{" "}
+              <a
+                href="mailto:sales@purplethistleprint.com"
+                className="font-semibold text-thistle-900 hover:underline"
+              >
+                sales@purplethistleprint.com
+              </a>{" "}
+              for current rates.
+            </span>
+          </p>
 
           <div className="mt-6 space-y-3">
             <Link
               href={`/account?${portalQuery}`}
               className="flex w-full items-center justify-center gap-2 rounded-xl bg-thistle-900 px-5 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-thistle-950"
             >
-              <span>Continue in Client Portal</span>
+              <span>Continue to Request Quote & Proof</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
 

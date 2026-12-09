@@ -13,7 +13,7 @@ import { OrderStatusTimeline } from "@/components/portal/OrderStatusTimeline";
 import { PayOrderButton } from "@/components/portal/PayOrderButton";
 import { ProofReviewCard } from "@/components/portal/ProofReviewCard";
 import { hasRequiredRole, requireRole } from "@/lib/auth/rbac";
-import { formatGbpFromPence } from "@/lib/cms/defaults";
+import { CALL_FOR_UPDATE_LABEL } from "@/lib/cms/defaults";
 import {
   DELIVERY_METHOD_LABELS,
   ORDER_STATUS_BADGE_CLASSES,
@@ -155,8 +155,10 @@ export default async function OrderDetailPage({
                 <h3 className="font-serif text-xl font-semibold text-thistle-950">
                   {item.product_name}
                 </h3>
-                <span className="text-sm font-bold text-thistle-950">
-                  {formatGbpFromPence(item.line_total_pence)}
+                <span className="text-xs font-semibold text-thistle-900">
+                  {order.payment_status === "PAID"
+                    ? "Paid"
+                    : CALL_FOR_UPDATE_LABEL}
                 </span>
               </div>
 
@@ -254,29 +256,36 @@ export default async function OrderDetailPage({
 
         <section className="rounded-2xl border border-thistle-900/10 bg-white p-6 space-y-5 lg:col-span-5">
           <h2 className="font-serif text-2xl font-semibold text-thistle-950">
-            Payment & Total (GBP)
+            Quote & Payment Status
           </h2>
 
           <dl className="space-y-2.5 border-y border-thistle-900/10 py-4 text-sm">
             <div className="flex justify-between text-stone">
-              <dt>Print Subtotal</dt>
+              <dt>Delivery Option</dt>
               <dd className="font-medium text-ink">
-                {formatGbpFromPence(order.subtotal_pence)}
-              </dd>
-            </div>
-            <div className="flex justify-between text-stone">
-              <dt>Delivery</dt>
-              <dd className="font-medium text-ink">
-                {order.delivery_pence === 0
-                  ? "Free"
-                  : formatGbpFromPence(order.delivery_pence)}
+                {DELIVERY_METHOD_LABELS[order.delivery_method]}
               </dd>
             </div>
             <div className="flex justify-between text-base font-bold text-thistle-950">
-              <dt>Total</dt>
-              <dd>{formatGbpFromPence(order.total_pence)}</dd>
+              <dt>Pricing</dt>
+              <dd>
+                {order.payment_status === "PAID"
+                  ? "Paid"
+                  : CALL_FOR_UPDATE_LABEL}
+              </dd>
             </div>
           </dl>
+
+          <p className="text-xs leading-relaxed text-stone">
+            Please call our studio desk or email{" "}
+            <a
+              href="mailto:sales@purplethistleprint.com"
+              className="font-semibold text-thistle-900 hover:underline"
+            >
+              sales@purplethistleprint.com
+            </a>{" "}
+            for current pricing updates on this order.
+          </p>
 
           <div className="space-y-1.5 text-sm">
             <p className="text-xs font-semibold uppercase tracking-wider text-stone">
@@ -293,10 +302,7 @@ export default async function OrderDetailPage({
           {order.payment_status !== "PAID" &&
           order.payment_status !== "REFUNDED" &&
           order.status !== "CANCELLED" ? (
-            <PayOrderButton
-              orderId={order.id}
-              totalPence={order.total_pence}
-            />
+            <PayOrderButton orderId={order.id} />
           ) : null}
         </section>
       </div>

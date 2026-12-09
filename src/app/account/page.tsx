@@ -8,7 +8,7 @@ import {
   SlidersHorizontal,
 } from "lucide-react";
 import { requireRole } from "@/lib/auth/rbac";
-import { formatGbpFromPence } from "@/lib/cms/defaults";
+import { CALL_FOR_UPDATE_LABEL } from "@/lib/cms/defaults";
 import {
   ORDER_STATUS_BADGE_CLASSES,
   ORDER_STATUS_LABELS,
@@ -33,7 +33,6 @@ export default async function AccountPage({ searchParams }: AccountPageProps) {
   ]);
 
   const orders = await getMemberOrders(user.id);
-  const totalPence = params.total ? Number(params.total) : NaN;
   const hasSelectedProduct = Boolean(params.product);
 
   const activeCount = orders.filter(
@@ -83,11 +82,9 @@ export default async function AccountPage({ searchParams }: AccountPageProps) {
             </div>
 
             <div className="flex flex-col items-end gap-2">
-              {Number.isFinite(totalPence) && totalPence > 0 ? (
-                <p className="font-serif text-2xl font-bold text-thistle-950">
-                  {formatGbpFromPence(totalPence)}
-                </p>
-              ) : null}
+              <p className="font-serif text-xl font-bold text-thistle-950">
+                {CALL_FOR_UPDATE_LABEL}
+              </p>
               <Link
                 href={newOrderHref}
                 className="inline-flex items-center gap-2 rounded-xl bg-thistle-900 px-5 py-2.5 text-xs font-semibold text-white hover:bg-thistle-950"
@@ -230,8 +227,10 @@ export default async function AccountPage({ searchParams }: AccountPageProps) {
                 </div>
 
                 <div className="flex items-center justify-between gap-4 sm:flex-col sm:items-end">
-                  <p className="font-serif text-2xl font-bold text-thistle-950">
-                    {formatGbpFromPence(order.total_pence)}
+                  <p className="font-serif text-lg font-bold text-thistle-950">
+                    {order.payment_status === "PAID"
+                      ? "Paid"
+                      : CALL_FOR_UPDATE_LABEL}
                   </p>
                   <Link
                     href={`/account/orders/${order.id}`}

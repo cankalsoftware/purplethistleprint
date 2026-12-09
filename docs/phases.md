@@ -58,6 +58,16 @@ Structured phase-by-phase build log for maintainers, AI agents, and `cankalsoftw
 
 ---
 
+## Brand Refresh & Admin Footer Social Links Update
+- **Status:** Completed (`2026-12-09`)
+- **Scope & Deliverables:**
+  - Integrated `public/logo.jpg` across `ThistleLogo.tsx` (`next/image`) and `src/app/layout.tsx` metadata icons.
+  - Added editable `socialLinks` in `footer.body_json`, dynamic social icons in `SiteFooter.tsx`, and a live **Footer & Social Links CMS** editor in `/admin` (`src/app/admin/actions.ts`, `AdminFooterSocialEditor.tsx`).
+  - Replaced displayed GBP prices across storefront cards, product configurator, Member Portal, `Turnaround & Delivery` page, Schema.org `Offer` JSON-LD, and `llms*.txt` with `"Call for update"`.
+  - Updated contact email to `sales@purplethistleprint.com`, updated `About Us` & `Bearsden & Glasgow` heritage copy to reflect over 20 years of Bearsden printing & stationery roots, and removed all legacy shop-name mentions across public pages, structured data, `llms*.txt`, and `supabase/migrations/seed.sql`.
+
+---
+
 ## Upcoming Phases Roadmap
 
 | Phase | Target Scope | Status |

@@ -1,11 +1,107 @@
 import Link from "next/link";
-import { ExternalLink, Mail, MapPin, Phone } from "lucide-react";
+import {
+  ExternalLink,
+  Globe,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Phone,
+  Share2,
+} from "lucide-react";
 import { ThistleLogo } from "@/components/brand/ThistleLogo";
+import { DEFAULT_SOCIAL_LINKS } from "@/lib/cms/defaults";
 import { publicEnv } from "@/lib/env";
-import type { SiteSection } from "@/types/domain";
+import type { SiteSection, SocialLink } from "@/types/domain";
 
 interface SiteFooterProps {
   footerSection?: SiteSection;
+}
+
+function parseSafeSocialLinks(raw: unknown): SocialLink[] {
+  if (!Array.isArray(raw)) {
+    return DEFAULT_SOCIAL_LINKS;
+  }
+
+  const parsed: SocialLink[] = [];
+  for (const item of raw) {
+    if (!item || typeof item !== "object") continue;
+    const obj = item as Record<string, unknown>;
+    const platform =
+      typeof obj.platform === "string" ? obj.platform.trim() : "";
+    const label = typeof obj.label === "string" ? obj.label.trim() : "";
+    const url = typeof obj.url === "string" ? obj.url.trim() : "";
+    if (!url || (!url.startsWith("https://") && !url.startsWith("http://"))) {
+      continue;
+    }
+    parsed.push({
+      platform: platform || "Website",
+      label: label || platform || "Social Link",
+      url,
+    });
+  }
+
+  return parsed.length > 0 ? parsed : DEFAULT_SOCIAL_LINKS;
+}
+
+function renderSocialIcon(platform: string) {
+  const key = platform.toLowerCase();
+  if (key.includes("facebook")) {
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        className="h-4 w-4"
+        aria-hidden="true"
+      >
+        <path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.1H8v3h2.2V21h3.3z" />
+      </svg>
+    );
+  }
+  if (key.includes("instagram")) {
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        className="h-4 w-4"
+        aria-hidden="true"
+      >
+        <rect x="3" y="3" width="18" height="18" rx="5" />
+        <circle cx="12" cy="12" r="4" />
+        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+      </svg>
+    );
+  }
+  if (key.includes("linkedin")) {
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        className="h-4 w-4"
+        aria-hidden="true"
+      >
+        <path d="M6.9 8.5a1.9 1.9 0 1 1 0-3.8 1.9 1.9 0 0 1 0 3.8zM5.2 10h3.4v9.5H5.2V10zm5.5 0H14v1.3h.1c.5-.9 1.6-1.6 3.1-1.6 3.3 0 3.9 2.1 3.9 4.9v4.9h-3.4v-4.3c0-1 0-2.4-1.5-2.4s-1.7 1.1-1.7 2.3v4.4h-3.4V10z" />
+      </svg>
+    );
+  }
+  if (key.includes("youtube")) {
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        className="h-4 w-4"
+        aria-hidden="true"
+      >
+        <path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5a2.7 2.7 0 0 0-1.9 1.9A28 28 0 0 0 2 12a28 28 0 0 0 .4 4.8 2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9A28 28 0 0 0 22 12a28 28 0 0 0-.4-4.8zM10 15.1V8.9l5.2 3.1-5.2 3.1z" />
+      </svg>
+    );
+  }
+  if (key.includes("whatsapp")) return <MessageCircle className="h-4 w-4" />;
+  if (key.includes("x") || key.includes("twitter") || key.includes("tiktok")) {
+    return <Share2 className="h-4 w-4" />;
+  }
+  return <Globe className="h-4 w-4" />;
 }
 
 export function SiteFooter({ footerSection }: SiteFooterProps) {
@@ -13,14 +109,17 @@ export function SiteFooter({ footerSection }: SiteFooterProps) {
   const address =
     typeof body.address === "string"
       ? body.address
-      : "Glasgow, Scotland (Bearsden & Greater Glasgow Service)";
+      : "Bearsden & Greater Glasgow, Scotland";
   const phone = typeof body.phone === "string" ? body.phone : "0141 000 0000";
   const email =
-    typeof body.email === "string" ? body.email : "orders@purplethistleprint.com";
-  const legacyNote =
-    typeof body.legacyNote === "string"
-      ? body.legacyNote
-      : "Continuing Glasgow's print tradition from Purple Edge Graphics";
+    typeof body.email === "string"
+      ? body.email
+      : "sales@purplethistleprint.com";
+  const heritageNote =
+    typeof body.heritageNote === "string"
+      ? body.heritageNote
+      : "Over 20 years of trusted local printing & stationery care in Bearsden and Glasgow";
+  const socialLinks = parseSafeSocialLinks(body.socialLinks);
 
   return (
     <footer className="border-t border-thistle-900/10 bg-thistle-950 text-thistle-100">
@@ -29,9 +128,31 @@ export function SiteFooter({ footerSection }: SiteFooterProps) {
           <ThistleLogo inverted />
           <p className="max-w-md text-sm leading-relaxed text-thistle-100/80">
             {footerSection?.subheading ||
-              "Compassionate funeral stationery, orders of service, and memorial keepsakes printed in Glasgow."}
+              "Compassionate funeral stationery, orders of service, and memorial keepsakes rooted in Bearsden and serving Greater Glasgow."}
           </p>
-          <p className="text-xs text-amber-200/90">{legacyNote}</p>
+          <p className="text-xs text-amber-200/90">{heritageNote}</p>
+
+          {socialLinks.length > 0 ? (
+            <div className="pt-2 space-y-2">
+              <p className="text-xs font-semibold uppercase tracking-wider text-white/80">
+                Follow Us
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {socialLinks.map((link, idx) => (
+                  <a
+                    key={`${link.platform}-${idx}`}
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-white/20"
+                  >
+                    {renderSocialIcon(link.platform)}
+                    <span>{link.label}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          ) : null}
         </div>
 
         <div className="space-y-3">
@@ -100,7 +221,7 @@ export function SiteFooter({ footerSection }: SiteFooterProps) {
 
         <div className="space-y-3">
           <h3 className="text-sm font-semibold uppercase tracking-wider text-white">
-            Glasgow Print Studio
+            Bearsden & Glasgow Studio
           </h3>
           <ul className="space-y-2.5 text-sm text-thistle-100/80">
             <li className="flex items-start gap-2">
@@ -113,7 +234,9 @@ export function SiteFooter({ footerSection }: SiteFooterProps) {
             </li>
             <li className="flex items-center gap-2">
               <Mail className="h-4 w-4 shrink-0 text-amber-200" />
-              <span>{email}</span>
+              <a href={`mailto:${email}`} className="hover:text-white">
+                {email}
+              </a>
             </li>
           </ul>
         </div>

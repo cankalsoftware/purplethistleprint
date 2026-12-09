@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Clock, SlidersHorizontal } from "lucide-react";
-import { formatGbpFromPence } from "@/lib/cms/defaults";
+import { CALL_FOR_UPDATE_LABEL } from "@/lib/cms/defaults";
 import type { Product } from "@/types/domain";
 
 interface ProductCatalogGridProps {
@@ -106,9 +106,9 @@ export function ProductCatalogGrid({ products }: ProductCatalogGridProps) {
               <div className="mt-6 space-y-4 border-t border-thistle-900/10 pt-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-xs text-stone">Starting from</p>
-                    <p className="text-xl font-bold text-thistle-950">
-                      {formatGbpFromPence(product.base_price_pence)}
+                    <p className="text-xs text-stone">Pricing</p>
+                    <p className="text-lg font-bold text-thistle-950">
+                      {CALL_FOR_UPDATE_LABEL}
                     </p>
                   </div>
                   <span className="inline-flex items-center gap-1.5 rounded-lg bg-thistle-50 px-2.5 py-1 text-xs font-medium text-thistle-900">
@@ -123,7 +123,7 @@ export function ProductCatalogGrid({ products }: ProductCatalogGridProps) {
                     className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-thistle-900 px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-thistle-950"
                   >
                     <SlidersHorizontal className="h-3.5 w-3.5" />
-                    Configure & Price
+                    View Options
                   </Link>
                   <Link
                     href={`/account?product=${encodeURIComponent(product.slug)}`}

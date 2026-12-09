@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { ProductConfigurator } from "@/components/storefront/ProductConfigurator";
 import { getCurrentAuthContext } from "@/lib/auth/rbac";
-import { formatGbpFromPence } from "@/lib/cms/defaults";
+import { CALL_FOR_UPDATE_LABEL } from "@/lib/cms/defaults";
 import {
   getAllProductsWithOptions,
   getHomePageContent,
@@ -161,13 +161,13 @@ export default async function ProductDetailPage({
                     </div>
                     <div className="mt-4 flex items-center justify-between border-t border-thistle-900/10 pt-4">
                       <span className="text-sm font-bold text-thistle-950">
-                        From {formatGbpFromPence(item.base_price_pence)}
+                        {CALL_FOR_UPDATE_LABEL}
                       </span>
                       <Link
                         href={`/products/${item.slug}`}
                         className="inline-flex items-center gap-1 text-xs font-semibold text-thistle-900 hover:text-thistle-700"
                       >
-                        Configure <ArrowRight className="h-3.5 w-3.5" />
+                        View Options <ArrowRight className="h-3.5 w-3.5" />
                       </Link>
                     </div>
                   </article>

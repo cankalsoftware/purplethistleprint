@@ -35,6 +35,13 @@ Structured, version-controlled record of key product ideas, feature requests, ar
 
 ## Implemented Requests & Decisions
 
+### 2026-12-09 — Brand Logo, Bearsden 20+ Year Heritage, Call-for-Update Pricing & Footer Social Links CMS
+- **Type**: Request
+- **Status**: Implemented
+- **Summary**: Updated the site logo to `public/logo.jpg` (header, footer, and page icons), replaced all displayed product/delivery GBP prices with `"Call for update"` across the storefront, configurator, Member Portal, Schema.org JSON-LD, and `llms*.txt`, updated contact email to `sales@purplethistleprint.com`, refreshed About Us and Bearsden heritage copy (20+ years local Bearsden Cross / Drymen Road printing & stationery roots with zero mentions of legacy shop names), and added live Admin management for front-page footer contact details and social media links (`/admin#footer-social`).
+- **Outcome / Next Step**: Re-run `supabase/migrations/seed.sql` in Supabase SQL Editor if your database was already seeded with previous copy.
+- **Related**: `public/logo.jpg`, `src/components/brand/ThistleLogo.tsx`, `src/components/layout/SiteFooter.tsx`, `src/components/portal/AdminFooterSocialEditor.tsx`, `src/app/admin/actions.ts`, `src/app/admin/page.tsx`, `src/lib/cms/defaults.ts`, `supabase/migrations/seed.sql`, `src/lib/seo.ts`, `public/llms.txt`, `public/llms-full.txt`
+
 ### 2026-12-09 — Phase 3 Member Portal, Order Workflow, Proof Approval & Hybrid Stripe GBP
 - **Type**: Decision
 - **Status**: Implemented

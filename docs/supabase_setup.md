@@ -27,7 +27,7 @@ In the Supabase Dashboard left sidebar, open **SQL Editor → New query** and ru
    - Click **New query**, paste [`supabase/migrations/002_proof_review_sync.sql`](../supabase/migrations/002_proof_review_sync.sql), and click **Run**.
    - *Expected result:* `Success. No rows returned`.
 3. **Default CMS Sections, Products & Guides**
-   - Click **New query**, paste [`supabase/seed.sql`](../supabase/seed.sql), and click **Run**.
+   - Click **New query**, paste [`supabase/migrations/seed.sql`](../supabase/migrations/seed.sql), and click **Run**.
    - *Expected result:* `Success` (idempotent — safe to re-run whenever seed defaults are updated).
 
 ---

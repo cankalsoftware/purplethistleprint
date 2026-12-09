@@ -2,14 +2,12 @@
 
 import { useState } from "react";
 import { CreditCard, Loader2 } from "lucide-react";
-import { formatGbpFromPence } from "@/lib/cms/defaults";
 
 interface PayOrderButtonProps {
   orderId: string;
-  totalPence: number;
 }
 
-export function PayOrderButton({ orderId, totalPence }: PayOrderButtonProps) {
+export function PayOrderButton({ orderId }: PayOrderButtonProps) {
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
@@ -56,7 +54,7 @@ export function PayOrderButton({ orderId, totalPence }: PayOrderButtonProps) {
         ) : (
           <CreditCard className="h-4 w-4" />
         )}
-        <span>Pay {formatGbpFromPence(totalPence)} Online (Stripe GBP)</span>
+        <span>Arrange Card Payment (Stripe)</span>
       </button>
       {errorMessage ? (
         <p className="text-xs font-medium text-amber-900">{errorMessage}</p>

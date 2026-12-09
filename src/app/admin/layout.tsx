@@ -25,6 +25,7 @@ export default async function AdminLayout({
       portalSubtitle={`Manage front-page sections, pages/posts, products, client orders & PDF proofs, or message ${publicEnv.superAdminName}.`}
       navItems={[
         { label: "Dashboard", href: "/admin" },
+        { label: "Footer & Social", href: "/admin#footer-social" },
         { label: "Front Page CMS", href: "/admin#cms" },
         { label: "Products", href: "/admin#products" },
         { label: "Orders & Proofs", href: "/admin#orders" },

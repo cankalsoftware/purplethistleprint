@@ -30,7 +30,7 @@ export const SEO_SITE_URL = resolveSeoSiteUrl();
 export const SEO_SITE_NAME = publicEnv.siteName;
 export const SEO_DEFAULT_DESCRIPTION =
   "Compassionate funeral Orders of Service, memorial keepsake cards, and funeral invitation printing in Glasgow with free digital PDF proofing and 24-hour turnaround.";
-export const SEO_CONTACT_EMAIL = "orders@purplethistleprint.com";
+export const SEO_CONTACT_EMAIL = "sales@purplethistleprint.com";
 
 export interface PublicRouteEntry {
   path: string;
@@ -214,8 +214,7 @@ export function buildHomeJsonLd({ sections, products }: BuildHomeJsonLdInput) {
     .map((product) => ({
       "@type": "Offer",
       name: product.name,
-      description: product.short_description,
-      price: (product.base_price_pence / 100).toFixed(2),
+      description: `${product.short_description} Call for current pricing update.`,
       priceCurrency: "GBP",
       category: product.category,
       availability: "https://schema.org/InStock",
@@ -227,14 +226,12 @@ export function buildHomeJsonLd({ sections, products }: BuildHomeJsonLdInput) {
       "@type": "LocalBusiness",
       "@id": organizationId,
       name: SEO_SITE_NAME,
-      alternateName: "Purple Edge Graphics",
       url: SEO_SITE_URL,
       email: SEO_CONTACT_EMAIL,
       description: SEO_DEFAULT_DESCRIPTION,
-      priceRange: "££",
       address: {
         "@type": "PostalAddress",
-        addressLocality: "Glasgow",
+        addressLocality: "Bearsden, Glasgow",
         addressRegion: "Scotland",
         addressCountry: "GB",
       },
@@ -358,7 +355,7 @@ export function buildProductJsonLd(product: Product) {
         },
         offers: {
           "@type": "Offer",
-          price: (product.base_price_pence / 100).toFixed(2),
+          description: "Pricing: Call for update or email sales@purplethistleprint.com",
           priceCurrency: "GBP",
           availability: "https://schema.org/InStock",
           url: productUrl,
