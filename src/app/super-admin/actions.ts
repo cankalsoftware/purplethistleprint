@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { requireRole } from "@/lib/auth/rbac";
 import { DEFAULT_SITE_SECTIONS } from "@/lib/cms/defaults";
+import { logSecurityEvent } from "@/lib/security";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 const updateUserRoleSchema = z.object({
@@ -34,13 +35,21 @@ async function logSuperAdminAudit(
 ) {
   const supabase = await createSupabaseServerClient();
   if (!supabase) return;
-  await supabase.from("audit_logs").insert({
+  const { error } = await supabase.from("audit_logs").insert({
     actor_id: actorId,
     action,
     entity_type: entityType,
     entity_id: entityId,
     metadata,
   });
+  if (error) {
+    logSecurityEvent("AUDIT_LOG_INSERT_FAILED", {
+      action,
+      entityType,
+      entityId,
+      code: error.code,
+    });
+  }
 }
 
 export async function updateUserRoleAction(formData: FormData): Promise<void> {
@@ -241,13 +250,20 @@ export async function replySuperAdminTicketAction(
     parsed.data.nextStatus === "IN_PROGRESS" ||
     parsed.data.nextStatus === "RESOLVED"
   ) {
-    await supabase
+    const { error: statusUpdateError } = await supabase
       .from("support_tickets")
       .update({
         status: parsed.data.nextStatus,
         assigned_to: user.id,
       })
       .eq("id", parsed.data.ticketId);
+
+    if (statusUpdateError) {
+      logSecurityEvent("SUPPORT_TICKET_STATUS_SYNC_FAILED", {
+        ticketId: parsed.data.ticketId,
+        code: statusUpdateError.code,
+      });
+    }
   }
 
   await logSuperAdminAudit(

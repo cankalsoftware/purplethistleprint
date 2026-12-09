@@ -7,7 +7,6 @@ import { hasRequiredRole, requireRole } from "@/lib/auth/rbac";
 import { getProductBySlug } from "@/lib/cms/queries";
 import { publicEnv } from "@/lib/env";
 import {
-  ALLOWED_UPLOAD_MIME_TYPES,
   calculateOrderPricing,
   generateOrderNumber,
   MAX_UPLOAD_BYTES,
@@ -17,6 +16,11 @@ import {
   createStripeCheckoutSession,
   isStripeConfigured,
 } from "@/lib/payments/stripe";
+import {
+  buildSafeStorageFilename,
+  logSecurityEvent,
+  validateUploadedFile,
+} from "@/lib/security";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
@@ -60,10 +64,6 @@ const sendMessageSchema = z.object({
     .min(1, "Please enter a message before sending.")
     .max(2000),
 });
-
-function sanitizeFilename(name: string): string {
-  return name.replace(/[^a-zA-Z0-9._-]/g, "_").slice(0, 80) || "upload";
-}
 
 export async function createOrderAction(formData: FormData): Promise<void> {
   const { user, profile } = await requireRole("MEMBER", "/account/new");
@@ -125,7 +125,7 @@ export async function createOrderAction(formData: FormData): Promise<void> {
     redirect("/login?reason=setup");
   }
 
-  // Validate file uploads upfront before inserting order
+  // Validate file uploads upfront (magic-byte + MIME + size) before inserting order
   const rawFiles = formData
     .getAll("files")
     .filter((item): item is File => item instanceof File && item.size > 0);
@@ -138,25 +138,26 @@ export async function createOrderAction(formData: FormData): Promise<void> {
     );
   }
 
+  const validatedFiles: Array<{
+    buffer: ArrayBuffer;
+    detectedMime: string;
+    safeName: string;
+  }> = [];
+
   for (const file of rawFiles) {
-    if (file.size > MAX_UPLOAD_BYTES) {
+    const validation = await validateUploadedFile(file, MAX_UPLOAD_BYTES);
+    if (!validation.ok) {
       redirect(
         `/account/new?product=${encodeURIComponent(product.slug)}&error=${encodeURIComponent(
-          `File "${file.name}" exceeds the 10 MB limit.`
+          validation.error
         )}`
       );
     }
-    if (
-      !ALLOWED_UPLOAD_MIME_TYPES.includes(
-        file.type as (typeof ALLOWED_UPLOAD_MIME_TYPES)[number]
-      )
-    ) {
-      redirect(
-        `/account/new?product=${encodeURIComponent(product.slug)}&error=${encodeURIComponent(
-          `Unsupported file type for "${file.name}". Please upload JPEG, PNG, WebP, or PDF files.`
-        )}`
-      );
-    }
+    validatedFiles.push({
+      buffer: validation.buffer,
+      detectedMime: validation.detectedMime,
+      safeName: buildSafeStorageFilename(file.name, validation.safeExtension),
+    });
   }
 
   const pricing = calculateOrderPricing(
@@ -168,22 +169,27 @@ export async function createOrderAction(formData: FormData): Promise<void> {
 
   // Upload validated files to private order-uploads bucket
   const uploadedAssetPaths: string[] = [];
-  for (const file of rawFiles) {
-    const objectPath = `${user.id}/${orderNumber}/${Date.now()}-${sanitizeFilename(
-      file.name
-    )}`;
-    const arrayBuffer = await file.arrayBuffer();
+  for (const item of validatedFiles) {
+    const objectPath = `${user.id}/${orderNumber}/${Date.now()}-${item.safeName}`;
     const { error: uploadError } = await supabase.storage
       .from("order-uploads")
-      .upload(objectPath, arrayBuffer, {
-        contentType: file.type,
+      .upload(objectPath, item.buffer, {
+        contentType: item.detectedMime,
         upsert: false,
       });
 
     if (uploadError) {
+      logSecurityEvent("ORDER_UPLOAD_FAILED", {
+        userId: user.id,
+        orderNumber,
+        code: uploadError.message,
+      });
+      if (uploadedAssetPaths.length > 0) {
+        await supabase.storage.from("order-uploads").remove(uploadedAssetPaths);
+      }
       redirect(
         `/account/new?product=${encodeURIComponent(product.slug)}&error=${encodeURIComponent(
-          `Could not upload "${file.name}": ${uploadError.message}`
+          `Could not upload "${item.safeName}". Please try again.`
         )}`
       );
     }
@@ -237,9 +243,17 @@ export async function createOrderAction(formData: FormData): Promise<void> {
     .single();
 
   if (orderInsertError || !createdOrder) {
+    logSecurityEvent("ORDER_INSERT_FAILED", {
+      userId: user.id,
+      orderNumber,
+      code: orderInsertError?.code ?? "unknown",
+    });
+    if (uploadedAssetPaths.length > 0) {
+      await supabase.storage.from("order-uploads").remove(uploadedAssetPaths);
+    }
     redirect(
       `/account/new?product=${encodeURIComponent(product.slug)}&error=${encodeURIComponent(
-        orderInsertError?.message ?? "Unable to save your order."
+        "Unable to save your order. Please try again."
       )}`
     );
   }
@@ -257,9 +271,14 @@ export async function createOrderAction(formData: FormData): Promise<void> {
   });
 
   if (itemInsertError) {
+    logSecurityEvent("ORDER_ITEM_INSERT_FAILED", {
+      userId: user.id,
+      orderId: createdOrder.id,
+      code: itemInsertError.code,
+    });
     redirect(
       `/account/orders/${createdOrder.id}?error=${encodeURIComponent(
-        itemInsertError.message
+        "Your order was created, but an item detail could not be saved. Please message our studio."
       )}`
     );
   }
@@ -360,9 +379,15 @@ export async function reviewProofAction(formData: FormData): Promise<void> {
     .eq("order_id", orderId);
 
   if (updateError) {
+    logSecurityEvent("PROOF_REVIEW_UPDATE_FAILED", {
+      userId: user.id,
+      orderId,
+      proofId,
+      code: updateError.code,
+    });
     redirect(
       `/account/orders/${orderId}?error=${encodeURIComponent(
-        updateError.message
+        "Unable to save your proof decision. Please refresh and try again."
       )}`
     );
   }
@@ -430,9 +455,14 @@ export async function sendOrderMessageAction(formData: FormData): Promise<void> 
   });
 
   if (insertError) {
+    logSecurityEvent("ORDER_MESSAGE_INSERT_FAILED", {
+      userId: user.id,
+      orderId,
+      code: insertError.code,
+    });
     redirect(
       `/account/orders/${orderId}?error=${encodeURIComponent(
-        insertError.message
+        "Unable to send your message right now. Please try again."
       )}`
     );
   }

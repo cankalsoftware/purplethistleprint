@@ -1,4 +1,5 @@
 import { DELIVERY_METHODS } from "@/lib/cms/defaults";
+import { generateSecureReference } from "@/lib/security";
 import type {
   DeliveryMethod,
   OrderStatus,
@@ -115,12 +116,7 @@ export const PROOF_STATUS_LABELS: Record<ProofStatus, string> = {
 };
 
 export function generateOrderNumber(): string {
-  const now = new Date();
-  const y = now.getUTCFullYear();
-  const m = String(now.getUTCMonth() + 1).padStart(2, "0");
-  const d = String(now.getUTCDate()).padStart(2, "0");
-  const rand = Math.random().toString(36).slice(2, 6).toUpperCase();
-  return `PTP-${y}${m}${d}-${rand}`;
+  return generateSecureReference("PTP");
 }
 
 export interface CalculatedOrderPricing {

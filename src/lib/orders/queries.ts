@@ -181,11 +181,11 @@ export async function getMemberOrderDetail(
 
     const signed_uploads: SignedUploadFile[] = await Promise.all(
       uploadPaths.map(async (path) => {
-        const { data: signed } = await supabase.storage
-          .from("order-uploads")
-          .createSignedUrl(path, 3600);
         const rawName = path.split("/").pop() || path;
         const cleanName = rawName.replace(/^\d+-/, "");
+        const { data: signed } = await supabase.storage
+          .from("order-uploads")
+          .createSignedUrl(path, 3600, { download: cleanName });
         return {
           path,
           name: cleanName,

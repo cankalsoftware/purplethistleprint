@@ -4,12 +4,13 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { getDefaultPortalPath } from "@/lib/auth/rbac";
 import { publicEnv } from "@/lib/env";
+import { logSecurityEvent, sanitizeNextPath } from "@/lib/security";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import type { UserRole } from "@/types/domain";
 
 const signInSchema = z.object({
   email: z.string().trim().email("Please enter a valid email address."),
-  password: z.string().min(6, "Password must be at least 6 characters."),
+  password: z.string().min(1, "Please enter your password."),
   next: z.string().optional(),
 });
 
@@ -34,12 +35,6 @@ const updatePasswordSchema = z
     message: "Passwords do not match.",
     path: ["confirmPassword"],
   });
-
-function sanitizeNextPath(nextPath: string | undefined): string | null {
-  if (!nextPath) return null;
-  if (!nextPath.startsWith("/") || nextPath.startsWith("//")) return null;
-  return nextPath;
-}
 
 export async function signInAction(formData: FormData): Promise<void> {
   if (!publicEnv.isSupabaseConfigured) {
@@ -68,11 +63,12 @@ export async function signInAction(formData: FormData): Promise<void> {
   });
 
   if (error || !data.user) {
-    redirect(
-      `/login?error=${encodeURIComponent(
-        error?.message ?? "Unable to sign in with those credentials."
-      )}`
-    );
+    const rawReason = error?.message ?? "unknown";
+    logSecurityEvent("AUTH_SIGNIN_FAILED", { reason: rawReason });
+    const friendlyMessage = rawReason.toLowerCase().includes("email not confirmed")
+      ? "Please confirm your email address before signing in."
+      : "Invalid email address or password.";
+    redirect(`/login?error=${encodeURIComponent(friendlyMessage)}`);
   }
 
   const { data: profile } = await supabase
@@ -176,9 +172,10 @@ export async function requestPasswordResetAction(
   );
 
   if (error) {
-    redirect(`/forgot-password?error=${encodeURIComponent(error.message)}`);
+    logSecurityEvent("AUTH_PASSWORD_RESET_ERROR", { reason: error.message });
   }
 
+  // Always show the same confirmation message to prevent email enumeration.
   redirect("/forgot-password?sent=1");
 }
 
@@ -222,8 +219,18 @@ export async function updatePasswordAction(
   });
 
   if (error) {
-    redirect(`/reset-password?error=${encodeURIComponent(error.message)}`);
+    logSecurityEvent("AUTH_PASSWORD_UPDATE_FAILED", {
+      userId: user.id,
+      reason: error.message,
+    });
+    redirect(
+      `/reset-password?error=${encodeURIComponent(
+        "Unable to update your password. Please ensure it meets the minimum requirements."
+      )}`
+    );
   }
+
+  await supabase.auth.signOut({ scope: "global" });
 
   redirect(
     `/login?message=${encodeURIComponent(

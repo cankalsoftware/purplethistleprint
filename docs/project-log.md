@@ -35,6 +35,13 @@ Structured, version-controlled record of key product ideas, feature requests, ar
 
 ## Implemented Requests & Decisions
 
+### 2026-12-09 — OWASP Top 10:2025 Security Audit & Hardening (`F-01`–`F-11`)
+- **Type**: Decision
+- **Status**: Implemented
+- **Summary**: Completed OWASP Top 10:2025 security audit (`docs/OWASP_report.md`; LLM/Agentic suites `N/A`) and remediated all 11 findings (`F-01`–`F-11`): added `supabase/migrations/003_rls_hardening.sql`, created `src/lib/security.ts` (redirect/CMS href sanitization, Web Crypto reference codes, magic-byte upload validation, structured security logging), added CSP/HSTS headers in `next.config.ts`, hardened auth session revocation (`signOut({ scope: "global" })`), prepared Stripe checkout/webhook idempotency & amount verification, and upgraded `next`/`eslint-config-next` (`16.5.1`) and `zod` (`^4.6.7`) to patch all 33 `pnpm audit` advisories.
+- **Outcome / Next Step**: `003_rls_hardening.sql` applied in Supabase; `pnpm audit --audit-level=moderate` and `pnpm audit --audit-level=low` report zero vulnerabilities; `pnpm typecheck`, `pnpm lint`, and `pnpm build` passed.
+- **Related**: `docs/OWASP_report.md`, `package.json`, `pnpm-lock.yaml`, `src/lib/security.ts`, `supabase/migrations/003_rls_hardening.sql`, `next.config.ts`, `src/app/auth/actions.ts`, `src/app/account/actions.ts`, `src/app/admin/actions.ts`, `src/app/api/stripe/checkout/route.ts`, `src/app/api/stripe/webhook/route.ts`
+
 ### 2026-12-09 — Phase 6 Pre-Release Hardening, Brand Audit & Vercel Deployment Prep
 - **Type**: Decision
 - **Status**: Implemented

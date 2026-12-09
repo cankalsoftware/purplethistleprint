@@ -452,13 +452,14 @@ export async function getAdminSupportTicketDetail(
 
     const signed_screenshots: SignedUploadFile[] = await Promise.all(
       screenshotPaths.map(async (path) => {
+        const rawName = path.split("/").pop() || path;
+        const cleanName = rawName.replace(/^\d+-/, "");
         const { data: signed } = await supabase.storage
           .from("support-attachments")
-          .createSignedUrl(path, 3600);
-        const rawName = path.split("/").pop() || path;
+          .createSignedUrl(path, 3600, { download: cleanName });
         return {
           path,
-          name: rawName.replace(/^\d+-/, ""),
+          name: cleanName,
           signedUrl: signed?.signedUrl ?? null,
         };
       })

@@ -3,6 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
 import { getCurrentAuthContext, hasRequiredRole } from "@/lib/auth/rbac";
 import { getServerEnv } from "@/lib/env";
+import { logSecurityEvent } from "@/lib/security";
 import { INDEXNOW_URLS, SEO_SITE_URL } from "@/lib/seo";
 
 const indexNowBodySchema = z.object({
@@ -42,6 +43,7 @@ export async function POST(request: NextRequest) {
       !authContext.profile ||
       !hasRequiredRole(authContext.profile.role, "ADMIN")
     ) {
+      logSecurityEvent("INDEXNOW_UNAUTHORIZED", { path: "/api/indexnow" });
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
   }
@@ -95,6 +97,7 @@ export async function POST(request: NextRequest) {
         "Content-Type": "application/json; charset=utf-8",
       },
       body: JSON.stringify(payload),
+      signal: AbortSignal.timeout(10_000),
     });
 
     const ok = upstream.ok;

@@ -5,6 +5,7 @@ import {
   DEFAULT_SITE_SECTIONS,
 } from "@/lib/cms/defaults";
 import { publicEnv } from "@/lib/env";
+import { sanitizeCmsHref } from "@/lib/security";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import type {
   CmsPage,
@@ -33,11 +34,12 @@ function normalizeSection(row: Partial<SiteSection> & { section_key: string }): 
         ? row.body_json
         : fallback?.body_json ?? {},
     cta_label: row.cta_label ?? fallback?.cta_label ?? null,
-    cta_href: row.cta_href ?? fallback?.cta_href ?? null,
+    cta_href: sanitizeCmsHref(row.cta_href ?? fallback?.cta_href),
     secondary_cta_label:
       row.secondary_cta_label ?? fallback?.secondary_cta_label ?? null,
-    secondary_cta_href:
-      row.secondary_cta_href ?? fallback?.secondary_cta_href ?? null,
+    secondary_cta_href: sanitizeCmsHref(
+      row.secondary_cta_href ?? fallback?.secondary_cta_href
+    ),
     media_urls: Array.isArray(row.media_urls)
       ? row.media_urls
       : fallback?.media_urls ?? [],

@@ -13,6 +13,11 @@ Living log of verified repository pitfalls and their fixes. Append concise entri
 
 ---
 
+### 2026-12-09 — Shared order/security helpers imported by Client Components must avoid `node:crypto`
+- **Issue:** `src/lib/orders/constants.ts` is imported by both Server Actions and Client Components (`src/components/portal/MemberOrderForm.tsx`), so importing `node:crypto` breaks client bundling.
+- **Fix / Rule:** Use standard Web Crypto (`globalThis.crypto.getRandomValues`) in `src/lib/security.ts` and `src/lib/orders/constants.ts` so utilities work identically in server and browser bundles.
+- **Applies To:** `src/lib/security.ts`, `src/lib/orders/constants.ts`, `src/components/portal/MemberOrderForm.tsx`
+
 ### 2026-12-09 — Next.js 16 uses `src/proxy.ts` and must exclude `.txt`/`.xml`
 - **Issue:** Next.js 16 replaces `middleware.ts` with `src/proxy.ts` (`export async function proxy(...)`). Any static or generated `.txt`/`.xml` route not excluded in `config.matcher` is intercepted by Supabase session handling.
 - **Fix / Rule:** Keep `txt|xml` in `src/proxy.ts` `config.matcher` so `/robots.txt`, `/sitemap.xml`, `/llms.txt`, `/llms-full.txt`, and `/<INDEXNOW_KEY>.txt` bypass proxy auth checks.

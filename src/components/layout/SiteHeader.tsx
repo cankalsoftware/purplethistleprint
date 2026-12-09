@@ -4,6 +4,7 @@ import { ThistleLogo } from "@/components/brand/ThistleLogo";
 import { MobileNavMenu } from "@/components/layout/MobileNavMenu";
 import { getDefaultPortalPath } from "@/lib/auth/rbac";
 import { publicEnv } from "@/lib/env";
+import { sanitizeCmsHref } from "@/lib/security";
 import type { SiteSection, UserProfile } from "@/types/domain";
 
 interface SiteHeaderProps {
@@ -13,6 +14,7 @@ interface SiteHeaderProps {
 
 export function SiteHeader({ announcement, profile }: SiteHeaderProps) {
   const showAnnouncement = announcement?.is_visible ?? true;
+  const announcementCtaHref = sanitizeCmsHref(announcement?.cta_href);
   const body = (announcement?.body_json ?? {}) as Record<string, unknown>;
   const badge = typeof body.badge === "string" ? body.badge : "Glasgow Print Studio";
   const phone = typeof body.phone === "string" ? body.phone : "0141 000 0000";
@@ -39,9 +41,9 @@ export function SiteHeader({ announcement, profile }: SiteHeaderProps) {
             </div>
             <div className="flex items-center gap-4 text-thistle-100/90">
               <span>Studio Desk: {phone}</span>
-              {announcement.cta_label && announcement.cta_href ? (
+              {announcement.cta_label && announcementCtaHref ? (
                 <Link
-                  href={announcement.cta_href}
+                  href={announcementCtaHref}
                   className="font-semibold text-amber-200 underline-offset-4 hover:underline"
                 >
                   {announcement.cta_label}

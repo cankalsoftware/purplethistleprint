@@ -5,7 +5,13 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { requireRole } from "@/lib/auth/rbac";
 import { DEFAULT_SITE_SECTIONS } from "@/lib/cms/defaults";
-import { ALLOWED_UPLOAD_MIME_TYPES } from "@/lib/orders/constants";
+import {
+  buildSafeStorageFilename,
+  generateSecureReference,
+  isSafeCmsHref,
+  logSecurityEvent,
+  validateUploadedFile,
+} from "@/lib/security";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 const MAX_PROOF_BYTES = 15 * 1024 * 1024; // 15 MB
@@ -37,9 +43,25 @@ const siteSectionSchema = z.object({
   heading: z.string().trim().min(1, "Heading is required.").max(240),
   subheading: z.string().trim().max(600).default(""),
   ctaLabel: z.string().trim().max(80).optional(),
-  ctaHref: z.string().trim().max(200).optional(),
+  ctaHref: z
+    .string()
+    .trim()
+    .max(200)
+    .optional()
+    .refine(
+      (value) => !value || isSafeCmsHref(value),
+      "Primary CTA link must be a relative path (/...), section anchor (#...), or https:// URL."
+    ),
   secondaryCtaLabel: z.string().trim().max(80).optional(),
-  secondaryCtaHref: z.string().trim().max(200).optional(),
+  secondaryCtaHref: z
+    .string()
+    .trim()
+    .max(200)
+    .optional()
+    .refine(
+      (value) => !value || isSafeCmsHref(value),
+      "Secondary CTA link must be a relative path (/...), section anchor (#...), or https:// URL."
+    ),
   isVisible: z.boolean(),
   bodyJsonText: z.string().default("{}"),
 });
@@ -130,17 +152,8 @@ const adminOrderMessageSchema = z.object({
   body: z.string().trim().min(1, "Please enter a message.").max(2000),
 });
 
-function sanitizeFilename(name: string): string {
-  return name.replace(/[^a-zA-Z0-9._-]/g, "_").slice(0, 80) || "file";
-}
-
 function generateTicketNumber(): string {
-  const now = new Date();
-  const y = now.getUTCFullYear();
-  const m = String(now.getUTCMonth() + 1).padStart(2, "0");
-  const d = String(now.getUTCDate()).padStart(2, "0");
-  const rand = Math.random().toString(36).slice(2, 6).toUpperCase();
-  return `TKT-${y}${m}${d}-${rand}`;
+  return generateSecureReference("TKT");
 }
 
 async function logAdminAudit(
@@ -152,13 +165,21 @@ async function logAdminAudit(
 ) {
   const supabase = await createSupabaseServerClient();
   if (!supabase) return;
-  await supabase.from("audit_logs").insert({
+  const { error } = await supabase.from("audit_logs").insert({
     actor_id: actorId,
     action,
     entity_type: entityType,
     entity_id: entityId,
     metadata,
   });
+  if (error) {
+    logSecurityEvent("AUDIT_LOG_INSERT_FAILED", {
+      action,
+      entityType,
+      entityId,
+      code: error.code,
+    });
+  }
 }
 
 export async function updateFooterSettingsAction(
@@ -600,23 +621,10 @@ export async function uploadOrderProofAction(
     );
   }
 
-  if (proofFile.size > MAX_PROOF_BYTES) {
+  const validatedProof = await validateUploadedFile(proofFile, MAX_PROOF_BYTES);
+  if (!validatedProof.ok) {
     redirect(
-      `/admin/orders/${orderId}?error=${encodeURIComponent(
-        "Proof file exceeds the 15 MB limit."
-      )}`
-    );
-  }
-
-  if (
-    !ALLOWED_UPLOAD_MIME_TYPES.includes(
-      proofFile.type as (typeof ALLOWED_UPLOAD_MIME_TYPES)[number]
-    )
-  ) {
-    redirect(
-      `/admin/orders/${orderId}?error=${encodeURIComponent(
-        "Unsupported proof file format. Please upload PDF, PNG, JPEG, or WebP."
-      )}`
+      `/admin/orders/${orderId}?error=${encodeURIComponent(validatedProof.error)}`
     );
   }
 
@@ -646,23 +654,29 @@ export async function uploadOrderProofAction(
     .maybeSingle();
 
   const nextVersion = (latestProof?.version_number ?? 0) + 1;
+  const safeProofName = buildSafeStorageFilename(
+    proofFile.name,
+    validatedProof.safeExtension
+  );
   // Path prefix <member_id>/ matches RLS policy order_proofs_owner_or_admin_read
-  const filePath = `${orderRow.member_id}/${orderRow.id}/proof-v${nextVersion}-${Date.now()}-${sanitizeFilename(
-    proofFile.name
-  )}`;
+  const filePath = `${orderRow.member_id}/${orderRow.id}/proof-v${nextVersion}-${Date.now()}-${safeProofName}`;
 
-  const buffer = await proofFile.arrayBuffer();
   const { error: uploadError } = await supabase.storage
     .from("order-proofs")
-    .upload(filePath, buffer, {
-      contentType: proofFile.type,
+    .upload(filePath, validatedProof.buffer, {
+      contentType: validatedProof.detectedMime,
       upsert: false,
     });
 
   if (uploadError) {
+    logSecurityEvent("ADMIN_PROOF_UPLOAD_FAILED", {
+      userId: user.id,
+      orderId,
+      code: uploadError.message,
+    });
     redirect(
       `/admin/orders/${orderId}?error=${encodeURIComponent(
-        `Proof upload failed: ${uploadError.message}`
+        "Proof upload failed. Please try again."
       )}`
     );
   }
@@ -679,15 +693,28 @@ export async function uploadOrderProofAction(
     });
 
   if (insertProofError) {
+    logSecurityEvent("ADMIN_PROOF_INSERT_FAILED", {
+      userId: user.id,
+      orderId,
+      code: insertProofError.code,
+    });
     redirect(
-      `/admin/orders/${orderId}?error=${encodeURIComponent(insertProofError.message)}`
+      `/admin/orders/${orderId}?error=${encodeURIComponent("Unable to record proof details.")}`
     );
   }
 
-  await supabase
+  const { error: orderStatusError } = await supabase
     .from("orders")
     .update({ status: "PROOF_READY" })
     .eq("id", orderId);
+
+  if (orderStatusError) {
+    logSecurityEvent("ADMIN_ORDER_PROOF_STATUS_FAILED", {
+      userId: user.id,
+      orderId,
+      code: orderStatusError.code,
+    });
+  }
 
   await logAdminAudit(user.id, "UPLOAD_ORDER_PROOF", "order_proofs", orderId, {
     version_number: nextVersion,
@@ -776,36 +803,36 @@ export async function createSupportTicketAction(
   const screenshot = formData.get("screenshot");
 
   if (screenshot instanceof File && screenshot.size > 0) {
-    if (screenshot.size > 10 * 1024 * 1024) {
+    const validatedScreenshot = await validateUploadedFile(
+      screenshot,
+      10 * 1024 * 1024
+    );
+    if (!validatedScreenshot.ok) {
       redirect(
-        `/admin/support?error=${encodeURIComponent(
-          "Attachment exceeds the 10 MB limit."
-        )}`
-      );
-    }
-    if (
-      !ALLOWED_UPLOAD_MIME_TYPES.includes(
-        screenshot.type as (typeof ALLOWED_UPLOAD_MIME_TYPES)[number]
-      )
-    ) {
-      redirect(
-        `/admin/support?error=${encodeURIComponent(
-          "Unsupported attachment type. Please upload PNG, JPEG, WebP, or PDF."
-        )}`
+        `/admin/support?error=${encodeURIComponent(validatedScreenshot.error)}`
       );
     }
 
-    const path = `${user.id}/${ticketNumber}/${Date.now()}-${sanitizeFilename(
-      screenshot.name
-    )}`;
-    const buf = await screenshot.arrayBuffer();
+    const safeName = buildSafeStorageFilename(
+      screenshot.name,
+      validatedScreenshot.safeExtension
+    );
+    const path = `${user.id}/${ticketNumber}/${Date.now()}-${safeName}`;
     const { error: uploadError } = await supabase.storage
       .from("support-attachments")
-      .upload(path, buf, { contentType: screenshot.type, upsert: false });
+      .upload(path, validatedScreenshot.buffer, {
+        contentType: validatedScreenshot.detectedMime,
+        upsert: false,
+      });
 
     if (uploadError) {
+      logSecurityEvent("SUPPORT_ATTACHMENT_UPLOAD_FAILED", {
+        userId: user.id,
+        ticketNumber,
+        code: uploadError.message,
+      });
       redirect(
-        `/admin/support?error=${encodeURIComponent(uploadError.message)}`
+        `/admin/support?error=${encodeURIComponent("Unable to upload attachment. Please try again.")}`
       );
     }
     screenshotPaths.push(path);

@@ -6,6 +6,7 @@ import {
   createStripeCheckoutSession,
   isStripeConfigured,
 } from "@/lib/payments/stripe";
+import { logSecurityEvent } from "@/lib/security";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
@@ -87,8 +88,8 @@ export async function POST(request: Request) {
     .limit(1)
     .maybeSingle();
 
-  const origin = request.headers.get("origin") || publicEnv.siteUrl;
-  const baseUrl = origin.replace(/\/+$/, "");
+  // Always use server-configured base URL; never trust client Origin headers.
+  const baseUrl = publicEnv.siteUrl.replace(/\/+$/, "");
 
   try {
     const session = await createStripeCheckoutSession({
@@ -103,16 +104,31 @@ export async function POST(request: Request) {
 
     const adminClient = createSupabaseAdminClient();
     if (adminClient) {
-      await adminClient
+      const { error: sessionUpdateError } = await adminClient
         .from("orders")
         .update({ stripe_session_id: session.id })
         .eq("id", order.id);
+
+      if (sessionUpdateError) {
+        logSecurityEvent("STRIPE_SESSION_ID_SAVE_FAILED", {
+          orderId: order.id,
+          code: sessionUpdateError.code,
+        });
+      }
     }
 
     return NextResponse.json({ url: session.url }, { status: 200 });
   } catch (err) {
-    const message =
-      err instanceof Error ? err.message : "Unable to start Stripe Checkout.";
-    return NextResponse.json({ error: message }, { status: 502 });
+    logSecurityEvent("STRIPE_CHECKOUT_ERROR", {
+      orderId: order.id,
+      message: err instanceof Error ? err.message : "unknown",
+    });
+    return NextResponse.json(
+      {
+        error:
+          "Unable to start Stripe Checkout right now. Please try again or choose Request Proof / Pay on Approval.",
+      },
+      { status: 502 }
+    );
   }
 }

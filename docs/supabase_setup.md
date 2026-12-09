@@ -26,7 +26,10 @@ In the Supabase Dashboard left sidebar, open **SQL Editor → New query** and ru
 2. **Proof Review Auto-Sync Trigger**
    - Click **New query**, paste [`supabase/migrations/002_proof_review_sync.sql`](../supabase/migrations/002_proof_review_sync.sql), and click **Run**.
    - *Expected result:* `Success. No rows returned`.
-3. **Default CMS Sections, Products & Guides**
+3. **OWASP RLS & Storage Bucket Hardening**
+   - Click **New query**, paste [`supabase/migrations/003_rls_hardening.sql`](../supabase/migrations/003_rls_hardening.sql), and click **Run**.
+   - *Expected result:* `Success. No rows returned` (tightens `orders` insert checks, protects `order_proofs` columns, and sets storage MIME/size limits).
+4. **Default CMS Sections, Products & Guides**
    - Click **New query**, paste [`supabase/migrations/seed.sql`](../supabase/migrations/seed.sql), and click **Run**.
    - *Expected result:* `Success` (idempotent — safe to re-run whenever seed defaults are updated).
 

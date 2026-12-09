@@ -4,7 +4,7 @@ Compassionate funeral and memorial stationery printing platform rooted in Bearsd
 
 ## Tech Stack & Package Manager
 
-- **Framework:** Next.js `16.2.9` (App Router + `src/proxy.ts`), React `19.2.4`, TypeScript `5`
+- **Framework:** Next.js `16.5.1` (App Router + `src/proxy.ts`), React `19.2.4`, TypeScript `5`
 - **Styling & Icons:** Tailwind CSS `v4` (`@theme inline` in `src/app/globals.css`), `lucide-react`
 - **Validation:** `zod`
 - **Backend, Auth & Storage:** Supabase (`@supabase/ssr`, `@supabase/supabase-js`) — PostgreSQL, Auth, Storage buckets, Row-Level Security
@@ -38,5 +38,6 @@ pnpm build
   - [`docs/phases.md`](docs/phases.md) — **Phase-by-phase build log, deliverables, and verification outcomes.**
   - [`docs/supabase_setup.md`](docs/supabase_setup.md) — **Supabase setup, SQL execution order, `.env.local` config, and troubleshooting.**
   - [`docs/vercel_deployment.md`](docs/vercel_deployment.md) — **Vercel production deployment, environment variables, domain cutover, and post-deploy checks.**
+  - [`docs/OWASP_report.md`](docs/OWASP_report.md) — **OWASP Top 10:2025 security audit findings and remediation log.**
   - [`docs/project-log.md`](docs/project-log.md) — **Record new key ideas, major feature requests, architectural decisions, and referrals here.**
   - [`docs/ai-customizations-guide.md`](docs/ai-customizations-guide.md) — How `AGENTS.md`, `.agents/`, and global customizations work together.

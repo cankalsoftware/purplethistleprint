@@ -1,6 +1,7 @@
 import type { EmailOtpType } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
 import { publicEnv } from "@/lib/env";
+import { sanitizeNextPath } from "@/lib/security";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 const ALLOWED_OTP_TYPES: ReadonlyArray<EmailOtpType> = [
@@ -18,8 +19,7 @@ export async function GET(request: Request) {
   const tokenHash = searchParams.get("token_hash");
   const typeParam = searchParams.get("type");
   const next = searchParams.get("next");
-  const safeNext =
-    next && next.startsWith("/") && !next.startsWith("//") ? next : "/account";
+  const safeNext = sanitizeNextPath(next) ?? "/account";
 
   if (!publicEnv.isSupabaseConfigured) {
     return NextResponse.redirect(`${origin}/login?reason=setup`);

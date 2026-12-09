@@ -8,6 +8,7 @@ import {
   ShieldAlert,
 } from "lucide-react";
 import { publicEnv } from "@/lib/env";
+import { sanitizeCmsHref } from "@/lib/security";
 import type { SiteSection } from "@/types/domain";
 
 interface AdminPortalCardProps {
@@ -27,6 +28,8 @@ export function AdminPortalCard({ section }: AdminPortalCardProps) {
         "Manage Orders & PDF Proofs",
         `Message Super Admin (${publicEnv.superAdminName})`,
       ];
+
+  const secondaryHref = sanitizeCmsHref(section?.secondary_cta_href) ?? "/account";
 
   return (
     <section
@@ -76,7 +79,7 @@ export function AdminPortalCard({ section }: AdminPortalCardProps) {
             </Link>
 
             <Link
-              href={section?.secondary_cta_href || "/account"}
+              href={secondaryHref}
               className="inline-flex items-center justify-between rounded-lg border border-white/25 bg-white/10 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-white/20"
             >
               <span>{section?.secondary_cta_label || "Member Order Portal"}</span>

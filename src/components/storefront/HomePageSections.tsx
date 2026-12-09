@@ -15,6 +15,7 @@ import { AdminPortalCard } from "@/components/storefront/AdminPortalCard";
 import { FaqAccordion } from "@/components/storefront/FaqAccordion";
 import { CALL_FOR_UPDATE_LABEL } from "@/lib/cms/defaults";
 import { publicEnv } from "@/lib/env";
+import { sanitizeCmsHref } from "@/lib/security";
 import type { Product, SiteSection, UserProfile } from "@/types/domain";
 
 interface HomePageSectionsProps {
@@ -101,6 +102,11 @@ export function HomePageSections({
       }>)
     : [];
 
+  const heroCtaHref = sanitizeCmsHref(hero?.cta_href);
+  const heroSecondaryCtaHref = sanitizeCmsHref(hero?.secondary_cta_href);
+  const featuredCtaHref = sanitizeCmsHref(featuredProducts?.cta_href);
+  const howItWorksCtaHref = sanitizeCmsHref(howItWorks?.cta_href);
+
   return (
     <main>
       {canEdit ? (
@@ -152,9 +158,9 @@ export function HomePageSections({
               </ul>
 
               <div className="flex flex-wrap items-center gap-3 pt-2">
-                {hero.cta_label && hero.cta_href ? (
+                {hero.cta_label && heroCtaHref ? (
                   <Link
-                    href={hero.cta_href}
+                    href={heroCtaHref}
                     className="inline-flex items-center gap-2 rounded-xl bg-thistle-900 px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-thistle-950"
                   >
                     <span>{hero.cta_label}</span>
@@ -162,9 +168,9 @@ export function HomePageSections({
                   </Link>
                 ) : null}
 
-                {hero.secondary_cta_label && hero.secondary_cta_href ? (
+                {hero.secondary_cta_label && heroSecondaryCtaHref ? (
                   <Link
-                    href={hero.secondary_cta_href}
+                    href={heroSecondaryCtaHref}
                     className="inline-flex items-center gap-2 rounded-xl border border-thistle-900/20 bg-white px-6 py-3.5 text-sm font-semibold text-thistle-950 transition-colors hover:bg-thistle-50"
                   >
                     <span>{hero.secondary_cta_label}</span>
@@ -287,9 +293,9 @@ export function HomePageSections({
                 >
                   View Full Catalogue
                 </Link>
-                {featuredProducts.cta_label && featuredProducts.cta_href ? (
+                {featuredProducts.cta_label && featuredCtaHref ? (
                   <Link
-                    href={featuredProducts.cta_href}
+                    href={featuredCtaHref}
                     className="inline-flex items-center gap-2 rounded-xl bg-thistle-900 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-thistle-950"
                   >
                     {featuredProducts.cta_label}
@@ -378,9 +384,9 @@ export function HomePageSections({
                   {howItWorks.subheading}
                 </p>
               </div>
-              {howItWorks.cta_label && howItWorks.cta_href ? (
+              {howItWorks.cta_label && howItWorksCtaHref ? (
                 <Link
-                  href={howItWorks.cta_href}
+                  href={howItWorksCtaHref}
                   className="inline-flex items-center gap-2 rounded-xl border border-thistle-900/20 bg-white px-5 py-2.5 text-sm font-semibold text-thistle-950 hover:bg-thistle-50"
                 >
                   {howItWorks.cta_label}
