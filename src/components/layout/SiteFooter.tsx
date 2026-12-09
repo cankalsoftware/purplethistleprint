@@ -194,27 +194,27 @@ export function SiteFooter({ footerSection }: SiteFooterProps) {
 
         <div className="space-y-3">
           <h3 className="text-sm font-semibold uppercase tracking-wider text-white">
-            Portals & Access
+            Client Portal
           </h3>
           <ul className="space-y-2 text-sm text-thistle-100/80">
             <li>
               <Link href="/account" className="hover:text-white">
-                Member Order & Proof Portal
-              </Link>
-            </li>
-            <li>
-              <Link href={publicEnv.adminUrl} className="hover:text-white">
-                Admin CMS & Print Desk
-              </Link>
-            </li>
-            <li>
-              <Link href="/super-admin" className="hover:text-white">
-                Super Admin ({publicEnv.superAdminName})
+                Member Order &amp; Proof Portal
               </Link>
             </li>
             <li>
               <Link href="/login" className="hover:text-white">
-                Client & Staff Sign In
+                Sign In
+              </Link>
+            </li>
+            <li>
+              <Link href="/register" className="hover:text-white">
+                Create Account
+              </Link>
+            </li>
+            <li>
+              <Link href="/account/privacy" className="hover:text-white">
+                Privacy &amp; Data Controls
               </Link>
             </li>
           </ul>

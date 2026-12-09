@@ -11,6 +11,7 @@ const PRIVATE_PATHS = [
   "/register",
   "/forgot-password",
   "/reset-password",
+  "/legal/confirm-deletion",
 ];
 
 export default function robots(): MetadataRoute.Robots {

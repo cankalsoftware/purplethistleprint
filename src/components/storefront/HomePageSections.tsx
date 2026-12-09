@@ -11,7 +11,6 @@ import {
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
-import { AdminPortalCard } from "@/components/storefront/AdminPortalCard";
 import { FaqAccordion } from "@/components/storefront/FaqAccordion";
 import { CALL_FOR_UPDATE_LABEL } from "@/lib/cms/defaults";
 import { publicEnv } from "@/lib/env";
@@ -61,7 +60,6 @@ export function HomePageSections({
   const glasgowService = sections.glasgow_service;
   const testimonials = sections.testimonials;
   const faq = sections.faq;
-  const adminPortalCard = sections.admin_portal_card;
 
   const heroBody = (hero?.body_json ?? {}) as Record<string, unknown>;
   const heroHighlights = Array.isArray(heroBody.highlights)
@@ -544,9 +542,6 @@ export function HomePageSections({
           </div>
         </section>
       ) : null}
-
-      {/* Environment-Driven Admin Backend Portal Card */}
-      <AdminPortalCard section={adminPortalCard} />
     </main>
   );
 }

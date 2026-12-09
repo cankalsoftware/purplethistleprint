@@ -20,6 +20,9 @@ export function SiteHeader({ announcement, profile }: SiteHeaderProps) {
   const phone = typeof body.phone === "string" ? body.phone : "07770 677150";
 
   const portalHref = profile ? getDefaultPortalPath(profile.role) : "/login";
+  const isStaff = Boolean(
+    profile && (profile.role === "ADMIN" || profile.role === "SUPER_ADMIN")
+  );
   const portalLabel = profile
     ? profile.role === "SUPER_ADMIN"
       ? "Super Admin"
@@ -87,7 +90,7 @@ export function SiteHeader({ announcement, profile }: SiteHeaderProps) {
           <Link href="/#faq" className="transition-colors hover:text-thistle-900">
             FAQ
           </Link>
-          {publicEnv.showAdminCard ? (
+          {isStaff ? (
             <Link
               href={publicEnv.adminUrl}
               className="inline-flex items-center gap-1.5 text-thistle-700 transition-colors hover:text-thistle-950"
@@ -127,7 +130,7 @@ export function SiteHeader({ announcement, profile }: SiteHeaderProps) {
           </Link>
 
           <MobileNavMenu
-            showAdminLink={publicEnv.showAdminCard}
+            showAdminLink={isStaff}
             adminUrl={publicEnv.adminUrl}
             isAuthenticated={Boolean(profile)}
             portalHref={portalHref}
