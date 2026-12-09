@@ -32,7 +32,7 @@ export const DEFAULT_SITE_SECTIONS: Record<string, SiteSection> = {
       "Free digital PDF proof before we print · Local collection in Glasgow or express courier delivery",
     body_json: {
       badge: "Over 20 Years in Bearsden & Glasgow",
-      phone: "0141 000 0000",
+      phone: "07770 677150",
       email: "sales@purplethistleprint.com",
     },
     cta_label: "Start an Order",
@@ -296,7 +296,7 @@ export const DEFAULT_SITE_SECTIONS: Record<string, SiteSection> = {
       "Compassionate funeral stationery, orders of service, and memorial keepsakes rooted in Bearsden and serving Greater Glasgow.",
     body_json: {
       address: "Bearsden & Greater Glasgow, Scotland",
-      phone: "0141 000 0000",
+      phone: "07770 677150",
       email: "sales@purplethistleprint.com",
       heritageNote:
         "Over 20 years of trusted local printing & stationery care in Bearsden and Glasgow",

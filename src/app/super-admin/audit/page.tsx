@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Activity } from "lucide-react";
+import { Activity, ShieldCheck } from "lucide-react";
+import { getSuperAdminComplianceRecords } from "@/lib/legal/gdpr";
 import { getSuperAdminAuditLogs } from "@/lib/super-admin/queries";
 
 interface SuperAdminAuditPageProps {
@@ -16,6 +17,7 @@ const COMMON_ACTIONS = [
   "UPDATE_ORDER_STATUS",
   "ORDER_PAID_STRIPE",
   "TOGGLE_ADMIN_PORTAL_CARD",
+  "GDPR_ACCOUNT_ERASED",
 ];
 
 export default async function SuperAdminAuditPage({
@@ -27,7 +29,10 @@ export default async function SuperAdminAuditPage({
       ? params.action
       : undefined;
 
-  const logs = await getSuperAdminAuditLogs(60, activeAction);
+  const [logs, compliance] = await Promise.all([
+    getSuperAdminAuditLogs(60, activeAction),
+    getSuperAdminComplianceRecords(20),
+  ]);
 
   return (
     <div className="space-y-6">
@@ -106,6 +111,106 @@ export default async function SuperAdminAuditPage({
           ))}
         </div>
       )}
+
+      {/* 12-Month UK GDPR Consent & Erasure Compliance Proofs */}
+      <section className="space-y-4 border-t border-thistle-900/10 pt-8">
+        <div className="space-y-1">
+          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-thistle-700">
+            <ShieldCheck className="h-4 w-4" />
+            <span>UK GDPR 12-Month Accountability Evidence</span>
+          </div>
+          <h2 className="font-serif text-2xl font-semibold text-thistle-950">
+            Recent Consent &amp; Erasure Confirmation Proofs
+          </h2>
+          <p className="text-xs text-stone">
+            Minimal cryptographic receipts (masked email, SHA-256 hash, policy
+            version, and 12-month retain-until timestamp) stored independently of
+            deleted user accounts under UK GDPR Art. 5(2) &amp; Art. 7(1).
+          </p>
+        </div>
+
+        <div className="grid gap-6 lg:grid-cols-2">
+          <div className="rounded-2xl border border-thistle-900/10 bg-white p-5 space-y-3">
+            <h3 className="font-serif text-lg font-semibold text-thistle-950">
+              Account Erasure Requests ({compliance.deletions.length})
+            </h3>
+            {compliance.deletions.length === 0 ? (
+              <p className="text-xs text-stone">
+                No account erasure confirmations recorded yet.
+              </p>
+            ) : (
+              <div className="overflow-x-auto">
+                <table className="min-w-full divide-y divide-thistle-900/10 text-left text-xs">
+                  <thead>
+                    <tr className="text-thistle-950">
+                      <th className="py-2 pr-3 font-semibold">Reference</th>
+                      <th className="py-2 pr-3 font-semibold">Masked Email</th>
+                      <th className="py-2 pr-3 font-semibold">Status</th>
+                      <th className="py-2 font-semibold">Retain Until</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-thistle-900/10">
+                    {compliance.deletions.map((req) => (
+                      <tr key={req.id}>
+                        <td className="py-2 pr-3 font-mono text-[11px] font-semibold text-thistle-900">
+                          {req.reference_code}
+                        </td>
+                        <td className="py-2 pr-3 text-ink">{req.email_masked}</td>
+                        <td className="py-2 pr-3 font-medium text-stone">
+                          {req.status}
+                        </td>
+                        <td className="py-2 text-stone">
+                          {new Date(req.retain_until).toLocaleDateString("en-GB")}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
+
+          <div className="rounded-2xl border border-thistle-900/10 bg-white p-5 space-y-3">
+            <h3 className="font-serif text-lg font-semibold text-thistle-950">
+              Consent Receipts ({compliance.consents.length})
+            </h3>
+            {compliance.consents.length === 0 ? (
+              <p className="text-xs text-stone">
+                No GDPR consent receipts recorded yet.
+              </p>
+            ) : (
+              <div className="overflow-x-auto">
+                <table className="min-w-full divide-y divide-thistle-900/10 text-left text-xs">
+                  <thead>
+                    <tr className="text-thistle-950">
+                      <th className="py-2 pr-3 font-semibold">Type</th>
+                      <th className="py-2 pr-3 font-semibold">Masked Email</th>
+                      <th className="py-2 pr-3 font-semibold">Version</th>
+                      <th className="py-2 font-semibold">Retain Until</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-thistle-900/10">
+                    {compliance.consents.map((rec) => (
+                      <tr key={rec.id}>
+                        <td className="py-2 pr-3 font-semibold text-thistle-900">
+                          {rec.consent_type}
+                        </td>
+                        <td className="py-2 pr-3 text-ink">{rec.email_masked}</td>
+                        <td className="py-2 pr-3 text-stone">
+                          {rec.policy_version}
+                        </td>
+                        <td className="py-2 text-stone">
+                          {new Date(rec.retain_until).toLocaleDateString("en-GB")}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

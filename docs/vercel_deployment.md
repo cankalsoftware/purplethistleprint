@@ -7,7 +7,7 @@ Step-by-step guide to deploy **Purple Thistle Print** (`purplethistleprint.com`)
 ## 1. Prerequisites
 
 - Code pushed to `https://github.com/cankalsoftware/purplethistleprint` (branch `master`).
-- Supabase PostgreSQL migrations (`001_initial_schema.sql`, `002_proof_review_sync.sql`) and seed data (`supabase/migrations/seed.sql`) executed in the target Supabase project (see [`docs/supabase_setup.md`](supabase_setup.md)).
+- Supabase PostgreSQL migrations (`001_initial_schema.sql`, `002_proof_review_sync.sql`, `003_rls_hardening.sql`, `004_gdpr_legal_compliance.sql`) and seed data (`supabase/migrations/seed.sql`) executed in the target Supabase project (see [`docs/supabase_setup.md`](supabase_setup.md)).
 - `ADMIN` (`admin@purplethistleprint.com`) and `SUPER_ADMIN` (`admin@cankalsoftware.com`) accounts created and role-assigned in `public.profiles`.
 
 ---
@@ -42,11 +42,13 @@ Add these variables in **Vercel → Project → Settings → Environment Variabl
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase **Project Settings → API → `anon` `public` key** | Yes |
 | `SUPABASE_SERVICE_ROLE_KEY` | Supabase **Project Settings → API → `service_role` secret** (server-only) | Yes |
 | `INDEXNOW_KEY` | `b4f9c2e8a1d746039e5b2c8f4a71d6e0` (must match `public/b4f9c2e8a1d746039e5b2c8f4a71d6e0.txt`) | Yes |
-| `INDEXNOW_ADMIN_TOKEN` | Random bearer token for scripted `POST /api/indexnow` calls | Optional |
+| `INDEXNOW_ADMIN_TOKEN` | Random bearer token for scripted `POST /api/indexnow` and `/api/cron/gdpr-retention` calls | Optional |
+| `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Google Analytics 4 Measurement ID (`G-XXXXXXXXXX`) — consent-gated on public routes only | Optional |
+| `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | Google Search Console HTML meta verification token | Optional |
 | `STRIPE_SECRET_KEY` | Live Stripe secret key from Stripe Dashboard | Optional (when enabling Stripe Checkout) |
 | `STRIPE_WEBHOOK_SECRET` | Live Stripe webhook signing secret from Stripe Dashboard | Optional |
 | `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` | Live Stripe publishable key from Stripe Dashboard | Optional |
-| `SMTP_HOST` / `SMTP_PORT` / `SMTP_USER` / `SMTP_PASS` / `EMAIL_FROM` | SMTP relay credentials (`Purple Thistle Print <sales@purplethistleprint.com>`) | Optional |
+| `SMTP_HOST` / `SMTP_PORT` / `SMTP_USER` / `SMTP_PASS` / `EMAIL_FROM` | SMTP relay credentials (`Purple Thistle Print <sales@purplethistleprint.com>`) — required for GDPR self-service deletion confirmation emails | Required for Account Erasure |
 
 You can inspect integration readiness without exposing raw secrets inside `/super-admin/env` once deployed.
 
@@ -78,20 +80,22 @@ In **Stripe Dashboard → Developers → Webhooks**, add endpoint:
 
 Before sharing `https://purplethistleprint.com` publicly, sign in as `admin@purplethistleprint.com` and visit:
 - **`/admin/content#footer-social`**:
-  - Replace the placeholder studio telephone (`0141 000 0000`) with the live Bearsden / Glasgow print desk telephone number.
-  - Add or update active social links (Instagram, Facebook, LinkedIn, WhatsApp, or X).
+  - Verify the studio telephone (`07770 677150`) and add or update active social links (Instagram, Facebook, LinkedIn, WhatsApp, or X).
 - **`/admin/products`**: Verify live imagery and descriptions; public pricing remains `"Call for update"` across storefront UI, JSON-LD, and `llms*.txt` until public price bands are introduced.
 
 ---
 
-## 6. Post-Deploy Verification & IndexNow Submission
+## 6. Post-Deploy Verification, Google Linking & IndexNow Submission
 
 1. **Public Route & Feed Smoke Checks:**
-   - Confirm `HTTP 200` on `/`, `/products`, `/info/about-us`, `/guides`, `/robots.txt`, `/sitemap.xml`, `/opengraph-image`, `/llms.txt`, `/llms-full.txt`, and `/b4f9c2e8a1d746039e5b2c8f4a71d6e0.txt`.
+   - Confirm `HTTP 200` on `/`, `/products`, `/info/about-us`, `/guides`, `/legal`, `/legal/terms`, `/legal/privacy`, `/legal/cookies`, `/robots.txt`, `/sitemap.xml`, `/opengraph-image`, `/llms.txt`, `/llms-full.txt`, and `/b4f9c2e8a1d746039e5b2c8f4a71d6e0.txt`.
    - Confirm security headers (`X-Content-Type-Options: nosniff`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy`) on `/`.
 2. **RBAC Smoke Checks:**
-   - Confirm unauthenticated requests to `/account`, `/admin`, and `/super-admin` return `HTTP 307` redirects to `/login`.
-3. **Submit URLs to IndexNow:**
+   - Confirm unauthenticated requests to `/account`, `/account/privacy`, `/admin`, and `/super-admin` return `HTTP 307` redirects to `/login`.
+3. **Google Analytics (GA4) & Google Search Console Linking:**
+   - Verify `https://purplethistleprint.com` in Google Search Console (via DNS TXT record or `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`) and submit `https://purplethistleprint.com/sitemap.xml`.
+   - Set `NEXT_PUBLIC_GA_MEASUREMENT_ID` (`G-...`) in Vercel, redeploy, confirm GA4 scripts remain blocked until **Accept All** or **Optional Analytics** is enabled in the Cookie Banner, and link the GA4 property to Search Console.
+4. **Submit URLs to IndexNow:**
    Run from PowerShell (using your `INDEXNOW_ADMIN_TOKEN`, or call `POST /api/indexnow` while signed into `/admin`):
    ```powershell
    $headers = @{ Authorization = "Bearer YOUR_INDEXNOW_ADMIN_TOKEN" }

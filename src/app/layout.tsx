@@ -5,6 +5,9 @@ import {
   SEO_SITE_URL,
   buildCanonicalUrl,
 } from "@/lib/seo";
+import { CookieConsentBanner } from "@/components/legal/CookieConsentBanner";
+import { GoogleAnalyticsLoader } from "@/components/legal/GoogleAnalyticsLoader";
+import { publicEnv } from "@/lib/env";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -43,6 +46,13 @@ export const metadata: Metadata = {
     description: SEO_DEFAULT_DESCRIPTION,
     images: ["/opengraph-image"],
   },
+  ...(publicEnv.googleSiteVerification
+    ? {
+        verification: {
+          google: publicEnv.googleSiteVerification,
+        },
+      }
+    : {}),
 };
 
 export default function RootLayout({
@@ -62,6 +72,8 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen bg-parchment text-ink antialiased">
         {children}
+        <CookieConsentBanner />
+        <GoogleAnalyticsLoader />
       </body>
     </html>
   );

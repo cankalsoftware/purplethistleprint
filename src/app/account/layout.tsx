@@ -25,6 +25,7 @@ export default async function AccountLayout({
       navItems={[
         { label: "My Orders", href: "/account" },
         { label: "New Order", href: "/account/new" },
+        { label: "Privacy & Data", href: "/account/privacy" },
         { label: "Catalogue", href: "/products" },
       ]}
     >

@@ -5,6 +5,18 @@ function readBoolean(value: string | undefined, fallback: boolean): boolean {
   return value.toLowerCase() === "true" || value === "1";
 }
 
+function readOptionalId(value: string | undefined, fallback: string): string {
+  const trimmed = value?.trim();
+  if (!trimmed) {
+    return fallback;
+  }
+  const lower = trimmed.toLowerCase();
+  if (lower === "off" || lower === "false" || lower === "none") {
+    return "";
+  }
+  return trimmed;
+}
+
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim() ?? "";
 const supabaseAnonKey =
   process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim() ||
@@ -29,6 +41,13 @@ export const publicEnv = {
   supabaseUrl,
   supabaseAnonKey,
   isSupabaseConfigured: Boolean(supabaseUrl && supabaseAnonKey),
+  gtmId: readOptionalId(process.env.NEXT_PUBLIC_GTM_ID, "GTM-5T8JQ7J8"),
+  gaMeasurementId: readOptionalId(
+    process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID,
+    "G-E7DT5MVF3G"
+  ),
+  googleSiteVerification:
+    process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim() ?? "",
 } as const;
 
 export function getServerEnv() {

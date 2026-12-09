@@ -29,7 +29,10 @@ In the Supabase Dashboard left sidebar, open **SQL Editor → New query** and ru
 3. **OWASP RLS & Storage Bucket Hardening**
    - Click **New query**, paste [`supabase/migrations/003_rls_hardening.sql`](../supabase/migrations/003_rls_hardening.sql), and click **Run**.
    - *Expected result:* `Success. No rows returned` (tightens `orders` insert checks, protects `order_proofs` columns, and sets storage MIME/size limits).
-4. **Default CMS Sections, Products & Guides**
+4. **UK GDPR Legal Compliance, Retention & Live Phone Sync**
+   - Click **New query**, paste [`supabase/migrations/004_gdpr_legal_compliance.sql`](../supabase/migrations/004_gdpr_legal_compliance.sql), and click **Run**.
+   - *Expected result:* `Success. No rows returned` (creates `gdpr_consent_records` and `account_deletion_requests` 12-month accountability tables, adds `orders.retention_expires_at` 6-month column, installs `purge_expired_gdpr_records()`, and updates existing `site_sections` phone fields to `07770 677150`).
+5. **Default CMS Sections, Products & Guides**
    - Click **New query**, paste [`supabase/migrations/seed.sql`](../supabase/migrations/seed.sql), and click **Run**.
    - *Expected result:* `Success` (idempotent — safe to re-run whenever seed defaults are updated).
 

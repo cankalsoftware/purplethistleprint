@@ -168,6 +168,73 @@ export default async function RegisterPage({ searchParams }: RegisterPageProps) 
               />
             </div>
 
+            <div className="space-y-3 rounded-xl border border-thistle-900/15 bg-parchment/50 p-4 text-xs leading-relaxed text-ink">
+              <p className="font-semibold uppercase tracking-wider text-thistle-800">
+                Data Protection &amp; Print Permissions (UK GDPR)
+              </p>
+
+              <label className="flex cursor-pointer items-start gap-2.5">
+                <input
+                  id="acceptTermsPrivacy"
+                  name="acceptTermsPrivacy"
+                  type="checkbox"
+                  required
+                  className="mt-0.5 h-4 w-4 shrink-0 rounded border-thistle-900/30 text-thistle-900 focus:ring-thistle-700"
+                />
+                <span>
+                  I accept the{" "}
+                  <Link
+                    href="/legal/terms"
+                    target="_blank"
+                    className="font-semibold text-thistle-900 underline"
+                  >
+                    Terms &amp; Conditions
+                  </Link>
+                  ,{" "}
+                  <Link
+                    href="/legal/acceptable-use"
+                    target="_blank"
+                    className="font-semibold text-thistle-900 underline"
+                  >
+                    Acceptable Use Policy
+                  </Link>
+                  , and{" "}
+                  <Link
+                    href="/legal/privacy"
+                    target="_blank"
+                    className="font-semibold text-thistle-900 underline"
+                  >
+                    Privacy Policy
+                  </Link>{" "}
+                  (including{" "}
+                  <Link
+                    href="/legal/data-retention"
+                    target="_blank"
+                    className="font-semibold text-thistle-900 underline"
+                  >
+                    6-month data retention
+                  </Link>{" "}
+                  and 12-month proof logs).
+                </span>
+              </label>
+
+              <label className="flex cursor-pointer items-start gap-2.5">
+                <input
+                  id="acceptPhotoCommsConsent"
+                  name="acceptPhotoCommsConsent"
+                  type="checkbox"
+                  required
+                  className="mt-0.5 h-4 w-4 shrink-0 rounded border-thistle-900/30 text-thistle-900 focus:ring-thistle-700"
+                />
+                <span>
+                  I explicitly consent to Purple Thistle Print using my contact
+                  details, studio communications, and any family photographs or
+                  tributes I upload solely to design, proof, print, and deliver
+                  my stationery.
+                </span>
+              </label>
+            </div>
+
             <button
               type="submit"
               disabled={!publicEnv.isSupabaseConfigured}

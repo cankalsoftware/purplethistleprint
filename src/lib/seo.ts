@@ -31,6 +31,8 @@ export const SEO_SITE_NAME = publicEnv.siteName;
 export const SEO_DEFAULT_DESCRIPTION =
   "Compassionate funeral Orders of Service, memorial keepsake cards, and funeral invitation printing in Glasgow with free digital PDF proofing and 24-hour turnaround.";
 export const SEO_CONTACT_EMAIL = "sales@purplethistleprint.com";
+export const SEO_CONTACT_PHONE = "07770 677150";
+export const SEO_CONTACT_TELEPHONE_E164 = "+447770677150";
 
 export interface PublicRouteEntry {
   path: string;
@@ -93,6 +95,22 @@ export const PUBLIC_CANONICAL_ROUTES: readonly PublicRouteEntry[] = [
     changeFrequency: "monthly",
     priority: 0.75,
   },
+  { path: "/legal", changeFrequency: "monthly", priority: 0.5 },
+  { path: "/legal/terms", changeFrequency: "monthly", priority: 0.4 },
+  { path: "/legal/privacy", changeFrequency: "monthly", priority: 0.5 },
+  { path: "/legal/cookies", changeFrequency: "monthly", priority: 0.4 },
+  { path: "/legal/acceptable-use", changeFrequency: "monthly", priority: 0.4 },
+  {
+    path: "/legal/artwork-and-copyright",
+    changeFrequency: "monthly",
+    priority: 0.4,
+  },
+  {
+    path: "/legal/returns-and-refunds",
+    changeFrequency: "monthly",
+    priority: 0.4,
+  },
+  { path: "/legal/data-retention", changeFrequency: "monthly", priority: 0.4 },
 ];
 
 export function buildCanonicalUrl(path: string): string {
@@ -228,6 +246,7 @@ export function buildHomeJsonLd({ sections, products }: BuildHomeJsonLdInput) {
       name: SEO_SITE_NAME,
       url: SEO_SITE_URL,
       email: SEO_CONTACT_EMAIL,
+      telephone: SEO_CONTACT_TELEPHONE_E164,
       description: SEO_DEFAULT_DESCRIPTION,
       address: {
         "@type": "PostalAddress",

@@ -6,6 +6,8 @@ import { z } from "zod";
 import { hasRequiredRole, requireRole } from "@/lib/auth/rbac";
 import { getProductBySlug } from "@/lib/cms/queries";
 import { publicEnv } from "@/lib/env";
+import { LEGAL_POLICY_VERSION } from "@/lib/legal/documents";
+import { recordGdprConsent } from "@/lib/legal/gdpr";
 import {
   calculateOrderPricing,
   generateOrderNumber,
@@ -47,6 +49,10 @@ const createOrderSchema = z.object({
   addressLine1: z.string().trim().max(200).optional(),
   city: z.string().trim().max(100).optional(),
   postcode: z.string().trim().max(20).optional(),
+  acceptArtworkConsent: z.literal("on", {
+    error:
+      "Please confirm copyright permission, 6-month retention, and proof-approval terms before submitting.",
+  }),
 });
 
 const reviewProofSchema = z.object({
@@ -81,6 +87,7 @@ export async function createOrderAction(formData: FormData): Promise<void> {
     addressLine1: formData.get("addressLine1") || undefined,
     city: formData.get("city") || undefined,
     postcode: formData.get("postcode") || undefined,
+    acceptArtworkConsent: formData.get("acceptArtworkConsent"),
   });
 
   if (!parsed.success) {
@@ -282,6 +289,18 @@ export async function createOrderAction(formData: FormData): Promise<void> {
       )}`
     );
   }
+
+  await recordGdprConsent({
+    userId: user.id,
+    email: profile.email || user.email || "",
+    consentType: "PHOTO_UPLOAD",
+    policyVersion: LEGAL_POLICY_VERSION,
+    metadata: {
+      orderId: createdOrder.id,
+      orderNumber: createdOrder.order_number,
+      uploadedFileCount: uploadedAssetPaths.length,
+    },
+  });
 
   revalidatePath("/account");
 

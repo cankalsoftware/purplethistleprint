@@ -17,7 +17,7 @@ export function SiteHeader({ announcement, profile }: SiteHeaderProps) {
   const announcementCtaHref = sanitizeCmsHref(announcement?.cta_href);
   const body = (announcement?.body_json ?? {}) as Record<string, unknown>;
   const badge = typeof body.badge === "string" ? body.badge : "Glasgow Print Studio";
-  const phone = typeof body.phone === "string" ? body.phone : "0141 000 0000";
+  const phone = typeof body.phone === "string" ? body.phone : "07770 677150";
 
   const portalHref = profile ? getDefaultPortalPath(profile.role) : "/login";
   const portalLabel = profile
@@ -40,7 +40,12 @@ export function SiteHeader({ announcement, profile }: SiteHeaderProps) {
               <span className="text-thistle-100">{announcement.heading}</span>
             </div>
             <div className="flex items-center gap-4 text-thistle-100/90">
-              <span>Studio Desk: {phone}</span>
+              <a
+                href={`tel:${phone.replace(/\s+/g, "")}`}
+                className="hover:text-white transition-colors"
+              >
+                Studio Desk: {phone}
+              </a>
               {announcement.cta_label && announcementCtaHref ? (
                 <Link
                   href={announcementCtaHref}

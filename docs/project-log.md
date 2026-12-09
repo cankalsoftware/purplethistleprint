@@ -17,12 +17,19 @@ Structured, version-controlled record of key product ideas, feature requests, ar
 
 ## Key Ideas & Backlog
 
-### 2026-12-09 — Replace Placeholder Glasgow Studio Phone Number
+### 2026-12-09 — Update Placeholder Studio Phone Number to `07770 677150`
+- **Type**: Request
+- **Status**: Implemented
+- **Summary**: Replaced the seed placeholder telephone number with the live studio telephone (`07770 677150` / `+447770677150`) across `src/lib/cms/defaults.ts`, `SiteHeader.tsx`, `SiteFooter.tsx`, `src/app/admin/content/page.tsx`, `supabase/migrations/seed.sql`, `supabase/migrations/004_gdpr_legal_compliance.sql`, `src/lib/seo.ts`, `public/llms.txt`, and `public/llms-full.txt`.
+- **Outcome / Next Step**: Telephone link (`tel:+447770677150`) and `LocalBusiness.telephone` JSON-LD are active; run `004_gdpr_legal_compliance.sql` in Supabase SQL Editor to sync existing CMS database rows.
+- **Related**: `src/lib/cms/defaults.ts`, `supabase/migrations/004_gdpr_legal_compliance.sql`, `src/lib/seo.ts`, `public/llms.txt`, `docs/vercel_deployment.md`
+
+### 2026-12-09 — Google Analytics (GA4) & Google Search Console Linking
 - **Type**: Request
 - **Status**: Planned
-- **Summary**: Replace the seed placeholder phone number (`0141 000 0000`) in `src/lib/cms/defaults.ts` and `supabase/migrations/seed.sql` with the live Glasgow print desk telephone number before public launch, then optionally surface `telephone` in `LocalBusiness` JSON-LD and `public/llms*.txt`.
-- **Outcome / Next Step**: Intentionally omitted placeholder phone from `src/lib/seo.ts` and `public/llms*.txt` until live number is supplied; live update can be performed via `/admin/content#footer-social` post-deploy.
-- **Related**: `src/lib/cms/defaults.ts`, `supabase/migrations/seed.sql`, `src/lib/seo.ts`, `public/llms.txt`, `docs/vercel_deployment.md`
+- **Summary**: Privacy disclosures, PECR consent-gating (`GoogleAnalyticsLoader.tsx` blocked unless opted into Optional Analytics and never active on private portals), and env hooks (`NEXT_PUBLIC_GA_MEASUREMENT_ID`, `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`) are implemented. Live Google property creation, Search Console domain verification, sitemap submission, and GA4 ↔ Search Console linking will be completed post-deploy.
+- **Outcome / Next Step**: Follow the Google Analytics & Search Console plan in `docs/phases.md` and `docs/vercel_deployment.md` once deployed to `purplethistleprint.com`.
+- **Related**: `src/components/legal/GoogleAnalyticsLoader.tsx`, `src/components/legal/CookieConsentBanner.tsx`, `src/app/layout.tsx`, `docs/phases.md`, `docs/vercel_deployment.md`
 
 ### 2026-12-09 — Member, Admin CMS & Super Admin Portal CRUD Workflows
 - **Type**: Idea
@@ -34,6 +41,13 @@ Structured, version-controlled record of key product ideas, feature requests, ar
 ---
 
 ## Implemented Requests & Decisions
+
+### 2026-12-09 — Phase 7 Legal Pages, UK GDPR / PECR Compliance, Consent, Live Phone & Self-Service Erasure
+- **Type**: Decision
+- **Status**: Implemented
+- **Summary**: Implemented 7 Sole Trader UK legal pages (`/legal/*`), PECR Cookie Consent Banner + consent-gated GA4 loader, Google Search Console verification metadata hook, required un-ticked GDPR approval checkboxes on registration & photo uploads, SMTP confirmation & completion emails (`nodemailer`), Member Privacy & Data portal (`/account/privacy`, JSON data export, email-confirmed self-service erasure at `/legal/confirm-deletion`), 6-month operational / 12-month decoupled compliance proof schema (`004_gdpr_legal_compliance.sql`), Super Admin compliance log tables, and live studio telephone `07770 677150`.
+- **Outcome / Next Step**: Run `supabase/migrations/004_gdpr_legal_compliance.sql` in Supabase SQL Editor and ensure SMTP credentials are active in `.env.local` / Vercel.
+- **Related**: `supabase/migrations/004_gdpr_legal_compliance.sql`, `src/lib/legal/documents.ts`, `src/lib/legal/gdpr.ts`, `src/lib/email/smtp.ts`, `src/components/legal/CookieConsentBanner.tsx`, `src/components/legal/GoogleAnalyticsLoader.tsx`, `src/app/account/privacy/page.tsx`, `src/app/legal/confirm-deletion/page.tsx`, `docs/phases.md`
 
 ### 2026-12-09 — OWASP Top 10:2025 Security Audit & Hardening (`F-01`–`F-11`)
 - **Type**: Decision

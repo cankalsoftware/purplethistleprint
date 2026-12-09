@@ -4,6 +4,8 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { getDefaultPortalPath } from "@/lib/auth/rbac";
 import { publicEnv } from "@/lib/env";
+import { LEGAL_POLICY_VERSION } from "@/lib/legal/documents";
+import { recordGdprConsent } from "@/lib/legal/gdpr";
 import { logSecurityEvent, sanitizeNextPath } from "@/lib/security";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import type { UserRole } from "@/types/domain";
@@ -20,6 +22,13 @@ const signUpSchema = z.object({
   phone: z.string().trim().optional(),
   companyName: z.string().trim().optional(),
   password: z.string().min(8, "Password must be at least 8 characters."),
+  acceptTermsPrivacy: z.literal("on", {
+    error: "Please accept the Terms & Conditions and Privacy Policy to continue.",
+  }),
+  acceptPhotoCommsConsent: z.literal("on", {
+    error:
+      "Please approve processing of your registration communications and uploaded photos.",
+  }),
 });
 
 const forgotPasswordSchema = z.object({
@@ -93,6 +102,8 @@ export async function signUpAction(formData: FormData): Promise<void> {
     phone: formData.get("phone") || undefined,
     companyName: formData.get("companyName") || undefined,
     password: formData.get("password"),
+    acceptTermsPrivacy: formData.get("acceptTermsPrivacy"),
+    acceptPhotoCommsConsent: formData.get("acceptPhotoCommsConsent"),
   });
 
   if (!parsed.success) {
@@ -122,6 +133,17 @@ export async function signUpAction(formData: FormData): Promise<void> {
   if (error) {
     redirect(`/register?error=${encodeURIComponent(error.message)}`);
   }
+
+  await recordGdprConsent({
+    userId: data.user?.id ?? null,
+    email: parsed.data.email,
+    consentType: "REGISTRATION",
+    policyVersion: LEGAL_POLICY_VERSION,
+    metadata: {
+      acceptTermsPrivacy: true,
+      acceptPhotoCommsConsent: true,
+    },
+  });
 
   if (data.session) {
     redirect("/account");

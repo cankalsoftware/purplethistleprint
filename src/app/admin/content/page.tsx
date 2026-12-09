@@ -32,7 +32,7 @@ export default async function AdminContentPage({
       ? footerBody.email
       : "sales@purplethistleprint.com";
   const footerPhone =
-    typeof footerBody.phone === "string" ? footerBody.phone : "0141 000 0000";
+    typeof footerBody.phone === "string" ? footerBody.phone : "07770 677150";
   const footerAddress =
     typeof footerBody.address === "string"
       ? footerBody.address

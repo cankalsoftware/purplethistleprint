@@ -518,6 +518,47 @@ export function MemberOrderForm({
             </span>
           </div>
 
+          <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-thistle-900/15 bg-parchment/60 p-3.5 text-xs leading-relaxed text-ink">
+            <input
+              id="acceptArtworkConsent"
+              name="acceptArtworkConsent"
+              type="checkbox"
+              required
+              className="mt-0.5 h-4 w-4 shrink-0 rounded border-thistle-900/30 text-thistle-900 focus:ring-thistle-700"
+            />
+            <span>
+              I confirm I hold copyright or family permission for all uploaded
+              photographs and wording under our{" "}
+              <a
+                href="/legal/artwork-and-copyright"
+                target="_blank"
+                rel="noreferrer"
+                className="font-semibold text-thistle-900 underline"
+              >
+                Artwork Policy
+              </a>
+              , understand files are held for{" "}
+              <a
+                href="/legal/data-retention"
+                target="_blank"
+                rel="noreferrer"
+                className="font-semibold text-thistle-900 underline"
+              >
+                6 months
+              </a>{" "}
+              (or until erased by me), and accept the{" "}
+              <a
+                href="/legal/terms"
+                target="_blank"
+                rel="noreferrer"
+                className="font-semibold text-thistle-900 underline"
+              >
+                bespoke proof-approval terms
+              </a>
+              .
+            </span>
+          </label>
+
           <button
             type="submit"
             disabled={isSubmitting}

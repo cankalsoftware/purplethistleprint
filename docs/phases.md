@@ -115,9 +115,35 @@ Structured phase-by-phase build log for maintainers, AI agents, and `cankalsoftw
 
 ---
 
+## Phase 7 — Legal Pages, UK GDPR / PECR Compliance, Consent, Live Phone & Self-Service Erasure
+- **Status:** Completed (`2026-12-09`)
+- **Scope & Deliverables:**
+  - **Live Studio Telephone (`07770 677150`):** Replaced seed placeholder contact number across `src/lib/cms/defaults.ts`, `SiteHeader.tsx`, `SiteFooter.tsx`, `src/app/admin/content/page.tsx`, `supabase/migrations/seed.sql`, `src/lib/seo.ts` (`LocalBusiness.telephone`), `public/llms.txt`, `public/llms-full.txt`, and `supabase/migrations/004_gdpr_legal_compliance.sql`.
+  - **Database Schema & Retention Automation (`supabase/migrations/004_gdpr_legal_compliance.sql`):** Added `retention_expires_at` (6-month window) to `public.orders`; created decoupled `public.gdpr_consent_records` and `public.account_deletion_requests` tables retaining cryptographic confirmation proofs (`email_sha256`, `email_masked`, `reference_code`, `policy_version`, `retain_until` +12 months) independently of `auth.users`; configured strict Member/Super-Admin RLS policies; and added `public.purge_expired_gdpr_records()` SQL function (callable via Bearer-protected `POST /api/cron/gdpr-retention`).
+  - **Full Legal Suite (`/legal` & `/legal/[slug]`):** Built `src/lib/legal/documents.ts`, `src/app/legal/page.tsx`, and `src/app/legal/[slug]/page.tsx` covering Sole Trader (`Purple Thistle Print`, Bearsden & Glasgow, no company registration number) terms and policies: `/legal/terms`, `/legal/privacy`, `/legal/cookies`, `/legal/acceptable-use`, `/legal/artwork-and-copyright`, `/legal/returns-and-refunds`, and `/legal/data-retention`. Added Legal & Privacy links + persistent Cookie Settings trigger to `SiteFooter.tsx` and synced `/legal/*` into `src/lib/seo.ts`, `sitemap.xml`, `INDEXNOW_URLS`, and `public/llms*.txt`.
+  - **PECR Cookie Banner & Consent-Gated Google Analytics / Search Console Readiness:** Built `src/components/legal/CookieConsentBanner.tsx`, `src/app/api/legal/cookie-consent/route.ts`, `src/components/legal/GoogleAnalyticsLoader.tsx`, and `NEXT_PUBLIC_GA_MEASUREMENT_ID` / `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` wiring in `src/lib/env.ts`, `.env.example`, and `src/app/layout.tsx`. Google Analytics 4 (`_ga`, `_ga_*`) is disclosed in `/legal/privacy`, `/legal/cookies`, and `/legal/data-retention` and executes strictly after explicit opt-in consent on public routes only (never on private portals).
+  - **Explicit Registration & Order Upload Consents:** Added required un-ticked GDPR approval checkboxes on `/register` (`signUpAction`) and `MemberOrderForm.tsx` (`createOrderAction`), recording timestamped `REGISTRATION` and `PHOTO_UPLOAD` consent receipts.
+  - **Self-Service Data Export & Email-Confirmed Account Erasure:** Built `/account/privacy`, `GET /api/account/export`, and `/legal/confirm-deletion` backed by SMTP transactional emails (`nodemailer` via `src/lib/email/smtp.ts` using `.env.local` SMTP credentials and `replyTo = EMAIL_FROM`). Email-confirmed deletion removes private Storage files (`order-uploads`, `order-proofs`), cascades orders, deletes the `auth.users` account, writes non-PII `GDPR_ACCOUNT_ERASED` audit logs, sends a completion receipt email, and preserves the 12-month erasure confirmation proof. Added 12-month compliance proof tables to `/super-admin/audit`.
+- **Verification Outcome:**
+  - Verified with `pnpm typecheck`, `pnpm lint`, and `pnpm build` (0 errors).
+  - Verified clean public-repo secret & copy scan across `src/`, `public/`, `supabase/`, `docs/`, `.agents/`, `AGENTS.md`, `README.md`, and `.env.example`.
+  - Verified local production runtime (`next start`) HTTP `200` on `/legal`, all 7 `/legal/[slug]` routes, `/legal/confirm-deletion`, `/sitemap.xml`, `/llms.txt`; HTTP `307` → `/login` on `/account/privacy`; and HTTP `401` on unauthenticated `GET /api/account/export` and `POST /api/cron/gdpr-retention`.
+
+---
+
+## Upcoming / Post-Launch Plan — Google Analytics (GA4) & Google Search Console Linking
+
+1. **Create GA4 Property & Configure Privacy Controls:** In Google Analytics, create a GA4 Web Stream for `https://purplethistleprint.com`, disable Google Signals and Ad Personalisation, and copy the `G-XXXXXXXXXX` Measurement ID.
+2. **Verify Domain in Google Search Console:** Add `https://purplethistleprint.com` (Domain property via DNS TXT or URL-prefix property via `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`), then submit `https://purplethistleprint.com/sitemap.xml`.
+3. **Configure Environment Variables & Redeploy:** Set `NEXT_PUBLIC_GA_MEASUREMENT_ID` and `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` in `.env.local` and Vercel Project Settings and redeploy. Verify with DevTools Network/Cookies that GA4 scripts and `_ga` cookies remain completely blocked until the user chooses **Accept All** or enables **Optional Analytics** in **Cookie Settings**.
+4. **Link Search Console ↔ GA4:** In GA4 **Admin → Product Links → Search Console Links**, connect the verified `purplethistleprint.com` Search Console property to unify organic search query impressions with consent-gated storefront analytics.
+
+---
+
 ## Post-Deploy Launch Checklist (Operator Actions)
 
 1. Push `master` to `https://github.com/cankalsoftware/purplethistleprint.git` and import into Vercel (`pnpm`).
-2. Populate production environment variables from [`docs/vercel_deployment.md`](vercel_deployment.md) and attach `purplethistleprint.com` + Supabase production Auth redirect URLs.
-3. Sign in to `/admin/content#footer-social` to replace the placeholder telephone (`0141 000 0000`) with the live studio number and add live social links.
-4. Run post-deploy IndexNow submission (`POST https://purplethistleprint.com/api/indexnow`).
+2. Run [`supabase/migrations/004_gdpr_legal_compliance.sql`](../supabase/migrations/004_gdpr_legal_compliance.sql) in Supabase SQL Editor.
+3. Populate production environment variables from [`docs/vercel_deployment.md`](vercel_deployment.md) (including SMTP credentials, optional `NEXT_PUBLIC_GA_MEASUREMENT_ID` & `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`) and attach `purplethistleprint.com` + Supabase production Auth redirect URLs.
+4. Sign in to `/admin/content#footer-social` to add live studio social links (telephone `07770 677150` is pre-synced).
+5. Connect Google Search Console + GA4 and run post-deploy IndexNow submission (`POST https://purplethistleprint.com/api/indexnow`).

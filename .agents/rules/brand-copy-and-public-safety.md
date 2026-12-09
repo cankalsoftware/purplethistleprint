@@ -24,4 +24,5 @@ Use the established `@theme inline` tokens rather than ad-hoc hex colors:
 
 - **Never** commit real secrets, API keys, service-role keys, Stripe secrets, SMTP credentials, bearer tokens, local machine paths, local usernames, or private/internal subdomains in code, `.agents/`, `docs/`, or `public/`.
 - Keep `.env.example` free of real credentials (`INDEXNOW_KEY` is intentionally public for domain ownership verification at `/<key>.txt`; `INDEXNOW_ADMIN_TOKEN` must remain empty in `.env.example`).
-- **Placeholder contact guard:** `src/lib/cms/defaults.ts` currently contains placeholder phone `0141 000 0000`. Do **not** emit placeholder phone numbers into Schema.org JSON-LD (`src/lib/seo.ts`), `public/llms.txt`, or `public/llms-full.txt`.
+- **Studio contact details:** Public contact channels are `sales@purplethistleprint.com` and `07770 677150` (`+447770677150`), rooted in Bearsden & Greater Glasgow, Scotland (Sole Trader).
+- **Legal & GDPR surface:** `/legal` and `/legal/[slug]` (7 compliance pages) are public and indexable; `/legal/confirm-deletion` and `/account/privacy` are `noindex, nofollow`.
