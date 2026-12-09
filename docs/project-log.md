@@ -20,9 +20,9 @@ Structured, version-controlled record of key product ideas, feature requests, ar
 ### 2026-12-09 — Replace Placeholder Glasgow Studio Phone Number
 - **Type**: Request
 - **Status**: Planned
-- **Summary**: Replace the seed placeholder phone number (`0141 000 0000`) in `src/lib/cms/defaults.ts` and `supabase/seed.sql` with the live Glasgow print desk telephone number before public launch, then optionally surface `telephone` in `LocalBusiness` JSON-LD and `public/llms*.txt`.
-- **Outcome / Next Step**: Intentionally omitted placeholder phone from `src/lib/seo.ts` and `public/llms*.txt` until live number is supplied.
-- **Related**: `src/lib/cms/defaults.ts`, `supabase/seed.sql`, `src/lib/seo.ts`, `public/llms.txt`
+- **Summary**: Replace the seed placeholder phone number (`0141 000 0000`) in `src/lib/cms/defaults.ts` and `supabase/migrations/seed.sql` with the live Glasgow print desk telephone number before public launch, then optionally surface `telephone` in `LocalBusiness` JSON-LD and `public/llms*.txt`.
+- **Outcome / Next Step**: Intentionally omitted placeholder phone from `src/lib/seo.ts` and `public/llms*.txt` until live number is supplied; live update can be performed via `/admin/content#footer-social` post-deploy.
+- **Related**: `src/lib/cms/defaults.ts`, `supabase/migrations/seed.sql`, `src/lib/seo.ts`, `public/llms.txt`, `docs/vercel_deployment.md`
 
 ### 2026-12-09 — Member, Admin CMS & Super Admin Portal CRUD Workflows
 - **Type**: Idea
@@ -34,6 +34,13 @@ Structured, version-controlled record of key product ideas, feature requests, ar
 ---
 
 ## Implemented Requests & Decisions
+
+### 2026-12-09 — Phase 6 Pre-Release Hardening, Brand Audit & Vercel Deployment Prep
+- **Type**: Decision
+- **Status**: Implemented
+- **Summary**: Executed `purplethistleprint-release-checklist` across the repository: removed remaining stale brand/email/seed references in `README.md`, `AGENTS.md`, `src/app/login/page.tsx`, `docs/project-log.md`, and `src/app/opengraph-image.tsx`; added global HTTP security headers in `next.config.ts`; authored `docs/vercel_deployment.md`; and updated `docs/phases.md` with Phase 6 results and operator launch checklist.
+- **Outcome / Next Step**: Codebase verified clean and ready to commit, push to `https://github.com/cankalsoftware/purplethistleprint.git`, deploy to Vercel, and ping `POST /api/indexnow`.
+- **Related**: `docs/vercel_deployment.md`, `docs/phases.md`, `next.config.ts`, `src/app/opengraph-image.tsx`, `src/app/login/page.tsx`, `README.md`, `AGENTS.md`
 
 ### 2026-12-09 — Phase 5 Super Admin Console (`cankalsoftware.com`)
 - **Type**: Decision
@@ -91,6 +98,6 @@ Structured, version-controlled record of key product ideas, feature requests, ar
 ### 2026-12-09 — Brand Heritage & Platform Oversight
 - **Type**: Referral
 - **Status**: Reference
-- **Summary**: Purple Thistle Print (`https://purplethistleprint.com`) continues the Glasgow funeral stationery service formerly known as Purple Edge Graphics, with platform oversight and Super Admin support provided by `cankalsoftware.com` (`https://cankalsoftware.com`, `https://github.com/cankalsoftware`).
-- **Outcome / Next Step**: Reflected in `README.md`, `SiteFooter.tsx`, `AdminPortalCard.tsx`, and Schema.org `alternateName`.
+- **Summary**: Purple Thistle Print (`https://purplethistleprint.com`) serves families and funeral directors across Bearsden, Glasgow, and the West of Scotland with over 20 years of local printing and stationery craftsmanship, with platform oversight and Super Admin support provided by `cankalsoftware.com` (`https://cankalsoftware.com`, `https://github.com/cankalsoftware`).
+- **Outcome / Next Step**: Reflected in `README.md`, `SiteFooter.tsx`, `AdminPortalCard.tsx`, and structured data.
 - **Related**: `README.md`, `src/components/layout/SiteFooter.tsx`, `src/components/storefront/AdminPortalCard.tsx`

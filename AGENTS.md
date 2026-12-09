@@ -1,6 +1,6 @@
 # Purple Thistle Print (`purplethistleprint.com`)
 
-Compassionate funeral and memorial stationery printing platform for Glasgow and the West of Scotland (rebrand from Purple Edge Graphics).
+Compassionate funeral and memorial stationery printing platform rooted in Bearsden with over 20 years of local printing and stationery craftsmanship across Glasgow and the West of Scotland.
 
 ## Tech Stack & Package Manager
 
@@ -37,5 +37,6 @@ pnpm build
 - **Docs:**
   - [`docs/phases.md`](docs/phases.md) — **Phase-by-phase build log, deliverables, and verification outcomes.**
   - [`docs/supabase_setup.md`](docs/supabase_setup.md) — **Supabase setup, SQL execution order, `.env.local` config, and troubleshooting.**
+  - [`docs/vercel_deployment.md`](docs/vercel_deployment.md) — **Vercel production deployment, environment variables, domain cutover, and post-deploy checks.**
   - [`docs/project-log.md`](docs/project-log.md) — **Record new key ideas, major feature requests, architectural decisions, and referrals here.**
   - [`docs/ai-customizations-guide.md`](docs/ai-customizations-guide.md) — How `AGENTS.md`, `.agents/`, and global customizations work together.

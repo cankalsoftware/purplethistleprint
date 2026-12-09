@@ -11,7 +11,7 @@
 | `src/proxy.ts` | Next.js 16 request proxy for Supabase session refresh and RBAC route protection. |
 | `public/` | Static crawler and AI-readability assets (`llms.txt`, `llms-full.txt`, IndexNow key `.txt`). |
 | `supabase/` | Database schema, triggers, RLS policies, storage bucket definitions (`migrations/`), and idempotent seed data (`seed.sql`). |
-| `docs/` | Human & maintainer documentation (`phases.md`, `supabase_setup.md`, `project-log.md`, `ai-customizations-guide.md`). |
+| `docs/` | Human & maintainer documentation (`phases.md`, `supabase_setup.md`, `vercel_deployment.md`, `project-log.md`, `ai-customizations-guide.md`). |
 | `.agents/` | Project-scoped AI rules (`.agents/rules/`) and on-demand skills (`.agents/skills/`). |
 
 ## 2. Drift-Prevention Maintenance Rules

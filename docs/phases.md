@@ -102,8 +102,22 @@ Structured phase-by-phase build log for maintainers, AI agents, and `cankalsoftw
 
 ---
 
-## Upcoming Phases Roadmap
+## Phase 6 — Pre-Release Hardening, Brand Audit & Deployment Prep
+- **Status:** Completed (`2026-12-09`)
+- **Scope & Deliverables:**
+  - **Pre-Release Legacy & Brand Audit:** Ran full repository safety and copy audits under `.agents/skills/purplethistleprint-release-checklist/SKILL.md` (`0` secrets, tokens, or local machine paths across tracked files; `public/b4f9c2e8a1d746039e5b2c8f4a71d6e0.txt` verified against `INDEXNOW_KEY`). Removed remaining legacy brand copy, old contact email, and `alternateName` note from `README.md`, `AGENTS.md`, and `docs/project-log.md`, corrected `supabase/migrations/002_proof_review_sync.sql` + `supabase/migrations/seed.sql` guidance in `src/app/login/page.tsx`, and aligned `src/app/opengraph-image.tsx` with `"Bearsden & Glasgow · 20+ Years of Print Craftsmanship"` and `"Call for Update & Bespoke Quotes"`.
+  - **HTTP Security Headers:** Added global response headers (`X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Frame-Options: SAMEORIGIN`, `Permissions-Policy`) via `headers()` in `next.config.ts`.
+  - **Vercel Launch Runbook:** Created `docs/vercel_deployment.md` covering GitHub-to-Vercel import (`github.com/cankalsoftware/purplethistleprint`), environment variable checklist, custom domain DNS, Supabase production Auth redirect URLs, Stripe webhook (`/api/stripe/webhook`), `/admin/content#footer-social` live phone/social update steps, and post-deploy IndexNow submission (`POST /api/indexnow`). Updated `README.md`, `AGENTS.md`, `.agents/rules/governance-and-workflow.md`, and `docs/project-log.md`.
+- **Verification Outcome:**
+  - Confirmed clean public-repo secret and legacy-copy scan across `src/`, `public/`, `supabase/`, `docs/`, `.agents/`, `AGENTS.md`, `README.md`, and `.env.example`.
+  - Verified with `pnpm typecheck`, `pnpm lint`, and `pnpm build` (0 errors).
+  - Verified production runtime (`next start`) HTTP `200` on `/`, `/products`, `/info/about-us`, `/guides`, `/robots.txt`, `/sitemap.xml`, `/opengraph-image`, `/llms.txt`, `/llms-full.txt`, and `/b4f9c2e8a1d746039e5b2c8f4a71d6e0.txt`, confirmed `X-Content-Type-Options: nosniff` and `Referrer-Policy` headers on `/`, and confirmed unauthenticated `HTTP 307` redirects to `/login` on `/account`, `/admin`, and `/super-admin`.
 
-| Phase | Target Scope | Status |
-| --- | --- | --- |
-| **Phase 6 — Content Import, Launch & Post-Deploy Checks** | Finalise live studio phone & assets, configure optional SMTP notifications, run `purplethistleprint-release-checklist`, push to `github.com/cankalsoftware`, deploy on Vercel, and submit IndexNow URLs. | Planned |
+---
+
+## Post-Deploy Launch Checklist (Operator Actions)
+
+1. Push `master` to `https://github.com/cankalsoftware/purplethistleprint.git` and import into Vercel (`pnpm`).
+2. Populate production environment variables from [`docs/vercel_deployment.md`](vercel_deployment.md) and attach `purplethistleprint.com` + Supabase production Auth redirect URLs.
+3. Sign in to `/admin/content#footer-social` to replace the placeholder telephone (`0141 000 0000`) with the live studio number and add live social links.
+4. Run post-deploy IndexNow submission (`POST https://purplethistleprint.com/api/indexnow`).

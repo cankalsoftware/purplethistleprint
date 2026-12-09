@@ -47,7 +47,7 @@ export default function OpenGraphImage() {
               fontWeight: 600,
             }}
           >
-            Glasgow & West of Scotland Print Studio
+            Bearsden &amp; Glasgow · 20+ Years of Print Craftsmanship
           </div>
           <div
             style={{
@@ -100,7 +100,7 @@ export default function OpenGraphImage() {
         >
           <span>24-Hour Turnaround</span>
           <span>350gsm Luxury Stocks</span>
-          <span>Pay Upfront or On Proof Approval</span>
+          <span>Call for Update &amp; Bespoke Quotes</span>
         </div>
       </div>
     ),

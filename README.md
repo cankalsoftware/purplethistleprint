@@ -1,6 +1,6 @@
 # Purple Thistle Print
 
-Compassionate funeral and memorial stationery printing for families and funeral directors across Glasgow and the West of Scotland, continuing the local print heritage formerly known as Purple Edge Graphics.
+Compassionate funeral and memorial stationery printing for families and funeral directors across Bearsden, Glasgow, and the West of Scotland — rooted in over 20 years of local printing and stationery craftsmanship.
 
 ## What We Print
 
@@ -25,7 +25,14 @@ Compassionate funeral and memorial stationery printing for families and funeral 
 - Southside & East Renfrewshire
 - Paisley, Clydebank & Lanarkshire
 
+## Documentation
+
+- [`docs/phases.md`](docs/phases.md) — Phase-by-phase build log, deliverables, and verification results
+- [`docs/supabase_setup.md`](docs/supabase_setup.md) — Supabase database, auth, storage, and `.env.local` setup
+- [`docs/vercel_deployment.md`](docs/vercel_deployment.md) — Vercel deployment, custom domain, live cutover, and IndexNow runbook
+- [`docs/project-log.md`](docs/project-log.md) — Architectural decisions and feature log
+
 ## Contact
 
 - **Website:** https://purplethistleprint.com
-- **Email:** orders@purplethistleprint.com
+- **Email:** sales@purplethistleprint.com

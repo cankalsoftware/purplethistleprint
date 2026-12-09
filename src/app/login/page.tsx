@@ -54,8 +54,9 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
                   Add <code>NEXT_PUBLIC_SUPABASE_URL</code> and{" "}
                   <code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code> to{" "}
                   <code>.env.local</code>, then run{" "}
-                  <code>supabase/migrations/001_initial_schema.sql</code> and{" "}
-                  <code>supabase/seed.sql</code> in your Supabase SQL Editor.
+                  <code>supabase/migrations/001_initial_schema.sql</code>,{" "}
+                  <code>supabase/migrations/002_proof_review_sync.sql</code>, and{" "}
+                  <code>supabase/migrations/seed.sql</code> in your Supabase SQL Editor.
                 </p>
               </div>
             </div>
