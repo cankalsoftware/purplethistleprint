@@ -21,6 +21,20 @@ const signUpSchema = z.object({
   password: z.string().min(8, "Password must be at least 8 characters."),
 });
 
+const forgotPasswordSchema = z.object({
+  email: z.string().trim().email("Please enter a valid email address."),
+});
+
+const updatePasswordSchema = z
+  .object({
+    password: z.string().min(8, "Password must be at least 8 characters."),
+    confirmPassword: z.string().min(8, "Please confirm your new password."),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: "Passwords do not match.",
+    path: ["confirmPassword"],
+  });
+
 function sanitizeNextPath(nextPath: string | undefined): string | null {
   if (!nextPath) return null;
   if (!nextPath.startsWith("/") || nextPath.startsWith("//")) return null;
@@ -130,4 +144,90 @@ export async function signOutAction(): Promise<void> {
     await supabase.auth.signOut();
   }
   redirect("/login?message=" + encodeURIComponent("You have been signed out."));
+}
+
+export async function requestPasswordResetAction(
+  formData: FormData
+): Promise<void> {
+  if (!publicEnv.isSupabaseConfigured) {
+    redirect("/forgot-password?reason=setup");
+  }
+
+  const parsed = forgotPasswordSchema.safeParse({
+    email: formData.get("email"),
+  });
+
+  if (!parsed.success) {
+    const message =
+      parsed.error.issues[0]?.message ?? "Please enter a valid email address.";
+    redirect(`/forgot-password?error=${encodeURIComponent(message)}`);
+  }
+
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) {
+    redirect("/forgot-password?reason=setup");
+  }
+
+  const redirectTo = `${publicEnv.siteUrl.replace(/\/+$/, "")}/auth/callback?next=/reset-password`;
+
+  const { error } = await supabase.auth.resetPasswordForEmail(
+    parsed.data.email,
+    { redirectTo }
+  );
+
+  if (error) {
+    redirect(`/forgot-password?error=${encodeURIComponent(error.message)}`);
+  }
+
+  redirect("/forgot-password?sent=1");
+}
+
+export async function updatePasswordAction(
+  formData: FormData
+): Promise<void> {
+  if (!publicEnv.isSupabaseConfigured) {
+    redirect("/reset-password?reason=setup");
+  }
+
+  const parsed = updatePasswordSchema.safeParse({
+    password: formData.get("password"),
+    confirmPassword: formData.get("confirmPassword"),
+  });
+
+  if (!parsed.success) {
+    const message =
+      parsed.error.issues[0]?.message ?? "Please check your new password.";
+    redirect(`/reset-password?error=${encodeURIComponent(message)}`);
+  }
+
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) {
+    redirect("/reset-password?reason=setup");
+  }
+
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user) {
+    redirect(
+      `/forgot-password?error=${encodeURIComponent(
+        "Your password reset link has expired or is invalid. Please request a new one."
+      )}`
+    );
+  }
+
+  const { error } = await supabase.auth.updateUser({
+    password: parsed.data.password,
+  });
+
+  if (error) {
+    redirect(`/reset-password?error=${encodeURIComponent(error.message)}`);
+  }
+
+  redirect(
+    `/login?message=${encodeURIComponent(
+      "Your password has been updated. Please sign in with your new password."
+    )}`
+  );
 }

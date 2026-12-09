@@ -26,14 +26,28 @@ Structured, version-controlled record of key product ideas, feature requests, ar
 
 ### 2026-12-09 — Member, Admin CMS & Super Admin Portal CRUD Workflows
 - **Type**: Idea
-- **Status**: In Progress
+- **Status**: Implemented
 - **Summary**: Build interactive portal workflows for `/account` (order configuration, photo/wording upload to `order-uploads`, PDF proof approval/revision, messaging), `/admin` (front-page `site_sections` editor, product management, proof upload to `order-proofs`, ticket desk), and `/super-admin` (RBAC role promotion UI, ticket triage, audit log viewer), plus Stripe Checkout GBP & SMTP transactional email integration.
-- **Outcome / Next Step**: Phase 3 Member Portal order workflows, private uploads, proof review, messaging, and Stripe GBP checkout/webhook are implemented; Admin CMS (Phase 4), Super Admin Console (Phase 5), and SMTP email notifications remain.
-- **Related**: `src/app/account/page.tsx`, `src/app/account/new/page.tsx`, `src/app/account/orders/[id]/page.tsx`, `src/app/admin/page.tsx`, `src/app/super-admin/page.tsx`, `supabase/migrations/002_proof_review_sync.sql`
+- **Outcome / Next Step**: Phases 3, 4, and 5 portal CRUD workflows (Member Portal, Admin CMS/Print Desk, and Super Admin Console) are implemented; optional SMTP transactional email alerts and production Vercel launch remain for Phase 6.
+- **Related**: `src/app/account/page.tsx`, `src/app/admin/page.tsx`, `src/app/super-admin/page.tsx`, `src/app/super-admin/tickets/page.tsx`, `src/app/super-admin/users/page.tsx`, `src/app/super-admin/audit/page.tsx`
 
 ---
 
 ## Implemented Requests & Decisions
+
+### 2026-12-09 — Phase 5 Super Admin Console (`cankalsoftware.com`)
+- **Type**: Decision
+- **Status**: Implemented
+- **Summary**: Completed Phase 5 Super Admin Console (`/super-admin`, `/super-admin/tickets`, `/super-admin/tickets/[id]`, `/super-admin/users`, `/super-admin/env`, `/super-admin/audit`) with ticket triage and threaded replies, RBAC role promotion/demotion with last-Super-Admin lockout protection, secret-safe integration readiness + storefront Admin Portal Card visibility toggle, and immutable `audit_logs` browsing.
+- **Outcome / Next Step**: Proceed to Phase 6 (live studio phone/asset polish, release checklist, GitHub push, Vercel deployment, and IndexNow submission).
+- **Related**: `docs/phases.md`, `src/app/super-admin/actions.ts`, `src/lib/super-admin/queries.ts`, `src/app/super-admin/page.tsx`, `src/app/super-admin/tickets/page.tsx`, `src/app/super-admin/users/page.tsx`, `src/app/super-admin/env/page.tsx`, `src/app/super-admin/audit/page.tsx`
+
+### 2026-12-09 — Phase 4 Admin Dashboard CMS, Order/Proof Desk, Support Tickets & Password Recovery
+- **Type**: Decision
+- **Status**: Implemented
+- **Summary**: Completed Phase 4 with full Store Admin workflows (`/admin`, `/admin/content`, `/admin/pages`, `/admin/products`, `/admin/orders`, `/admin/orders/[id]`, `/admin/support`, `/admin/support/[id]`), private PDF proof uploads (`order-proofs`), Member ↔ Admin replies, Admin ↔ Super Admin (`cankalsoftware.com`) support tickets (`support-attachments`), audit logging, and self-service password reset (`/forgot-password`, `/reset-password`, `/auth/callback` PKCE + OTP).
+- **Outcome / Next Step**: Proceed to Phase 5 (Super Admin Console at `/super-admin` for `cankalsoftware.com` ticket resolution, RBAC user management, and audit logs).
+- **Related**: `docs/phases.md`, `src/app/forgot-password/page.tsx`, `src/app/reset-password/page.tsx`, `src/app/admin/actions.ts`, `src/lib/admin/queries.ts`, `src/app/admin/content/page.tsx`, `src/app/admin/orders/[id]/page.tsx`, `src/app/admin/support/page.tsx`
 
 ### 2026-12-09 — Brand Logo, Bearsden 20+ Year Heritage, Call-for-Update Pricing & Footer Social Links CMS
 - **Type**: Request

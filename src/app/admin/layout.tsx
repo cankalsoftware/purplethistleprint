@@ -24,12 +24,12 @@ export default async function AdminLayout({
       portalTitle="Store Admin CMS & Print Desk"
       portalSubtitle={`Manage front-page sections, pages/posts, products, client orders & PDF proofs, or message ${publicEnv.superAdminName}.`}
       navItems={[
-        { label: "Dashboard", href: "/admin" },
-        { label: "Footer & Social", href: "/admin#footer-social" },
-        { label: "Front Page CMS", href: "/admin#cms" },
-        { label: "Products", href: "/admin#products" },
-        { label: "Orders & Proofs", href: "/admin#orders" },
-        { label: `Message ${publicEnv.superAdminName}`, href: "/admin#super-admin-desk" },
+        { label: "Overview", href: "/admin" },
+        { label: "Front Page CMS", href: "/admin/content" },
+        { label: "Pages & Guides", href: "/admin/pages" },
+        { label: "Products", href: "/admin/products" },
+        { label: "Orders & Proofs", href: "/admin/orders" },
+        { label: "Support", href: "/admin/support" },
       ]}
     >
       {children}

@@ -207,3 +207,42 @@ export interface OrderWithDetails extends Order {
   messages: OrderMessage[];
   signed_uploads: SignedUploadFile[];
 }
+
+export interface SupportTicket {
+  id: string;
+  ticket_number: string;
+  created_by: string;
+  assigned_to: string | null;
+  subject: string;
+  description: string;
+  category: SupportTicketCategory;
+  priority: SupportTicketPriority;
+  status: SupportTicketStatus;
+  page_reference: string | null;
+  screenshot_paths: string[];
+  created_at: string;
+  updated_at: string;
+}
+
+export interface TicketMessage {
+  id: string;
+  ticket_id: string;
+  sender_id: string;
+  body: string;
+  attachment_paths: string[];
+  created_at: string;
+  sender_name?: string | null;
+  sender_role?: UserRole;
+}
+
+export interface AuditLogEntry {
+  id: string;
+  actor_id: string | null;
+  action: string;
+  entity_type: string;
+  entity_id: string | null;
+  metadata: Record<string, unknown>;
+  created_at: string;
+  actor_name?: string | null;
+  actor_email?: string | null;
+}

@@ -25,10 +25,11 @@ export default async function SuperAdminLayout({
       portalSubtitle="Platform governance, Admin design & engineering tickets, RBAC role management, env toggles, and audit logs."
       navItems={[
         { label: "Console", href: "/super-admin" },
-        { label: "Admin Tickets", href: "/super-admin#tickets" },
-        { label: "RBAC Users", href: "/super-admin#users" },
-        { label: "Env & Flags", href: "/super-admin#env" },
-        { label: "Audit Logs", href: "/super-admin#audit" },
+        { label: "Tickets", href: "/super-admin/tickets" },
+        { label: "RBAC Users", href: "/super-admin/users" },
+        { label: "Env & Health", href: "/super-admin/env" },
+        { label: "Audit Logs", href: "/super-admin/audit" },
+        { label: "Store Admin", href: "/admin" },
       ]}
     >
       {children}

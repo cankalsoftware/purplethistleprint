@@ -9,6 +9,8 @@ const PRIVATE_PATHS = [
   "/api",
   "/login",
   "/register",
+  "/forgot-password",
+  "/reset-password",
 ];
 
 export default function robots(): MetadataRoute.Robots {

@@ -31,9 +31,10 @@ interface SectionEditLinkProps {
 
 function SectionEditLink({ sectionKey, canEdit }: SectionEditLinkProps) {
   if (!canEdit) return null;
+  const baseAdmin = publicEnv.adminUrl.replace(/\/+$/, "");
   return (
     <Link
-      href={`${publicEnv.adminUrl}?section=${encodeURIComponent(sectionKey)}`}
+      href={`${baseAdmin}/content?section=${encodeURIComponent(sectionKey)}`}
       className="inline-flex items-center gap-1.5 rounded-full border border-thistle-700/25 bg-thistle-50 px-3 py-1 text-xs font-semibold text-thistle-900 transition-colors hover:bg-thistle-100"
     >
       <Edit3 className="h-3.5 w-3.5" />
@@ -110,7 +111,7 @@ export function HomePageSections({
               CMS Preview Active ({dataSource === "supabase" ? "Live Supabase" : "Default Seed"})
             </span>
             <Link
-              href={publicEnv.adminUrl}
+              href={`${publicEnv.adminUrl.replace(/\/+$/, "")}/content`}
               className="font-semibold text-thistle-900 underline underline-offset-4 hover:text-thistle-950"
             >
               Open Full Admin CMS →

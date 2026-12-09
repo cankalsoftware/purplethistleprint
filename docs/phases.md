@@ -68,10 +68,42 @@ Structured phase-by-phase build log for maintainers, AI agents, and `cankalsoftw
 
 ---
 
+## Phase 4 — Admin Dashboard (`/admin`) & Self-Service Password Recovery
+- **Status:** Completed (`2026-12-09`)
+- **Scope & Deliverables:**
+  - **Self-Service Password Recovery:** Added `/forgot-password` (`src/app/forgot-password/page.tsx`) and `/reset-password` (`src/app/reset-password/page.tsx`) with `requestPasswordResetAction` and `updatePasswordAction` (`src/app/auth/actions.ts`), upgraded `src/app/auth/callback/route.ts` to handle both PKCE `code` and `token_hash` + `type` OTP links, linked `"Forgot your password?"` on `/login`, and disallowed `/forgot-password` and `/reset-password` in `src/app/robots.ts`.
+  - **Admin Queries & Server Actions:** Added `SupportTicket` and `TicketMessage` in `src/types/domain.ts`, `src/lib/admin/queries.ts` (`getAdminDashboardStats`, `getAdminAllSections`, `getAdminPagesAndPosts`, `getAdminProducts`, `getAdminOrders`, `getAdminOrderDetail`, `getAdminSupportTickets`, `getAdminSupportTicketDetail`), and 10 RBAC-protected + audit-logged actions in `src/app/admin/actions.ts`.
+  - **Admin Portal Routes & Live CMS Editors:**
+    - `/admin` (`src/app/admin/page.tsx`): Live KPI cards, recent client orders list, and module navigation.
+    - `/admin/content` (`src/app/admin/content/page.tsx`, `AdminSectionEditor.tsx`, `AdminFooterSocialEditor.tsx`): Live editor for every homepage `site_sections` block plus footer contact & social media links. Also wired storefront `"Edit in CMS"` shortcuts directly to `/admin/content?section=<key>`.
+    - `/admin/pages` (`src/app/admin/pages/page.tsx`): Live Markdown editor for CMS Info Pages (`/info/[slug]`) and Bereavement Guides (`/guides/[slug]`).
+    - `/admin/products` (`src/app/admin/products/page.tsx`): Live stationery product create/edit manager.
+    - `/admin/orders` & `/admin/orders/[id]`: Status-filtered client order pipeline, signed upload downloads, stage/payment status updater, private PDF proof uploader (`order-proofs` under `<member_id>/<order_id>/...` setting `PROOF_READY`), and Member ↔ Admin messaging.
+    - `/admin/support` & `/admin/support/[id]`: **Message Super Admin (`cankalsoftware.com`)** ticket desk with category/priority, screenshot attachments (`support-attachments`), and threaded conversation replies.
+- **Verification Outcome:**
+  - Verified with `pnpm typecheck`, `pnpm lint`, and `pnpm build` (0 errors).
+  - Verified `/forgot-password`, `/reset-password`, `/login`, and `/robots.txt` (`HTTP 200`), and unauthenticated redirects (`HTTP 307` → `/login`) across `/admin`, `/admin/content`, `/admin/pages`, `/admin/products`, `/admin/orders`, and `/admin/support`.
+
+---
+
+## Phase 5 — Super Admin Console (`/super-admin`) for `cankalsoftware.com`
+- **Status:** Completed (`2026-12-09`)
+- **Scope & Deliverables:**
+  - **Super Admin Queries & Server Actions:** Added `AuditLogEntry` in `src/types/domain.ts`, `src/lib/super-admin/queries.ts` (`getSuperAdminOverviewStats`, `getSuperAdminUsers`, `getSuperAdminTickets`, `getSuperAdminAuditLogs`, `getEnvironmentHealthReport`), and `src/app/super-admin/actions.ts` (`updateUserRoleAction`, `updateSupportTicketStatusAction`, `replySuperAdminTicketAction`, `toggleAdminPortalCardAction`). Every action enforces `SUPER_ADMIN` role via `requireRole("SUPER_ADMIN")` and appends an immutable entry to `public.audit_logs`.
+  - **Super Admin Console Routes:**
+    - `/super-admin` (`src/app/super-admin/page.tsx`): Live KPI strip (Active Tickets, Registered Accounts by role, Client Orders, Audit Events), Open Admin Tickets queue, and Recent Audit Activity feed.
+    - `/super-admin/tickets` & `/super-admin/tickets/[id]`: Status-filtered Admin ticket triage queue, signed `support-attachments` viewer, status/priority/assignment controls, and threaded replies (`IN_PROGRESS` / `RESOLVED`) synced back to `/admin/support`.
+    - `/super-admin/users` (`src/app/super-admin/users/page.tsx`): Role-filterable RBAC user management (`MEMBER` / `ADMIN` / `SUPER_ADMIN`) with server-side self-lockout protection preventing demotion of the last remaining `SUPER_ADMIN`.
+    - `/super-admin/env` (`src/app/super-admin/env/page.tsx`): Secret-safe boolean readiness dashboard for Supabase, Stripe, SMTP, and IndexNow integrations (never exposing raw secrets), plus a live toggle for storefront `site_sections.admin_portal_card.is_visible`.
+    - `/super-admin/audit` (`src/app/super-admin/audit/page.tsx`): Filterable immutable system audit log viewer with actor attribution and JSON metadata inspection.
+- **Verification Outcome:**
+  - Verified with `pnpm typecheck`, `pnpm lint`, and `pnpm build` (0 errors).
+  - Verified `/`, `/products`, and `/robots.txt` (`HTTP 200`), and unauthenticated RBAC redirects (`HTTP 307` → `/login`) across `/super-admin`, `/super-admin/tickets`, `/super-admin/users`, `/super-admin/env`, and `/super-admin/audit`.
+
+---
+
 ## Upcoming Phases Roadmap
 
 | Phase | Target Scope | Status |
 | --- | --- | --- |
-| **Phase 4 — Admin Dashboard (`/admin`)** | Live front-page `site_sections` CMS editor, `pages`/`posts` editor, product & pricing CRUD, order pipeline & PDF proof uploader (`order-proofs`), Member inbox, and **Message Super Admin (`cankalsoftware.com`)** ticket desk. | Planned |
-| **Phase 5 — Super Admin Console (`/super-admin`)** | `cankalsoftware.com` ticket triage & resolution (`support_tickets`, `ticket_messages`), RBAC user role management (`profiles`), environment/feature flag overview, and `audit_logs` viewer. | Planned |
-| **Phase 6 — Content Import, Launch & Post-Deploy Checks** | Import official Purple Thistle Print logo/details from WordPress/Facebook assets, replace placeholder studio phone, run `purplethistleprint-release-checklist`, push to `github.com/cankalsoftware`, deploy on Vercel, and submit IndexNow URLs. | Planned |
+| **Phase 6 — Content Import, Launch & Post-Deploy Checks** | Finalise live studio phone & assets, configure optional SMTP notifications, run `purplethistleprint-release-checklist`, push to `github.com/cankalsoftware`, deploy on Vercel, and submit IndexNow URLs. | Planned |
