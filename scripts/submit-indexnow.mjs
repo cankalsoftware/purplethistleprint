@@ -1,5 +1,7 @@
 const DEFAULT_SITE_URL = "https://purplethistleprint.com";
 const DEFAULT_INDEXNOW_KEY = "b4f9c2e8a1d746039e5b2c8f4a71d6e0";
+const MAX_ATTEMPTS = 3;
+const RETRY_DELAY_MS = 15_000;
 
 const siteUrl = (process.env.SITE_URL || DEFAULT_SITE_URL)
   .trim()
@@ -16,6 +18,10 @@ if (!indexNowKey) {
   process.exit(1);
 }
 
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
 async function fetchText(url, label) {
   const response = await fetch(url, {
     redirect: "follow",
@@ -27,7 +33,7 @@ async function fetchText(url, label) {
   return response.text();
 }
 
-async function run() {
+async function submitOnce() {
   const sitemapUrl = `${siteUrl}/sitemap.xml`;
   const keyLocation = `${siteUrl}/${indexNowKey}.txt`;
   const expectedOrigin = new URL(siteUrl).origin;
@@ -88,7 +94,27 @@ async function run() {
   );
 }
 
-run().catch((err) => {
+async function runWithRetries() {
+  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt += 1) {
+    try {
+      await submitOnce();
+      return;
+    } catch (err) {
+      const message = err instanceof Error ? err.message : String(err);
+      if (attempt >= MAX_ATTEMPTS) {
+        throw new Error(
+          `IndexNow submission failed after ${MAX_ATTEMPTS} attempts: ${message}`
+        );
+      }
+      console.warn(
+        `Attempt ${attempt}/${MAX_ATTEMPTS} failed (${message}); retrying in ${RETRY_DELAY_MS / 1000}s...`
+      );
+      await sleep(RETRY_DELAY_MS);
+    }
+  }
+}
+
+runWithRetries().catch((err) => {
   console.error(err instanceof Error ? err.message : String(err));
   process.exit(1);
 });
