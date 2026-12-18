@@ -95,10 +95,6 @@ Before sharing `https://purplethistleprint.com` publicly, sign in as `admin@purp
 3. **Google Analytics (GA4) & Google Search Console Linking:**
    - Verify `https://purplethistleprint.com` in Google Search Console (via DNS TXT record or `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`) and submit `https://purplethistleprint.com/sitemap.xml`.
    - Set `NEXT_PUBLIC_GA_MEASUREMENT_ID` (`G-...`) in Vercel, redeploy, confirm GA4 scripts remain blocked until **Accept All** or **Optional Analytics** is enabled in the Cookie Banner, and link the GA4 property to Search Console.
-4. **Submit URLs to IndexNow:**
-   Run from PowerShell (using your `INDEXNOW_ADMIN_TOKEN`, or call `POST /api/indexnow` while signed into `/admin`):
-   ```powershell
-   $headers = @{ Authorization = "Bearer YOUR_INDEXNOW_ADMIN_TOKEN" }
-   Invoke-RestMethod -Method Post -Uri "https://purplethistleprint.com/api/indexnow" -Headers $headers -ContentType "application/json" -Body "{}"
-   ```
-   Verify HTTP `200` response from `POST /api/indexnow`.
+4. **Automated Post-Deploy IndexNow Submission:**
+   - Every successful Vercel **Production** deployment automatically triggers [`.github/workflows/indexnow-on-deploy.yml`](../.github/workflows/indexnow-on-deploy.yml), which runs [`scripts/submit-indexnow.mjs`](../scripts/submit-indexnow.mjs) (`pnpm run indexnow:submit`) to fetch `/sitemap.xml`, verify the IndexNow key file, and submit all canonical URLs to `https://api.indexnow.org/indexnow`.
+   - You can also re-run it anytime from GitHub **Actions → IndexNow Post-Deploy Ping → Run workflow**, or manually via `POST /api/indexnow` with `Authorization: Bearer <INDEXNOW_ADMIN_TOKEN>`.

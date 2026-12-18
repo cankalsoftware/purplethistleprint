@@ -42,6 +42,13 @@ Structured, version-controlled record of key product ideas, feature requests, ar
 
 ## Implemented Requests & Decisions
 
+### 2026-12-18 — Automated Post-Deploy IndexNow & Legacy WordPress `410 Gone` Cleanup
+- **Type**: Decision
+- **Status**: Implemented
+- **Summary**: Replaced the manual IndexNow button in `/super-admin/env` with an automated post-deploy GitHub Actions workflow (`.github/workflows/indexnow-on-deploy.yml` + `scripts/submit-indexnow.mjs`) that triggers on every successful Vercel Production deployment. Narrowed `next.config.ts` permanent redirects to relevant legacy pages (`/home`, `/contact-us`, `/about`, `/about-us`) and configured `src/proxy.ts` to return HTTP `410 Gone` (`X-Robots-Tag: noindex`) for old WordPress and unrelated URLs (`/wp-content/*`, `/wp-includes/*`, `/wp-admin/*`, `/wp-login.php`, `/xmlrpc.php`, `/ufaq/*`, `/portfolio/*`, `/services/*`, `/shop/*`, `/cart`, `/sample-page`) so Google removes them from search cleanly.
+- **Outcome / Next Step**: Push `master` to GitHub, confirm the `IndexNow Post-Deploy Ping` workflow succeeds after Vercel Production deployment, and click **Validate Fix** on `Server error (5xx)` in Google Search Console.
+- **Related**: `.github/workflows/indexnow-on-deploy.yml`, `scripts/submit-indexnow.mjs`, `next.config.ts`, `src/proxy.ts`, `src/app/super-admin/env/page.tsx`, `docs/vercel_deployment.md`
+
 ### 2026-12-09 — Phase 7 Legal Pages, UK GDPR / PECR Compliance, Consent, Live Phone & Self-Service Erasure
 - **Type**: Decision
 - **Status**: Implemented

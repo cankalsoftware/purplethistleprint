@@ -1,0 +1,30 @@
+name: IndexNow Post-Deploy Ping
+
+on:
+  deployment_status:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  submit-indexnow:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' &&
+       github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Submit sitemap URLs to IndexNow
+        env:
+          SITE_URL: ${{ vars.SITE_URL || 'https://purplethistleprint.com' }}
+          INDEXNOW_KEY: ${{ vars.INDEXNOW_KEY || 'b4f9c2e8a1d746039e5b2c8f4a71d6e0' }}
+        run: node scripts/submit-indexnow.mjs

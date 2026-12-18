@@ -1,3 +1,4 @@
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { publicEnv } from "@/lib/env";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
@@ -59,59 +60,80 @@ export async function getCurrentAuthContext(): Promise<AuthContext> {
     };
   }
 
-  const supabase = await createSupabaseServerClient();
-  if (!supabase) {
-    return {
-      isSupabaseConfigured: false,
-      user: null,
-      profile: null,
+  try {
+    const cookieStore = await cookies();
+    const hasAuthCookie = cookieStore
+      .getAll()
+      .some((cookie) => cookie.name.startsWith("sb-"));
+
+    if (!hasAuthCookie) {
+      return {
+        isSupabaseConfigured: true,
+        user: null,
+        profile: null,
+      };
+    }
+
+    const supabase = await createSupabaseServerClient();
+    if (!supabase) {
+      return {
+        isSupabaseConfigured: false,
+        user: null,
+        profile: null,
+      };
+    }
+
+    const {
+      data: { user },
+      error: userError,
+    } = await supabase.auth.getUser();
+
+    if (userError || !user) {
+      return {
+        isSupabaseConfigured: true,
+        user: null,
+        profile: null,
+      };
+    }
+
+    const { data: profileData } = await supabase
+      .from("profiles")
+      .select("id, email, full_name, phone, company_name, role, created_at, updated_at")
+      .eq("id", user.id)
+      .maybeSingle();
+
+    const fallbackProfile: UserProfile = {
+      id: user.id,
+      email: user.email ?? "",
+      full_name:
+        typeof user.user_metadata?.full_name === "string"
+          ? user.user_metadata.full_name
+          : null,
+      phone:
+        typeof user.user_metadata?.phone === "string"
+          ? user.user_metadata.phone
+          : null,
+      company_name:
+        typeof user.user_metadata?.company_name === "string"
+          ? user.user_metadata.company_name
+          : null,
+      role: "MEMBER",
+      created_at: user.created_at ?? new Date().toISOString(),
+      updated_at: user.updated_at ?? new Date().toISOString(),
     };
-  }
 
-  const {
-    data: { user },
-    error: userError,
-  } = await supabase.auth.getUser();
-
-  if (userError || !user) {
+    return {
+      isSupabaseConfigured: true,
+      user: { id: user.id, email: user.email ?? "" },
+      profile: (profileData as UserProfile | null) ?? fallbackProfile,
+    };
+  } catch {
     return {
       isSupabaseConfigured: true,
       user: null,
       profile: null,
     };
   }
-
-  const { data: profileData } = await supabase
-    .from("profiles")
-    .select("id, email, full_name, phone, company_name, role, created_at, updated_at")
-    .eq("id", user.id)
-    .maybeSingle();
-
-  const fallbackProfile: UserProfile = {
-    id: user.id,
-    email: user.email ?? "",
-    full_name:
-      typeof user.user_metadata?.full_name === "string"
-        ? user.user_metadata.full_name
-        : null,
-    phone:
-      typeof user.user_metadata?.phone === "string"
-        ? user.user_metadata.phone
-        : null,
-    company_name:
-      typeof user.user_metadata?.company_name === "string"
-        ? user.user_metadata.company_name
-        : null,
-    role: "MEMBER",
-    created_at: user.created_at ?? new Date().toISOString(),
-    updated_at: user.updated_at ?? new Date().toISOString(),
-  };
-
-  return {
-    isSupabaseConfigured: true,
-    user: { id: user.id, email: user.email ?? "" },
-    profile: (profileData as UserProfile | null) ?? fallbackProfile,
-  };
 }
 
 /**

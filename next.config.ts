@@ -59,6 +59,14 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async redirects() {
+    return [
+      { source: "/home", destination: "/", permanent: true },
+      { source: "/contact-us", destination: "/info/about-us", permanent: true },
+      { source: "/about", destination: "/info/about-us", permanent: true },
+      { source: "/about-us", destination: "/info/about-us", permanent: true },
+    ];
+  },
 };
 
 export default nextConfig;
